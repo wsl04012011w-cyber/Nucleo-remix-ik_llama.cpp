@@ -1,0 +1,171 @@
+name: Build Núcleo Chat APK (ik_llama.cpp arm64-v8a)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      ik_llama_cpp_ref:
+        description: "Branch ou tag do ikawrakow/ik_llama.cpp (ex.: main)"
+        required: false
+        default: "main"
+        type: string
+      enable_vulkan:
+        description: "Habilitar backend GPU Vulkan (experimental no Android)"
+        required: false
+        default: false
+        type: boolean
+      enable_mtmd:
+        description: "Compilar projetor multimodal mtmd (visão)"
+        required: false
+        default: true
+        type: boolean
+      build_variant:
+        description: "Variante do APK (debug ou release)"
+        required: false
+        default: "release"
+        type: choice
+        options:
+          - release
+          - debug
+
+concurrency:
+  group: android-ik-llamacpp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Compile arm64-v8a APK with ik_llama.cpp
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      ANDROID_NDK_VERSION: "28.2.13676358"
+      CMAKE_VERSION: "3.31.6"
+      ANDROID_PLATFORM_VERSION: "android-36"
+      ANDROID_BUILD_TOOLS_VERSION: "36.0.0"
+
+    steps:
+      - name: Checkout Núcleo Chat
+        uses: actions/checkout@v4
+
+      - name: Clone ikawrakow/ik_llama.cpp
+        uses: actions/checkout@v4
+        with:
+          repository: ikawrakow/ik_llama.cpp
+          ref: ${{ inputs.ik_llama_cpp_ref || 'main' }}
+          path: third_party/ik_llama.cpp
+          fetch-depth: 1
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK, NDK r28c (16KB) & CMake
+        shell: bash
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
+
+          SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+
+          echo "${SDK_ROOT}/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "${SDK_ROOT}/platform-tools" >> "$GITHUB_PATH"
+
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="${SDK_ROOT}" --licenses > /dev/null
+          set -o pipefail
+
+          "$SDKMANAGER" --sdk_root="${SDK_ROOT}" --install \
+            "platform-tools" \
+            "platforms;${ANDROID_PLATFORM_VERSION}" \
+            "platforms;android-36.1" \
+            "build-tools;${ANDROID_BUILD_TOOLS_VERSION}" \
+            "ndk;${ANDROID_NDK_VERSION}" \
+            "cmake;${CMAKE_VERSION}"
+
+      - name: Setup Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Prepare debug.keystore
+        run: |
+          if [ -f debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          else
+            keytool -genkeypair -v -keystore debug.keystore \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Run Unit & Robolectric Tests
+        run: gradle :app:testDebugUnitTest --no-daemon
+
+      - name: Build Optimized ik_llama.cpp APK (arm64-v8a + IQK CPU)
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          VARIANT="${{ inputs.build_variant || 'release' }}"
+          VULKAN_FLAG="${{ inputs.enable_vulkan || false }}"
+          MTMD_FLAG="${{ inputs.enable_mtmd != false }}"
+
+          if [ "$VARIANT" = "release" ]; then
+            if [ -n "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" ]; then
+              echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
+            else
+              echo "RELEASE_KEYSTORE_BASE64 ausente; convertendo debug.keystore (alias upload) para assinar assembleRelease"
+              rm -f my-upload-key.jks
+              keytool -importkeystore \
+                -srckeystore debug.keystore -srcstorepass android -srcalias androiddebugkey \
+                -destkeystore my-upload-key.jks -deststorepass android -destalias upload -destkeypass android \
+                -noprompt
+              export KEYSTORE_PATH="$GITHUB_WORKSPACE/my-upload-key.jks"
+              export STORE_PASSWORD="android"
+              export KEY_PASSWORD="android"
+            fi
+            GRADLE_TASK="assembleRelease"
+          else
+            GRADLE_TASK="assembleDebug"
+          fi
+
+          gradle "$GRADLE_TASK" \
+            -PenableLlamaCpp=true \
+            -PenableVulkan="$VULKAN_FLAG" \
+            -PenableMtmd="$MTMD_FLAG" \
+            -PllamaCppDir="$GITHUB_WORKSPACE/third_party/ik_llama.cpp" \
+            --no-daemon --stacktrace
+
+      - name: Verify native library inside APK
+        run: |
+          echo "=== CMakeCache (CMAKE_BUILD_TYPE / flags / IQK / ggml-cpu) ==="
+          find app/.cxx -name "CMakeCache.txt" -exec grep -E "CMAKE_BUILD_TYPE:|CMAKE_C_FLAGS(_DEBUG|_RELEASE)?:|CMAKE_CXX_FLAGS(_DEBUG|_RELEASE)?:|GGML_CPU_ARM_ARCH:|GGML_CPU_KLEIDIAI:|GGML_IQK_MUL_MAT:|GGML_IQK_FA_ALL_QUANTS:|NUCLEO_ENABLE_MTMD:" {} + || true
+          echo "=== Flags de compilação do ggml/iqk (build.ninja) ==="
+          find app/.cxx -name "build.ninja" -exec grep -A 4 -E "ggml-cpu|iqk_mul_mat" {} + | head -n 45 || true
+          echo "=== Tamanho .so antes e depois do strip ==="
+          find app/build/intermediates -name "*.so" -exec ls -lh {} + || true
+
+          APK_PATH=$(find app/build/outputs/apk -name "*.apk" | head -n 1)
+          echo "APK gerado: $APK_PATH"
+          ls -lh "$APK_PATH"
+          unzip -lv "$APK_PATH" | grep -E "libnucleo_llama\.so|libc\+\+_shared\.so" || true
+          echo "=== Top 15 maiores entradas do APK ==="
+          unzip -lv "$APK_PATH" | sort -k1 -rn | head -n 15
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nucleo-chat-ik-llamacpp-arm64-apk
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 14

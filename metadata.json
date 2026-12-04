@@ -1,0 +1,8 @@
+{
+  "name": "REMIX nucleo_chat",
+  "description": "Uma versão do projeto original com ensine modificada ",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
