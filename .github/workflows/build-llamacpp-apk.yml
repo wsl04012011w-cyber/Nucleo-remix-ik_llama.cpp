@@ -22,6 +22,11 @@ on:
         required: false
         default: true
         type: boolean
+      enable_iqk_fa_all_quants:
+        description: "Compilar FlashAttention IQK para todos os tipos de KV quantizado (usa muita RAM/tempo no CI)"
+        required: false
+        default: false
+        type: boolean
       build_variant:
         description: "Variante do APK (debug ou release)"
         required: false
@@ -111,6 +116,26 @@ jobs:
       - name: Run Unit & Robolectric Tests
         run: gradle :app:testDebugUnitTest --no-daemon
 
+      - name: Configure Swap Space for Native C++20 Build
+        run: |
+          free -h
+          df -h / /mnt 2>/dev/null || df -h /
+          SWAP_DIR="/"
+          AVAIL_MNT=$(df -BG --output=avail /mnt 2>/dev/null | tail -n1 | tr -dc '0-9' || echo 0)
+          AVAIL_ROOT=$(df -BG --output=avail / | tail -n1 | tr -dc '0-9' || echo 0)
+          if [ "${AVAIL_MNT:-0}" -gt "${AVAIL_ROOT:-0}" ]; then
+            SWAP_DIR="/mnt"
+          fi
+          SWAP_FILE="${SWAP_DIR%/}/nucleo_swapfile"
+          sudo swapoff -a || true
+          sudo rm -f "$SWAP_FILE"
+          sudo fallocate -l 6G "$SWAP_FILE" || sudo dd if=/dev/zero of="$SWAP_FILE" bs=1M count=6144
+          sudo chmod 600 "$SWAP_FILE"
+          sudo mkswap "$SWAP_FILE"
+          sudo swapon "$SWAP_FILE"
+          free -h
+          nproc
+
       - name: Build Optimized ik_llama.cpp APK (arm64-v8a + IQK CPU)
         env:
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -118,6 +143,7 @@ jobs:
         run: |
           VARIANT="${{ inputs.build_variant || 'release' }}"
           VULKAN_FLAG="${{ inputs.enable_vulkan || false }}"
+          FA_ALL_QUANTS_FLAG="${{ inputs.enable_iqk_fa_all_quants || false }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MTMD_FLAG="${{ inputs.enable_mtmd }}"
           else
@@ -138,17 +164,35 @@ jobs:
               export STORE_PASSWORD="android"
               export KEY_PASSWORD="android"
             fi
+            NATIVE_TASK=":app:externalNativeBuildRelease"
             GRADLE_TASK="assembleRelease"
+            LINT_EXCLUDE_ARG="-x lintVitalAnalyzeRelease"
           else
+            NATIVE_TASK=":app:externalNativeBuildDebug"
             GRADLE_TASK="assembleDebug"
+            LINT_EXCLUDE_ARG=""
           fi
 
-          gradle "$GRADLE_TASK" \
+          echo "=== Fase 1: Compilação nativa isolada ($NATIVE_TASK, max 2 jobs C++/Ninja) ==="
+          gradle "$NATIVE_TASK" \
             -PenableLlamaCpp=true \
             -PenableVulkan="$VULKAN_FLAG" \
             -PenableMtmd="$MTMD_FLAG" \
+            -PenableIqkFaAllQuants="$FA_ALL_QUANTS_FLAG" \
             -PllamaCppDir="$GITHUB_WORKSPACE/third_party/ik_llama.cpp" \
-            --no-daemon --stacktrace
+            -Dorg.gradle.jvmargs="-Xmx2g -Dfile.encoding=UTF-8" \
+            --max-workers=1 --no-daemon --console=plain --stacktrace
+
+          echo "=== Fase 2: Empacotamento e R8 ($GRADLE_TASK) ==="
+          gradle "$GRADLE_TASK" \
+            ${LINT_EXCLUDE_ARG} \
+            -PenableLlamaCpp=true \
+            -PenableVulkan="$VULKAN_FLAG" \
+            -PenableMtmd="$MTMD_FLAG" \
+            -PenableIqkFaAllQuants="$FA_ALL_QUANTS_FLAG" \
+            -PllamaCppDir="$GITHUB_WORKSPACE/third_party/ik_llama.cpp" \
+            -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8" \
+            --max-workers=2 --no-daemon --console=plain --stacktrace
 
       - name: Verify native library inside APK
         run: |

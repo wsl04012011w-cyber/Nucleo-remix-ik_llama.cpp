@@ -1,0 +1,736 @@
+﻿2026-12-04T13:31:51.9215875Z Current runner version: '2.338.2'
+2026-12-04T13:31:51.9254953Z ##[group]Runner Image Provisioner
+2026-12-04T13:31:51.9256588Z Hosted Compute Agent
+2026-12-04T13:31:51.9257445Z Version: 20261111.635
+2026-12-04T13:31:51.9258477Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T13:31:51.9259598Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T13:31:51.9260838Z Worker ID: {8e66a19f-b981-4560-abb0-2ccdc6b84bbb}
+2026-12-04T13:31:51.9262220Z Region: eastus
+2026-12-04T13:31:51.9263403Z Cloud: Azure
+2026-12-04T13:31:51.9264336Z ##[endgroup]
+2026-12-04T13:31:51.9267188Z ##[group]Operating System
+2026-12-04T13:31:51.9268422Z Ubuntu
+2026-12-04T13:31:51.9269367Z 26.04.1
+2026-12-04T13:31:51.9270378Z LTS
+2026-12-04T13:31:51.9271266Z ##[endgroup]
+2026-12-04T13:31:51.9272172Z ##[group]Runner Image
+2026-12-04T13:31:51.9273358Z Image: ubuntu-26.04
+2026-12-04T13:31:51.9274398Z Version: 20261129.15.1
+2026-12-04T13:31:51.9276898Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T13:31:51.9279688Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T13:31:51.9281467Z ##[endgroup]
+2026-12-04T13:31:51.9283690Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T13:31:51.9287046Z Contents: read
+2026-12-04T13:31:51.9288146Z Metadata: read
+2026-12-04T13:31:51.9289107Z Packages: read
+2026-12-04T13:31:51.9290179Z ##[endgroup]
+2026-12-04T13:31:51.9293345Z Secret source: Actions
+2026-12-04T13:31:51.9295926Z Cache mode: write
+2026-12-04T13:31:51.9297155Z Prepare workflow directory
+2026-12-04T13:31:51.9908439Z Prepare all required actions
+2026-12-04T13:31:52.0017552Z Getting action download info
+2026-12-04T13:31:52.2119297Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T13:31:52.3193271Z Download action repository 'actions/setup-java@v5' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-04T13:31:52.5154554Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-04T13:31:52.9848488Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T13:31:53.2822753Z Complete job name: Compile arm64-v8a APK with ik_llama.cpp
+2026-12-04T13:31:53.4232254Z ##[group]Run actions/checkout@v4
+2026-12-04T13:31:53.4234153Z with:
+2026-12-04T13:31:53.4235803Z   repository: wsl04012011w-cyber/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:31:53.4248947Z   token: ***
+2026-12-04T13:31:53.4250164Z   ssh-strict: true
+2026-12-04T13:31:53.4251390Z   ssh-user: git
+2026-12-04T13:31:53.4252645Z   persist-credentials: true
+2026-12-04T13:31:53.4254026Z   clean: true
+2026-12-04T13:31:53.4255424Z   sparse-checkout-cone-mode: true
+2026-12-04T13:31:53.4256907Z   fetch-depth: 1
+2026-12-04T13:31:53.4258128Z   fetch-tags: false
+2026-12-04T13:31:53.4259392Z   show-progress: true
+2026-12-04T13:31:53.4260672Z   lfs: false
+2026-12-04T13:31:53.4261867Z   submodules: false
+2026-12-04T13:31:53.4263145Z   set-safe-directory: true
+2026-12-04T13:31:53.4264619Z   allow-unsafe-pr-checkout: false
+2026-12-04T13:31:53.4266524Z env:
+2026-12-04T13:31:53.4267719Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:31:53.4269228Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:31:53.4270652Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:31:53.4272239Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:31:53.4273733Z ##[endgroup]
+2026-12-04T13:31:53.7427070Z Syncing repository: wsl04012011w-cyber/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:31:53.7429685Z ##[group]Getting Git version info
+2026-12-04T13:31:53.7430574Z Working directory is '/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp'
+2026-12-04T13:31:53.7431419Z [command]/usr/bin/git version
+2026-12-04T13:31:53.7437481Z git version 2.56.1
+2026-12-04T13:31:53.7459801Z ##[endgroup]
+2026-12-04T13:31:53.7475686Z Temporarily overriding HOME='/home/runner/work/_temp/cdd9aa88-3b0c-40f7-bfa8-636b6e119118' before making global git config changes
+2026-12-04T13:31:53.7477742Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:31:53.7481693Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:31:53.7560535Z Deleting the contents of '/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp'
+2026-12-04T13:31:53.7563664Z ##[group]Initializing the repository
+2026-12-04T13:31:53.7568969Z [command]/usr/bin/git init /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:31:53.7691147Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T13:31:53.7692807Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T13:31:53.7694323Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T13:31:53.7695805Z hint: call:
+2026-12-04T13:31:53.7696443Z hint:
+2026-12-04T13:31:53.7697113Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T13:31:53.7697834Z hint:
+2026-12-04T13:31:53.7698626Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T13:31:53.7699677Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T13:31:53.7700499Z hint:
+2026-12-04T13:31:53.7700998Z hint: 	git branch -m <name>
+2026-12-04T13:31:53.7701581Z hint:
+2026-12-04T13:31:53.7702277Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T13:31:53.7704427Z Initialized empty Git repository in /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/.git/
+2026-12-04T13:31:53.7718869Z [command]/usr/bin/git remote add origin https://github.com/wsl04012011w-cyber/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:31:53.7800367Z ##[endgroup]
+2026-12-04T13:31:53.7801526Z ##[group]Disabling automatic garbage collection
+2026-12-04T13:31:53.7804750Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T13:31:53.7859857Z ##[endgroup]
+2026-12-04T13:31:53.7860917Z ##[group]Setting up auth
+2026-12-04T13:31:53.7869157Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:31:53.7917180Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:31:53.8506158Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:31:53.8543430Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:31:53.8839676Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:31:53.8882830Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:31:53.9188908Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T13:31:53.9242121Z ##[endgroup]
+2026-12-04T13:31:53.9257992Z ##[group]Fetching the repository
+2026-12-04T13:31:53.9259081Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +bcd88e4af89f1d2f95a1e46f4a1b28cf233bb189:refs/remotes/origin/main
+2026-12-04T13:31:54.4069728Z From https://github.com/wsl04012011w-cyber/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:31:54.4071310Z  * [new ref]         bcd88e4af89f1d2f95a1e46f4a1b28cf233bb189 -> origin/main
+2026-12-04T13:31:54.4075964Z ##[endgroup]
+2026-12-04T13:31:54.4077036Z ##[group]Determining the checkout info
+2026-12-04T13:31:54.4078993Z ##[endgroup]
+2026-12-04T13:31:54.4086131Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T13:31:54.4149656Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T13:31:54.4189482Z ##[group]Checking out the ref
+2026-12-04T13:31:54.4194451Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-04T13:31:54.4498639Z Switched to a new branch 'main'
+2026-12-04T13:31:54.4503151Z branch 'main' set up to track 'origin/main'.
+2026-12-04T13:31:54.4512940Z ##[endgroup]
+2026-12-04T13:31:54.4569473Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T13:31:54.4601253Z bcd88e4af89f1d2f95a1e46f4a1b28cf233bb189
+2026-12-04T13:31:54.4925865Z ##[group]Run actions/checkout@v4
+2026-12-04T13:31:54.4926253Z with:
+2026-12-04T13:31:54.4926519Z   repository: ikawrakow/ik_llama.cpp
+2026-12-04T13:31:54.4926843Z   ref: main
+2026-12-04T13:31:54.4927098Z   path: third_party/ik_llama.cpp
+2026-12-04T13:31:54.4927404Z   fetch-depth: 1
+2026-12-04T13:31:54.4929901Z   token: ***
+2026-12-04T13:31:54.4930161Z   ssh-strict: true
+2026-12-04T13:31:54.4930421Z   ssh-user: git
+2026-12-04T13:31:54.4930688Z   persist-credentials: true
+2026-12-04T13:31:54.4930982Z   clean: true
+2026-12-04T13:31:54.4931252Z   sparse-checkout-cone-mode: true
+2026-12-04T13:31:54.4931570Z   fetch-tags: false
+2026-12-04T13:31:54.4931828Z   show-progress: true
+2026-12-04T13:31:54.4932082Z   lfs: false
+2026-12-04T13:31:54.4932324Z   submodules: false
+2026-12-04T13:31:54.4932616Z   set-safe-directory: true
+2026-12-04T13:31:54.4932922Z   allow-unsafe-pr-checkout: false
+2026-12-04T13:31:54.4933228Z env:
+2026-12-04T13:31:54.4933478Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:31:54.4933826Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:31:54.4934116Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:31:54.4934449Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:31:54.4934756Z ##[endgroup]
+2026-12-04T13:31:54.5916719Z Syncing repository: ikawrakow/ik_llama.cpp
+2026-12-04T13:31:54.5936624Z ##[group]Getting Git version info
+2026-12-04T13:31:54.5956718Z Working directory is '/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp'
+2026-12-04T13:31:54.6013420Z [command]/usr/bin/git version
+2026-12-04T13:31:54.6026184Z git version 2.56.1
+2026-12-04T13:31:54.6028951Z ##[endgroup]
+2026-12-04T13:31:54.6031994Z Temporarily overriding HOME='/home/runner/work/_temp/a5740a05-9cf3-44b6-b8f9-d1ffea882e62' before making global git config changes
+2026-12-04T13:31:54.6033608Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:31:54.6035602Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp
+2026-12-04T13:31:54.6071186Z ##[group]Initializing the repository
+2026-12-04T13:31:54.6076876Z [command]/usr/bin/git init /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp
+2026-12-04T13:31:54.6135648Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T13:31:54.6137039Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T13:31:54.6138344Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T13:31:54.6139385Z hint: call:
+2026-12-04T13:31:54.6141074Z hint:
+2026-12-04T13:31:54.6143072Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T13:31:54.6143944Z hint:
+2026-12-04T13:31:54.6144858Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T13:31:54.6146384Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T13:31:54.6148229Z hint:
+2026-12-04T13:31:54.6148933Z hint: 	git branch -m <name>
+2026-12-04T13:31:54.6149638Z hint:
+2026-12-04T13:31:54.6150806Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T13:31:54.6152088Z Initialized empty Git repository in /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/.git/
+2026-12-04T13:31:54.6154043Z [command]/usr/bin/git remote add origin https://github.com/ikawrakow/ik_llama.cpp
+2026-12-04T13:31:54.6191400Z ##[endgroup]
+2026-12-04T13:31:54.6192796Z ##[group]Disabling automatic garbage collection
+2026-12-04T13:31:54.6197341Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T13:31:54.6238834Z ##[endgroup]
+2026-12-04T13:31:54.6239551Z ##[group]Setting up auth
+2026-12-04T13:31:54.6248730Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:31:54.6288073Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:31:54.6677244Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:31:54.6739403Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:31:54.7162102Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:31:54.7215846Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:31:54.7533748Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T13:31:54.7584926Z ##[endgroup]
+2026-12-04T13:31:54.7586326Z ##[group]Fetching the repository
+2026-12-04T13:31:54.7599956Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-12-04T13:31:57.2542125Z From https://github.com/ikawrakow/ik_llama.cpp
+2026-12-04T13:31:57.2542998Z  * [new branch]      main       -> origin/main
+2026-12-04T13:31:57.2553377Z ##[endgroup]
+2026-12-04T13:31:57.2554045Z ##[group]Determining the checkout info
+2026-12-04T13:31:57.2558656Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-04T13:31:57.2588681Z   origin/main
+2026-12-04T13:31:57.2592687Z ##[endgroup]
+2026-12-04T13:31:57.2599433Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T13:31:57.2642025Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T13:31:57.2679980Z ##[group]Checking out the ref
+2026-12-04T13:31:57.2684250Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-04T13:31:57.7792768Z Switched to a new branch 'main'
+2026-12-04T13:31:57.7793729Z branch 'main' set up to track 'origin/main'.
+2026-12-04T13:31:57.7816001Z ##[endgroup]
+2026-12-04T13:31:57.7864550Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T13:31:57.7894808Z 241f74993899c2d169bbcea80283a197a6f770b2
+2026-12-04T13:31:57.8172209Z ##[group]Run actions/setup-java@v5
+2026-12-04T13:31:57.8172518Z with:
+2026-12-04T13:31:57.8172722Z   distribution: temurin
+2026-12-04T13:31:57.8172949Z   java-version: 21
+2026-12-04T13:31:57.8173156Z   java-package: jdk
+2026-12-04T13:31:57.8173366Z   check-latest: false
+2026-12-04T13:31:57.8173614Z   set-default: true
+2026-12-04T13:31:57.8173829Z   verify-signature: false
+2026-12-04T13:31:57.8174062Z   server-id: github
+2026-12-04T13:31:57.8174291Z   server-username: GITHUB_ACTOR
+2026-12-04T13:31:57.8174552Z   server-password: GITHUB_TOKEN
+2026-12-04T13:31:57.8174798Z   overwrite-settings: true
+2026-12-04T13:31:57.8175024Z   job-status: success
+2026-12-04T13:31:57.8177587Z   token: ***
+2026-12-04T13:31:57.8177856Z   show-download-progress: false
+2026-12-04T13:31:57.8178103Z env:
+2026-12-04T13:31:57.8178290Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:31:57.8178552Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:31:57.8178786Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:31:57.8179105Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:31:57.8179356Z ##[endgroup]
+2026-12-04T13:31:57.9803089Z ##[group]Installed distributions
+2026-12-04T13:31:58.0050744Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-04T13:31:58.0051326Z Setting Java 21.0.13+2 as the default
+2026-12-04T13:31:58.0063906Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-04T13:31:58.0124874Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-04T13:31:58.0125799Z 
+2026-12-04T13:31:58.0126215Z Java configuration:
+2026-12-04T13:31:58.0126676Z   Distribution: temurin
+2026-12-04T13:31:58.0127133Z   Version: 21.0.13+2
+2026-12-04T13:31:58.0127730Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:31:58.0128260Z 
+2026-12-04T13:31:58.0129111Z ##[endgroup]
+2026-12-04T13:31:58.0168711Z Creating settings.xml with server-id: github
+2026-12-04T13:31:58.0169335Z Writing to /home/runner/.m2/settings.xml
+2026-12-04T13:31:58.0170614Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-04T13:31:58.0333915Z ##[group]Run SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+2026-12-04T13:31:58.0334633Z [36;1mSDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"[0m
+2026-12-04T13:31:58.0335142Z [36;1mecho "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"[0m
+2026-12-04T13:31:58.0335958Z [36;1mecho "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"[0m
+2026-12-04T13:31:58.0336294Z [36;1m[0m
+2026-12-04T13:31:58.0336589Z [36;1mSDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"[0m
+2026-12-04T13:31:58.0336983Z [36;1mif [ ! -x "$SDKMANAGER" ]; then[0m
+2026-12-04T13:31:58.0337288Z [36;1m  SDKMANAGER="$(command -v sdkmanager)"[0m
+2026-12-04T13:31:58.0337569Z [36;1mfi[0m
+2026-12-04T13:31:58.0337757Z [36;1m[0m
+2026-12-04T13:31:58.0338032Z [36;1mecho "${SDK_ROOT}/cmdline-tools/latest/bin" >> "$GITHUB_PATH"[0m
+2026-12-04T13:31:58.0338449Z [36;1mecho "${SDK_ROOT}/platform-tools" >> "$GITHUB_PATH"[0m
+2026-12-04T13:31:58.0338798Z [36;1m[0m
+2026-12-04T13:31:58.0338989Z [36;1mset +o pipefail[0m
+2026-12-04T13:31:58.0339325Z [36;1myes | "$SDKMANAGER" --sdk_root="${SDK_ROOT}" --licenses > /dev/null[0m
+2026-12-04T13:31:58.0339705Z [36;1mset -o pipefail[0m
+2026-12-04T13:31:58.0339929Z [36;1m[0m
+2026-12-04T13:31:58.0340175Z [36;1m"$SDKMANAGER" --sdk_root="${SDK_ROOT}" --install \[0m
+2026-12-04T13:31:58.0340499Z [36;1m  "platform-tools" \[0m
+2026-12-04T13:31:58.0340790Z [36;1m  "platforms;${ANDROID_PLATFORM_VERSION}" \[0m
+2026-12-04T13:31:58.0341098Z [36;1m  "platforms;android-36.1" \[0m
+2026-12-04T13:31:58.0341406Z [36;1m  "build-tools;${ANDROID_BUILD_TOOLS_VERSION}" \[0m
+2026-12-04T13:31:58.0341732Z [36;1m  "ndk;${ANDROID_NDK_VERSION}" \[0m
+2026-12-04T13:31:58.0342008Z [36;1m  "cmake;${CMAKE_VERSION}"[0m
+2026-12-04T13:31:58.0385992Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T13:31:58.0386556Z env:
+2026-12-04T13:31:58.0386878Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:31:58.0387304Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:31:58.0387719Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:31:58.0388156Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:31:58.0388780Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:31:58.0389620Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:31:58.0390268Z   MAVEN_ARGS: -ntp
+2026-12-04T13:31:58.0390605Z ##[endgroup]
+2026-12-04T13:32:10.3577787Z yes: standard output: Broken pipe
+2026-12-04T13:32:11.2521073Z Loading package information...                                                  
+2026-12-04T13:32:11.3523474Z Loading local repository...                                                     
+2026-12-04T13:32:11.3524397Z [                                       ] 3% Loading local repository...        
+2026-12-04T13:32:11.3556650Z [                                       ] 3% Fetch remote repository...         
+2026-12-04T13:32:11.7730575Z [=                                      ] 3% Fetch remote repository...         
+2026-12-04T13:32:11.8579932Z [=                                      ] 4% Fetch remote repository...         
+2026-12-04T13:32:11.8995616Z [=                                      ] 5% Fetch remote repository...         
+2026-12-04T13:32:11.9636473Z [==                                     ] 5% Fetch remote repository...         
+2026-12-04T13:32:12.0786586Z [==                                     ] 6% Fetch remote repository...         
+2026-12-04T13:32:12.1626753Z [==                                     ] 7% Fetch remote repository...         
+2026-12-04T13:32:12.1656140Z [==                                     ] 7% Computing updates...               
+2026-12-04T13:32:12.1776480Z [===                                    ] 8% Computing updates...               
+2026-12-04T13:32:12.1972207Z [===                                    ] 10% Computing updates...              
+2026-12-04T13:32:12.6828816Z [===                                    ] 10% Installing CMake 3.31.6           
+2026-12-04T13:32:12.7262892Z [===                                    ] 10% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:12.7910250Z [====                                   ] 10% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:12.8654137Z [====                                   ] 11% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:12.9357238Z [====                                   ] 12% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:12.9829436Z [=====                                  ] 13% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.0040794Z [=====                                  ] 14% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.0162557Z [=====                                  ] 15% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.0256542Z [======                                 ] 15% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.0541958Z [======                                 ] 16% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.2585157Z [======                                 ] 17% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.2817934Z [=======                                ] 18% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.3549763Z [=======                                ] 19% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.3721646Z [=======                                ] 20% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.4164583Z [========                               ] 20% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.4317683Z [========                               ] 21% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:32:13.8646690Z [========                               ] 21% Unzipping...                      
+2026-12-04T13:32:13.8810105Z [========                               ] 21% Unzipping... bin/cmake            
+2026-12-04T13:32:13.9426422Z [========                               ] 22% Unzipping... bin/cmake            
+2026-12-04T13:32:13.9840289Z [=========                              ] 23% Unzipping... bin/cmake            
+2026-12-04T13:32:14.0226201Z [=========                              ] 24% Unzipping... bin/cmake            
+2026-12-04T13:32:14.0269441Z [=========                              ] 24% Unzipping... bin/cpack            
+2026-12-04T13:32:14.0456387Z [=========                              ] 25% Unzipping... bin/cpack            
+2026-12-04T13:32:14.0661992Z [==========                             ] 25% Unzipping... bin/cpack            
+2026-12-04T13:32:14.1061553Z [==========                             ] 26% Unzipping... bin/cpack            
+2026-12-04T13:32:14.1377184Z [==========                             ] 27% Unzipping... bin/cpack            
+2026-12-04T13:32:14.1467712Z [===========                            ] 28% Unzipping... bin/cpack            
+2026-12-04T13:32:14.1802049Z [===========                            ] 28% Unzipping... bin/ctest            
+2026-12-04T13:32:14.2199130Z [===========                            ] 29% Unzipping... bin/ctest            
+2026-12-04T13:32:14.2373657Z [===========                            ] 30% Unzipping... bin/ctest            
+2026-12-04T13:32:14.2541335Z [============                           ] 30% Unzipping... bin/ctest            
+2026-12-04T13:32:14.2728732Z [============                           ] 31% Unzipping... bin/ctest            
+2026-12-04T13:32:14.2738587Z [============                           ] 31% Unzipping... doc/openssl-openssl-3
+2026-12-04T13:32:14.2746004Z [============                           ] 31% Unzipping... doc/cmake-3.31/Copyri
+2026-12-04T13:32:14.2747108Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmlibl
+2026-12-04T13:32:14.2748414Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmlibr
+2026-12-04T13:32:14.2752808Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmzstd
+2026-12-04T13:32:14.2756953Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmcurl
+2026-12-04T13:32:14.2761235Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmzlib
+2026-12-04T13:32:14.2767733Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmnght
+2026-12-04T13:32:14.2772942Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmcppd
+2026-12-04T13:32:14.2780437Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmliba
+2026-12-04T13:32:14.2781223Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmsys/
+2026-12-04T13:32:14.2782255Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmlibu
+2026-12-04T13:32:14.2790255Z [============                           ] 31% Unzipping... share/emacs/site-lisp
+2026-12-04T13:32:14.2805055Z [============                           ] 31% Unzipping... share/vim/vimfiles/sy
+2026-12-04T13:32:14.2809548Z [============                           ] 31% Unzipping... share/vim/vimfiles/in
+2026-12-04T13:32:14.2813182Z [============                           ] 31% Unzipping... share/aclocal/cmake.m
+2026-12-04T13:32:14.2822615Z [============                           ] 31% Unzipping... share/bash-completion
+2026-12-04T13:32:14.5197066Z [============                           ] 31% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:32:14.6424033Z [============                           ] 32% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:32:14.6573116Z [============                           ] 32% Unzipping... share/cmake-3.31/Temp
+2026-12-04T13:32:15.0430254Z [============                           ] 32% Unzipping... share/cmake-3.31/Help
+2026-12-04T13:32:15.0431879Z [============                           ] 32% Unzipping... share/cmake-3.31/incl
+2026-12-04T13:32:15.0433749Z [============                           ] 32% Unzipping... source.properties    
+2026-12-04T13:32:15.0496033Z [============                           ] 32% Unzipping... bin/ninja            
+2026-12-04T13:32:15.0499109Z [============                           ] 32% Unzipping... doc/ninja/LICENSE    
+2026-12-04T13:32:15.0502941Z [============                           ] 32% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:32:15.0588983Z [=============                          ] 33% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:32:15.5381141Z [=====================                  ] 55% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:32:15.5599178Z [=====================                  ] 55% Installing NDK (Side by side) 28.2
+2026-12-04T13:32:15.5940066Z [=====================                  ] 55% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:15.6833018Z [======================                 ] 55% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:15.8634939Z [======================                 ] 56% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:16.0326724Z [======================                 ] 57% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:16.2004443Z [=======================                ] 58% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:16.3622399Z [=======================                ] 59% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:16.4603023Z [=======================                ] 60% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:16.5316713Z [========================               ] 60% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:16.8490596Z [========================               ] 61% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:17.0094578Z [========================               ] 62% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:17.2081777Z [=========================              ] 63% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:17.3917870Z [=========================              ] 64% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:17.4727674Z [=========================              ] 65% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:17.5630846Z [==========================             ] 65% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:17.6831979Z [==========================             ] 66% Downloading android-ndk-r28c-linux
+2026-12-04T13:32:17.8676814Z [==========================             ] 66% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:32:17.8678101Z [==========================             ] 66% Unzipping... android-ndk-r28c/    
+2026-12-04T13:32:17.8683592Z [==========================             ] 66% Unzipping... android-ndk-r28c/READ
+2026-12-04T13:32:17.8700931Z [==========================             ] 66% Unzipping... android-ndk-r28c/meta
+2026-12-04T13:32:17.9608443Z [==========================             ] 66% Unzipping... android-ndk-r28c/shad
+2026-12-04T13:32:17.9610072Z [==========================             ] 66% Unzipping... android-ndk-r28c/ndk-
+2026-12-04T13:32:17.9617155Z [==========================             ] 66% Unzipping... android-ndk-r28c/wrap
+2026-12-04T13:32:17.9621362Z [==========================             ] 66% Unzipping... android-ndk-r28c/ndk-
+2026-12-04T13:32:18.0743350Z [==========================             ] 66% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:19.0168914Z [==========================             ] 67% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:19.9728326Z [===========================            ] 68% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:21.0629908Z [===========================            ] 69% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:21.4800102Z [===========================            ] 70% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:21.9762052Z [============================           ] 70% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:23.1042155Z [============================           ] 71% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:24.2227525Z [============================           ] 72% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:25.4417051Z [=============================          ] 73% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:26.3157682Z [=============================          ] 74% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:26.7225657Z [=============================          ] 75% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:27.1548713Z [==============================         ] 75% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:27.9835869Z [==============================         ] 76% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:28.4574675Z [==============================         ] 77% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:32:28.4723344Z [==============================         ] 77% Unzipping... android-ndk-r28c/buil
+2026-12-04T13:32:28.7225796Z [==============================         ] 77% Unzipping... android-ndk-r28c/sour
+2026-12-04T13:32:28.7247799Z [==============================         ] 77% Unzipping... android-ndk-r28c/NOTI
+2026-12-04T13:32:28.7256195Z [==============================         ] 77% Unzipping... android-ndk-r28c/ndk-
+2026-12-04T13:32:28.7263456Z [==============================         ] 77% Unzipping... android-ndk-r28c/NOTI
+2026-12-04T13:32:28.7299611Z [==============================         ] 77% Unzipping... android-ndk-r28c/pyth
+2026-12-04T13:32:28.7728358Z [==============================         ] 77% Unzipping... android-ndk-r28c/preb
+2026-12-04T13:32:28.7730732Z [==============================         ] 77% Unzipping... android-ndk-r28c/ndk-
+2026-12-04T13:32:28.7744097Z [==============================         ] 77% Unzipping... android-ndk-r28c/sour
+2026-12-04T13:32:28.9995671Z [==============================         ] 77% Unzipping... android-ndk-r28c/simp
+2026-12-04T13:32:28.9996898Z [==============================         ] 77% Unzipping... android-ndk-r28c/CHAN
+2026-12-04T13:32:29.1384950Z [==============================         ] 78% Unzipping... android-ndk-r28c/CHAN
+2026-12-04T13:32:29.1385914Z [=======================================] 100% Unzipping... android-ndk-r28c/CHA
+2026-12-04T13:32:29.1434724Z 
+2026-12-04T13:32:29.1797316Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-04T13:32:29.1797646Z with:
+2026-12-04T13:32:29.1797849Z   gradle-version: 9.3.1
+2026-12-04T13:32:29.1798084Z   cache-disabled: false
+2026-12-04T13:32:29.1798313Z   cache-read-only: false
+2026-12-04T13:32:29.1798541Z   cache-write-only: false
+2026-12-04T13:32:29.1798792Z   cache-overwrite-existing: false
+2026-12-04T13:32:29.1799072Z   cache-cleanup: on-success
+2026-12-04T13:32:29.1799356Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-04T13:32:29.1799678Z   add-job-summary: always
+2026-12-04T13:32:29.1799933Z   add-job-summary-as-pr-comment: never
+2026-12-04T13:32:29.1800233Z   dependency-graph: disabled
+2026-12-04T13:32:29.1800543Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-04T13:32:29.1800913Z   dependency-graph-continue-on-failure: true
+2026-12-04T13:32:29.1801212Z   build-scan-publish: false
+2026-12-04T13:32:29.1801456Z   validate-wrappers: true
+2026-12-04T13:32:29.1801732Z   allow-snapshot-wrappers: false
+2026-12-04T13:32:29.1802011Z   gradle-home-cache-strict-match: false
+2026-12-04T13:32:29.1802291Z   workflow-job-context: null
+2026-12-04T13:32:29.1804690Z   github-token: ***
+2026-12-04T13:32:29.1804954Z env:
+2026-12-04T13:32:29.1805146Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:32:29.1805654Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:32:29.1805903Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:32:29.1806194Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:32:29.1806566Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:32:29.1807056Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:32:29.1807441Z   MAVEN_ARGS: -ntp
+2026-12-04T13:32:29.1807670Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-04T13:32:29.1807979Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-04T13:32:29.1808258Z ##[endgroup]
+2026-12-04T13:32:29.5466506Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-04T13:32:29.5467838Z Preparing cache for cleanup.
+2026-12-04T13:32:29.5469579Z ##[group]Restore Gradle state from cache
+2026-12-04T13:32:29.6261600Z Cache hit for restore-key: gradle-home-v1|Linux-X64|build-apk[ecb0fc2153744197f85dfdb49217527f]-a646e0fc8d132cd9b0bd00ee272db17f49e5c59d
+2026-12-04T13:32:29.9156435Z Received 16697990 of 16697990 (100.0%), 66.9 MBs/sec
+2026-12-04T13:32:29.9158000Z Cache Size: ~16 MB (16697990 B)
+2026-12-04T13:32:29.9188696Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3d08ffc1-4a3d-4c65-aa71-cdc42db5e7a1/cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --use-compress-program unzstd
+2026-12-04T13:32:30.0969395Z Cache restored successfully
+2026-12-04T13:32:30.0980575Z Restored cache entry with key gradle-home-v1|Linux-X64|build-apk[ecb0fc2153744197f85dfdb49217527f]-bcd88e4af89f1d2f95a1e46f4a1b28cf233bb189 to /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 549ms
+2026-12-04T13:32:30.1872881Z Cache hit for: gradle-instrumented-jars-v1-da27189608cc64b8ccdc1e8234084779
+2026-12-04T13:32:30.1907144Z Cache hit for: gradle-groovy-dsl-v1-28b9a41f693ba754e53f6f5a3dfc445c
+2026-12-04T13:32:30.1911810Z Cache hit for: gradle-kotlin-dsl-v1-2cc23deb54c25a98feddbd04c0001672
+2026-12-04T13:32:30.1916653Z Cache hit for: gradle-generated-gradle-jars-v1-cb4b032a7d08b9bf1e84e9eacaebcc29
+2026-12-04T13:32:30.1981491Z Cache hit for: gradle-dependencies-v1-8ecfc73ec1e0e5ba1e4098ce6e601700
+2026-12-04T13:32:30.1984864Z Cache hit for: gradle-transforms-v1-e41a4d8ed3fbc027b96912b31eb74206
+2026-12-04T13:32:30.2825201Z Received 60898 of 60898 (100.0%), 0.7 MBs/sec
+2026-12-04T13:32:30.2826087Z Cache Size: ~0 MB (60898 B)
+2026-12-04T13:32:30.3768231Z Received 92842 of 92842 (100.0%), 0.7 MBs/sec
+2026-12-04T13:32:30.3768952Z Cache Size: ~0 MB (92842 B)
+2026-12-04T13:32:30.3827072Z Received 91710 of 91710 (100.0%), 0.7 MBs/sec
+2026-12-04T13:32:30.3827828Z Cache Size: ~0 MB (91710 B)
+2026-12-04T13:32:30.5689197Z [command]/usr/bin/tar -xf /home/runner/work/_temp/338fc140-1fa1-4c5d-8e44-fe6f6fe202f7/cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --use-compress-program unzstd
+2026-12-04T13:32:30.6301663Z Cache restored successfully
+2026-12-04T13:32:30.6414439Z Restored cache entry with key gradle-instrumented-jars-v1-da27189608cc64b8ccdc1e8234084779 to /home/runner/.gradle/caches/jars-*/*/ in 542ms
+2026-12-04T13:32:30.7035034Z Received 41993404 of 41993404 (100.0%), 80.3 MBs/sec
+2026-12-04T13:32:30.7035900Z Cache Size: ~40 MB (41993404 B)
+2026-12-04T13:32:30.7071626Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3820ed25-495f-4018-9472-81af5b951b1c/cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --use-compress-program unzstd
+2026-12-04T13:32:30.7354730Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ec5c827a-fcbd-4f96-a0cc-d5b1619b5f7e/cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --use-compress-program unzstd
+2026-12-04T13:32:30.7948093Z Cache restored successfully
+2026-12-04T13:32:30.8200300Z Cache restored successfully
+2026-12-04T13:32:30.8202174Z Restored cache entry with key gradle-kotlin-dsl-v1-2cc23deb54c25a98feddbd04c0001672 to /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 720ms
+2026-12-04T13:32:30.8447179Z Restored cache entry with key gradle-groovy-dsl-v1-28b9a41f693ba754e53f6f5a3dfc445c to /home/runner/.gradle/caches/*/groovy-dsl/*/ in 740ms
+2026-12-04T13:32:30.9926328Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4fb9ed2a-d9fe-47f8-865d-2b5c06da3923/cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --use-compress-program unzstd
+2026-12-04T13:32:31.2531494Z Received 100663296 of 627167043 (16.1%), 95.6 MBs/sec
+2026-12-04T13:32:31.2967172Z Received 83886080 of 135823931 (61.8%), 79.7 MBs/sec
+2026-12-04T13:32:31.4167730Z Cache restored successfully
+2026-12-04T13:32:31.4227533Z Restored cache entry with key gradle-generated-gradle-jars-v1-cb4b032a7d08b9bf1e84e9eacaebcc29 to /home/runner/.gradle/caches/9.3.1/generated-gradle-jars/gradle-api-9.3.1.jar in 1324ms
+2026-12-04T13:32:31.5880595Z Received 135823931 of 135823931 (100.0%), 99.9 MBs/sec
+2026-12-04T13:32:31.5884886Z Cache Size: ~130 MB (135823931 B)
+2026-12-04T13:32:31.5926546Z [command]/usr/bin/tar -xf /home/runner/work/_temp/7bfa746f-495b-43d3-965d-d0a9d2df905a/cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --use-compress-program unzstd
+2026-12-04T13:32:32.2581287Z Received 314572800 of 627167043 (50.2%), 149.4 MBs/sec
+2026-12-04T13:32:32.9898096Z Cache restored successfully
+2026-12-04T13:32:32.9956036Z Restored cache entry with key gradle-transforms-v1-e41a4d8ed3fbc027b96912b31eb74206 to /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 2895ms
+2026-12-04T13:32:33.2643974Z Received 566231040 of 627167043 (90.3%), 179.1 MBs/sec
+2026-12-04T13:32:33.4275002Z Received 627167043 of 627167043 (100.0%), 188.1 MBs/sec
+2026-12-04T13:32:33.4277911Z Cache Size: ~598 MB (627167043 B)
+2026-12-04T13:32:33.4417560Z [command]/usr/bin/tar -xf /home/runner/work/_temp/33a1735a-6abc-4bdd-940b-d62eed7b1b3f/cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --use-compress-program unzstd
+2026-12-04T13:32:34.5576790Z Cache restored successfully
+2026-12-04T13:32:34.6425163Z Restored cache entry with key gradle-dependencies-v1-8ecfc73ec1e0e5ba1e4098ce6e601700 to /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 4542ms
+2026-12-04T13:32:34.6555533Z ##[endgroup]
+2026-12-04T13:32:34.7149204Z ##[group]All Gradle Wrapper jars are valid
+2026-12-04T13:32:34.7150707Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-04T13:32:34.7151488Z   b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13 gradle/wrapper/gradle-wrapper.jar
+2026-12-04T13:32:34.7153719Z   e996d452d2645e70c01c11143ca2d3742734a28da2bf61f25c82bdc288c9e637 third_party/ik_llama.cpp/examples/llama.android/gradle/wrapper/gradle-wrapper.jar
+2026-12-04T13:32:34.7155602Z ##[endgroup]
+2026-12-04T13:32:34.7566460Z ##[group]Provision Gradle 9.3.1
+2026-12-04T13:32:42.7728289Z Cache hit for: gradle-9.3.1
+2026-12-04T13:32:43.4019576Z Received 136943103 of 136943103 (100.0%), 224.0 MBs/sec
+2026-12-04T13:32:43.4021500Z Cache Size: ~131 MB (136943103 B)
+2026-12-04T13:32:43.4050991Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0a6e4521-639a-4226-b239-178418d1bcf1/cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --use-compress-program unzstd
+2026-12-04T13:32:43.5914241Z Cache restored successfully
+2026-12-04T13:32:43.5977464Z Restored Gradle distribution gradle-9.3.1 from cache to /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-9.3.1-bin.zip
+2026-12-04T13:32:43.5995669Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-9.3.1-bin.zip
+2026-12-04T13:32:44.5789292Z Extracted Gradle 9.3.1 to /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-9.3.1
+2026-12-04T13:32:44.5791041Z Provisioned Gradle executable /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-9.3.1/bin/gradle
+2026-12-04T13:32:44.5792643Z ##[endgroup]
+2026-12-04T13:32:44.6122832Z ##[group]Run if [ -f debug.keystore.base64 ]; then
+2026-12-04T13:32:44.6123353Z [36;1mif [ -f debug.keystore.base64 ]; then[0m
+2026-12-04T13:32:44.6123786Z [36;1m  base64 -d debug.keystore.base64 > debug.keystore[0m
+2026-12-04T13:32:44.6124156Z [36;1melse[0m
+2026-12-04T13:32:44.6124492Z [36;1m  keytool -genkeypair -v -keystore debug.keystore \[0m
+2026-12-04T13:32:44.6124979Z [36;1m    -storepass android -alias androiddebugkey -keypass android \[0m
+2026-12-04T13:32:44.6125839Z [36;1m    -keyalg RSA -keysize 2048 -validity 10000 \[0m
+2026-12-04T13:32:44.6126480Z [36;1m    -dname "CN=Android Debug,O=Android,C=US"[0m
+2026-12-04T13:32:44.6127019Z [36;1mfi[0m
+2026-12-04T13:32:44.6165514Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:32:44.6165895Z env:
+2026-12-04T13:32:44.6166132Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:32:44.6166442Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:32:44.6166728Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:32:44.6167106Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:32:44.6167542Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:32:44.6168140Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:32:44.6168599Z   MAVEN_ARGS: -ntp
+2026-12-04T13:32:44.6168907Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-04T13:32:44.6169259Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-04T13:32:44.6169622Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-04T13:32:44.6169968Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-04T13:32:44.6170302Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-04T13:32:44.6170656Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-04T13:32:44.6171142Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-04T13:32:44.6171675Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-04T13:32:44.6172043Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-04T13:32:44.6172363Z ##[endgroup]
+2026-12-04T13:32:45.3200227Z Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 10,000 days
+2026-12-04T13:32:45.3219799Z 	for: CN=Android Debug, O=Android, C=US
+2026-12-04T13:32:45.4266570Z [Storing debug.keystore]
+2026-12-04T13:32:45.5249611Z ##[group]Run gradle :app:testDebugUnitTest --no-daemon
+2026-12-04T13:32:45.5250450Z [36;1mgradle :app:testDebugUnitTest --no-daemon[0m
+2026-12-04T13:32:45.5299091Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:32:45.5299589Z env:
+2026-12-04T13:32:45.5299984Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:32:45.5300533Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:32:45.5301035Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:32:45.5301625Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:32:45.5302396Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:32:45.5303411Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:32:45.5304218Z   MAVEN_ARGS: -ntp
+2026-12-04T13:32:45.5304717Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-04T13:32:45.5305548Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-04T13:32:45.5306186Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-04T13:32:45.5306833Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-04T13:32:45.5307424Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-04T13:32:45.5308034Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-04T13:32:45.5308904Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-04T13:32:45.5309857Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-04T13:32:45.5310517Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-04T13:32:45.5311067Z ##[endgroup]
+2026-12-04T13:32:46.3558182Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-04T13:32:47.9514524Z Daemon will be stopped at the end of the build 
+2026-12-04T13:32:49.7517543Z Calculating task graph as no cached configuration is available for tasks: :app:testDebugUnitTest
+2026-12-04T13:33:07.4547867Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-12-04T13:33:07.4578651Z > Task :app:preBuild UP-TO-DATE
+2026-12-04T13:33:07.4616322Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-04T13:33:07.4650619Z > Task :app:generateDebugBuildConfig FROM-CACHE
+2026-12-04T13:33:07.4678074Z > Task :app:processDebugGoogleServices FROM-CACHE
+2026-12-04T13:33:07.4702503Z > Task :app:generateDebugResources FROM-CACHE
+2026-12-04T13:33:07.5520773Z > Task :app:javaPreCompileDebug FROM-CACHE
+2026-12-04T13:33:07.5536781Z > Task :app:packageDebugResources FROM-CACHE
+2026-12-04T13:33:07.6514990Z > Task :app:mapDebugSourceSetPaths
+2026-12-04T13:33:07.8537032Z > Task :app:processDebugNavigationResources FROM-CACHE
+2026-12-04T13:33:07.9526623Z > Task :app:checkDebugAarMetadata
+2026-12-04T13:33:07.9533327Z > Task :app:compileDebugNavigationResources FROM-CACHE
+2026-12-04T13:33:07.9534306Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-04T13:33:07.9535183Z > Task :app:extractDeepLinksDebug FROM-CACHE
+2026-12-04T13:33:08.0509709Z > Task :app:mergeDebugResources FROM-CACHE
+2026-12-04T13:33:08.0510746Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-12-04T13:33:08.0511457Z > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-04T13:33:09.0518305Z > Task :app:parseDebugLocalResources FROM-CACHE
+2026-12-04T13:33:09.0519379Z > Task :app:generateDebugRFile FROM-CACHE
+2026-12-04T13:33:09.1534572Z > Task :app:processDebugMainManifest FROM-CACHE
+2026-12-04T13:33:09.1574258Z > Task :app:processDebugManifest FROM-CACHE
+2026-12-04T13:33:09.1590309Z > Task :app:processDebugManifestForPackage FROM-CACHE
+2026-12-04T13:33:09.1630948Z > Task :app:kspDebugKotlin FROM-CACHE
+2026-12-04T13:33:09.3526863Z > Task :app:mergeDebugAssets
+2026-12-04T13:33:09.3532073Z > Task :app:processDebugResources FROM-CACHE
+2026-12-04T13:33:09.5511245Z > Task :app:packageDebugUnitTestForUnitTest
+2026-12-04T13:33:09.6520320Z > Task :app:compileDebugKotlin FROM-CACHE
+2026-12-04T13:33:09.7536669Z > Task :app:processDebugUnitTestManifest
+2026-12-04T13:33:09.7556124Z > Task :app:processDebugJavaRes
+2026-12-04T13:33:09.7592014Z > Task :app:generateDebugUnitTestConfig
+2026-12-04T13:33:10.7536704Z > Task :app:compileDebugJavaWithJavac FROM-CACHE
+2026-12-04T13:33:10.8516757Z > Task :app:bundleDebugClassesToCompileJar
+2026-12-04T13:33:10.8529333Z > Task :app:bundleDebugClassesToRuntimeJar
+2026-12-04T13:33:10.8556355Z > Task :app:kspDebugUnitTestKotlin FROM-CACHE
+2026-12-04T13:33:10.9537069Z > Task :app:compileDebugUnitTestKotlin FROM-CACHE
+2026-12-04T13:33:10.9542950Z > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-04T13:33:10.9596335Z > Task :app:processDebugUnitTestJavaRes
+2026-12-04T13:33:11.0547140Z > Task :app:testDebugUnitTest FROM-CACHE
+2026-12-04T13:33:11.1510605Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796391170932.json
+2026-12-04T13:33:11.1511768Z 
+2026-12-04T13:33:11.1512978Z BUILD SUCCESSFUL in 25s
+2026-12-04T13:33:11.1513713Z 33 actionable tasks: 11 executed, 22 from cache
+2026-12-04T13:33:11.1514435Z Configuration cache entry stored.
+2026-12-04T13:33:11.3139837Z ##[group]Run VARIANT="release"
+2026-12-04T13:33:11.3140235Z [36;1mVARIANT="release"[0m
+2026-12-04T13:33:11.3140522Z [36;1mVULKAN_FLAG="false"[0m
+2026-12-04T13:33:11.3140855Z [36;1mif [ "push" = "workflow_dispatch" ]; then[0m
+2026-12-04T13:33:11.3141219Z [36;1m  MTMD_FLAG=""[0m
+2026-12-04T13:33:11.3141483Z [36;1melse[0m
+2026-12-04T13:33:11.3141726Z [36;1m  MTMD_FLAG="true"[0m
+2026-12-04T13:33:11.3141993Z [36;1mfi[0m
+2026-12-04T13:33:11.3142221Z [36;1m[0m
+2026-12-04T13:33:11.3142468Z [36;1mif [ "$VARIANT" = "release" ]; then[0m
+2026-12-04T13:33:11.3142826Z [36;1m  if [ -n "" ]; then[0m
+2026-12-04T13:33:11.3143171Z [36;1m    echo "" | base64 -d > my-upload-key.jks[0m
+2026-12-04T13:33:11.3143522Z [36;1m  else[0m
+2026-12-04T13:33:11.3144082Z [36;1m    echo "RELEASE_KEYSTORE_BASE64 ausente; convertendo debug.keystore (alias upload) para assinar assembleRelease"[0m
+2026-12-04T13:33:11.3144710Z [36;1m    rm -f my-upload-key.jks[0m
+2026-12-04T13:33:11.3145071Z [36;1m    keytool -importkeystore \[0m
+2026-12-04T13:33:11.3145948Z [36;1m      -srckeystore debug.keystore -srcstorepass android -srcalias androiddebugkey \[0m
+2026-12-04T13:33:11.3146713Z [36;1m      -destkeystore my-upload-key.jks -deststorepass android -destalias upload -destkeypass android \[0m
+2026-12-04T13:33:11.3147307Z [36;1m      -noprompt[0m
+2026-12-04T13:33:11.3147692Z [36;1m    export KEYSTORE_PATH="$GITHUB_WORKSPACE/my-upload-key.jks"[0m
+2026-12-04T13:33:11.3148132Z [36;1m    export STORE_PASSWORD="android"[0m
+2026-12-04T13:33:11.3148486Z [36;1m    export KEY_PASSWORD="android"[0m
+2026-12-04T13:33:11.3148809Z [36;1m  fi[0m
+2026-12-04T13:33:11.3149065Z [36;1m  GRADLE_TASK="assembleRelease"[0m
+2026-12-04T13:33:11.3149373Z [36;1melse[0m
+2026-12-04T13:33:11.3149629Z [36;1m  GRADLE_TASK="assembleDebug"[0m
+2026-12-04T13:33:11.3149936Z [36;1mfi[0m
+2026-12-04T13:33:11.3150161Z [36;1m[0m
+2026-12-04T13:33:11.3150394Z [36;1mgradle "$GRADLE_TASK" \[0m
+2026-12-04T13:33:11.3150711Z [36;1m  -PenableLlamaCpp=true \[0m
+2026-12-04T13:33:11.3151047Z [36;1m  -PenableVulkan="$VULKAN_FLAG" \[0m
+2026-12-04T13:33:11.3151385Z [36;1m  -PenableMtmd="$MTMD_FLAG" \[0m
+2026-12-04T13:33:11.3151801Z [36;1m  -PllamaCppDir="$GITHUB_WORKSPACE/third_party/ik_llama.cpp" \[0m
+2026-12-04T13:33:11.3152231Z [36;1m  --no-daemon --stacktrace[0m
+2026-12-04T13:33:11.3184970Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:33:11.3185410Z env:
+2026-12-04T13:33:11.3185755Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:33:11.3186077Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:33:11.3186363Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:33:11.3186696Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:33:11.3187136Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:33:11.3187695Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:33:11.3188343Z   MAVEN_ARGS: -ntp
+2026-12-04T13:33:11.3188622Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-04T13:33:11.3188970Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-04T13:33:11.3189341Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-04T13:33:11.3189691Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-04T13:33:11.3190021Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-04T13:33:11.3190361Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-04T13:33:11.3190861Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-04T13:33:11.3191393Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-04T13:33:11.3191757Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-04T13:33:11.3192071Z   STORE_PASSWORD: 
+2026-12-04T13:33:11.3192323Z   KEY_PASSWORD: 
+2026-12-04T13:33:11.3192562Z ##[endgroup]
+2026-12-04T13:33:11.3250562Z RELEASE_KEYSTORE_BASE64 ausente; convertendo debug.keystore (alias upload) para assinar assembleRelease
+2026-12-04T13:33:11.4607110Z Importing keystore debug.keystore to my-upload-key.jks...
+2026-12-04T13:33:12.5443419Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-04T13:33:13.6404167Z Daemon will be stopped at the end of the build 
+2026-12-04T13:33:15.1421957Z Calculating task graph as no cached configuration is available for tasks: assembleRelease
+2026-12-04T13:33:24.9464461Z > Task :app:generateReleaseAssets UP-TO-DATE
+2026-12-04T13:33:24.9476077Z > Task :app:preBuild UP-TO-DATE
+2026-12-04T13:33:24.9506093Z > Task :app:preReleaseBuild UP-TO-DATE
+2026-12-04T13:33:25.1446894Z > Task :app:processReleaseGoogleServices FROM-CACHE
+2026-12-04T13:33:25.1496532Z > Task :app:generateReleaseBuildConfig FROM-CACHE
+2026-12-04T13:33:25.1526372Z > Task :app:generateReleaseResources FROM-CACHE
+2026-12-04T13:33:25.2426725Z > Task :app:packageReleaseResources FROM-CACHE
+2026-12-04T13:33:25.4466621Z > Task :app:processReleaseNavigationResources FROM-CACHE
+2026-12-04T13:33:25.5416379Z > Task :app:parseReleaseLocalResources FROM-CACHE
+2026-12-04T13:33:25.5447236Z > Task :app:mergeReleaseJniLibFolders
+2026-12-04T13:33:25.5556495Z > Task :app:generateReleaseRFile FROM-CACHE
+2026-12-04T13:33:25.6426536Z > Task :app:javaPreCompileRelease FROM-CACHE
+2026-12-04T13:33:25.6456194Z > Task :app:checkReleaseDuplicateClasses
+2026-12-04T13:33:25.7413608Z > Task :app:kspReleaseKotlin FROM-CACHE
+2026-12-04T13:33:25.7507512Z > Task :app:mergeReleaseArtProfile
+2026-12-04T13:33:25.8401707Z > Task :app:mapReleaseSourceSetPaths
+2026-12-04T13:33:25.8427256Z > Task :app:compileReleaseNavigationResources FROM-CACHE
+2026-12-04T13:33:25.8456652Z > Task :app:checkReleaseAarMetadata
+2026-12-04T13:33:25.8476182Z > Task :app:createReleaseCompatibleScreenManifests
+2026-12-04T13:33:25.8486803Z > Task :app:extractDeepLinksRelease FROM-CACHE
+2026-12-04T13:33:26.0407778Z > Task :app:processReleaseMainManifest FROM-CACHE
+2026-12-04T13:33:26.0436770Z > Task :app:processReleaseManifest FROM-CACHE
+2026-12-04T13:33:26.0466327Z > Task :app:processReleaseManifestForPackage FROM-CACHE
+2026-12-04T13:33:26.1456529Z > Task :app:extractProguardFiles
+2026-12-04T13:33:26.1472375Z > Task :app:mergeReleaseStartupProfile
+2026-12-04T13:33:26.2406899Z > Task :app:mergeReleaseAssets
+2026-12-04T13:33:26.2411081Z > Task :app:compressReleaseAssets FROM-CACHE
+2026-12-04T13:33:26.3436673Z > Task :app:compileReleaseKotlin FROM-CACHE
+2026-12-04T13:33:26.3437789Z > Task :app:mergeReleaseResources FROM-CACHE
+2026-12-04T13:33:26.5403250Z > Task :app:extractReleaseVersionControlInfo
+2026-12-04T13:33:26.5416377Z > Task :app:processReleaseJavaRes
+2026-12-04T13:33:26.6446766Z > Task :app:processReleaseResources FROM-CACHE
+2026-12-04T13:33:26.6478361Z > Task :app:validateSigningRelease
+2026-12-04T13:33:26.6532571Z > Task :app:writeReleaseAppMetadata
+2026-12-04T13:33:26.7416607Z > Task :app:writeReleaseSigningConfigVersions
+2026-12-04T13:33:27.4493197Z > Task :app:configureCMakeRelease[arm64-v8a]
+2026-12-04T13:33:28.2426597Z > Task :app:mergeReleaseJavaResource
+2026-12-04T13:33:30.8416520Z > Task :app:compileReleaseJavaWithJavac
+2026-12-04T13:33:30.8506421Z > Task :app:mergeReleaseGeneratedProguardFiles
+2026-12-04T13:33:34.6446804Z > Task :app:expandReleaseArtProfileWildcards
+2026-12-04T13:33:38.8408819Z > Task :app:produceReleaseComposeMapping
+2026-12-04T13:33:38.8486743Z > Task :app:reportReleaseComposeMappingErrors
+2026-12-04T13:33:40.2449175Z > Task :app:generateReleaseLintVitalReportModel
+2026-12-04T13:33:50.4445833Z 
+2026-12-04T13:33:50.4477575Z > Task :app:buildCMakeRelease[arm64-v8a]
+2026-12-04T13:33:50.4578952Z C/C++: ninja: Entering directory `/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/.cxx/Release/2l35421y/arm64-v8a'
+2026-12-04T13:33:50.4607136Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml-quants.c:16001:13: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:33:50.4654977Z C/C++:  16001 |             break;
+2026-12-04T13:33:50.4671683Z C/C++:        |             ^~~~~
+2026-12-04T13:33:50.4685922Z C/C++: 1 warning generated.
+2026-12-04T13:34:04.6425914Z 
+2026-12-04T13:34:04.6556577Z > Task :app:minifyReleaseWithR8
+2026-12-04T13:34:08.8416545Z > Task :app:lintVitalAnalyzeRelease
+2026-12-04T13:34:20.5475903Z 
+2026-12-04T13:34:20.5506558Z > Task :app:buildCMakeRelease[arm64-v8a]
+2026-12-04T13:34:20.5593671Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:25585:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:34:20.5626049Z C/C++:  25585 |             } break;
+2026-12-04T13:34:20.5686130Z C/C++:        |               ^~~~~
+2026-12-04T13:34:20.5807322Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29638:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:34:20.5876246Z C/C++:  29638 |             } break;
+2026-12-04T13:34:20.5956593Z C/C++:        |               ^~~~~
+2026-12-04T13:34:20.6035133Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29634:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:34:20.6116401Z C/C++:  29634 |             } break;
+2026-12-04T13:34:20.6156187Z C/C++:        |               ^~~~~
+2026-12-04T13:34:20.6197043Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29630:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:34:20.6198524Z C/C++:  29630 |             } break;
+2026-12-04T13:34:20.6199035Z C/C++:        |               ^~~~~
+2026-12-04T13:34:20.6200381Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31511:16: warning: unused variable 'g_hc_n_threads' [-Wunused-variable]
+2026-12-04T13:34:20.6201841Z C/C++:  31511 | static int     g_hc_n_threads = 0;
+2026-12-04T13:34:20.6202464Z C/C++:        |                ^~~~~~~~~~~~~~
+2026-12-04T13:34:20.6203876Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31512:16: warning: unused variable 'g_hc_n_aff' [-Wunused-variable]
+2026-12-04T13:34:20.6205565Z C/C++:  31512 | static int     g_hc_n_aff     = 0;
+2026-12-04T13:34:20.6206194Z C/C++:        |                ^~~~~~~~~~
+2026-12-04T13:34:20.6207523Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31513:16: warning: unused variable 'g_hc_aff' [-Wunused-variable]
+2026-12-04T13:34:20.6208907Z C/C++:  31513 | static int32_t g_hc_aff[GGML_HC_MAX_AFFINITY];
+2026-12-04T13:34:20.6209630Z C/C++:        |                ^~~~~~~~
+2026-12-04T13:34:20.6211013Z C/C++: 7 warnings generated.
+2026-12-04T13:36:28.7426466Z 
+2026-12-04T13:36:28.7547106Z > Task :app:lintVitalReportRelease
+2026-12-04T13:36:28.8536883Z > Task :app:lintVitalRelease
+2026-12-04T13:37:37.3427002Z > Task :app:convertShrunkResourcesToBinaryRelease
+2026-12-04T13:37:37.6416602Z > Task :app:optimizeReleaseResources
+2026-12-04T13:37:40.3432874Z > Task :app:mergeReleaseComposeMapping
+2026-12-04T13:37:41.1426708Z > Task :app:compileReleaseArtProfile
+2026-12-04T13:42:20.0786243Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-04T13:42:20.4621815Z ##[error]The operation was canceled.
+2026-12-04T13:42:20.5336816Z Cleaning up orphan processes
+2026-12-04T13:42:20.7160290Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

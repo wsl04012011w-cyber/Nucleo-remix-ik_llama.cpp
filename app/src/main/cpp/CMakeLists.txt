@@ -4,6 +4,11 @@ project(nucleo_llama LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Limita concorrência do Ninja para evitar OOM ao compilar templates pesados do ik_llama.cpp em CI (~16 GB RAM)
+set_property(GLOBAL PROPERTY JOB_POOLS compile=2 link=1)
+set(CMAKE_JOB_POOL_COMPILE compile)
+set(CMAKE_JOB_POOL_LINK link)
+
 # Caminho do repositório ik_llama.cpp (passado pelo Gradle/CI via -DLLAMA_CPP_DIR=...)
 if(NOT DEFINED LLAMA_CPP_DIR)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../third_party/ik_llama.cpp/CMakeLists.txt")
@@ -19,6 +24,7 @@ endif()
 
 option(NUCLEO_ENABLE_VULKAN "Habilitar backend Vulkan no ggml/ik_llama.cpp" OFF)
 option(NUCLEO_ENABLE_MTMD "Compilar suporte multimodal (libmtmd) para imagens" ON)
+option(NUCLEO_ENABLE_IQK_FA_ALL_QUANTS "Compilar FlashAttention IQK para todos os tipos de KV quantizado (aumenta muito RAM/tempo de build)" OFF)
 
 # ==============================================================================
 # Configurações e otimizações de CPU para ik_llama.cpp no Android (arm64-v8a)
@@ -32,9 +38,13 @@ set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
 #    no sistema Android; utiliza o threadpool nativo leve do ggml.
 set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
 
-# 3. Otimizações CPU exclusivas do ik_llama.cpp (IQK matmul + Flash Attention p/ KV quantizado)
+# 3. Otimizações CPU exclusivas do ik_llama.cpp (IQK matmul + Flash Attention baseline; FA para todos quants é opcional)
 set(GGML_IQK_MUL_MAT ON CACHE BOOL "" FORCE)
-set(GGML_IQK_FA_ALL_QUANTS ON CACHE BOOL "" FORCE)
+if(NUCLEO_ENABLE_IQK_FA_ALL_QUANTS)
+    set(GGML_IQK_FA_ALL_QUANTS ON CACHE BOOL "" FORCE)
+else()
+    set(GGML_IQK_FA_ALL_QUANTS OFF CACHE BOOL "" FORCE)
+endif()
 
 # 4. ISA alvo armv8.2-a+dotprod+fp16 + KleidiAI (quando disponível no fork)
 #    android.toolchain.cmake define CMAKE_*_FLAGS_* como variáveis normais (que sombreiam CACHE),
