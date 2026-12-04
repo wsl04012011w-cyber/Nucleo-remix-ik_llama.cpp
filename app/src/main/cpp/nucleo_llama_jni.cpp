@@ -5,7 +5,9 @@
 #include <atomic>
 #include <cctype>
 #include <chrono>
+#include <cmath>
 #include <cstdarg>
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -13,7 +15,9 @@
 #include <deque>
 #include <exception>
 #include <fstream>
+#include <limits>
 #include <mutex>
+#include <random>
 #include <sched.h>
 #include <sstream>
 #include <string>
@@ -112,12 +116,17 @@ bool g_loaded_affinity = true;
 std::vector<llama_token> g_cached_tokens;
 std::string g_cached_tmpl_lower;
 
+#ifdef NUCLEO_HAS_SAMPLER_CHAIN
 llama_sampler * g_cached_sampler = nullptr;
 int32_t g_sampler_n_vocab = -1;
 float g_sampler_temp = -1.0f;
 float g_sampler_top_p = -1.0f;
 int32_t g_sampler_top_k = -1;
 float g_sampler_repeat_penalty = -1.0f;
+#else
+std::vector<llama_token> g_recent_tokens;
+std::mt19937 g_sampler_rng{std::random_device{}()};
+#endif
 
 #ifdef NUCLEO_HAS_LLAMA_COMMON
 decltype(common_chat_templates_init(nullptr, "")) g_cached_chat_templates{nullptr};
@@ -210,7 +219,7 @@ inline llama_model * nucleo_model_load_from_file(const char * path_model, llama_
 
 inline void nucleo_model_free(llama_model * model) {
     if (model == nullptr) return;
-#ifdef NUCLEO_HAS_MODEL_LOAD_API
+#ifdef NUCLEO_HAS_MODEL_FREE_API
     llama_model_free(model);
 #else
     llama_free_model(model);
@@ -301,21 +310,44 @@ inline bool nucleo_vocab_is_eog(NucleoVocab model, llama_token token) {
 }
 #endif
 
-template <typename Fn>
-inline int32_t invoke_token_to_piece(
-    Fn fn,
-    NucleoVocab vocab,
+template <typename ModelPtr, typename VocabPtr>
+inline int32_t nucleo_tokenize(
+    ModelPtr model,
+    VocabPtr vocab,
+    const char * text,
+    int32_t text_len,
+    llama_token * tokens,
+    int32_t n_tokens_max,
+    bool add_special,
+    bool parse_special
+) {
+    if constexpr (requires { ::llama_tokenize(vocab, text, text_len, tokens, n_tokens_max, add_special, parse_special); }) {
+        return ::llama_tokenize(vocab, text, text_len, tokens, n_tokens_max, add_special, parse_special);
+    } else {
+        return ::llama_tokenize(model, text, text_len, tokens, n_tokens_max, add_special, parse_special);
+    }
+}
+
+template <typename ModelPtr, typename VocabPtr>
+inline int32_t nucleo_token_to_piece(
+    ModelPtr model,
+    VocabPtr vocab,
     llama_token token,
     char * buf,
     int32_t length,
     int32_t lstrip,
     bool special
 ) {
-    if constexpr (std::is_invocable_r_v<int32_t, Fn, NucleoVocab, llama_token, char *, int32_t, int32_t, bool>) {
-        return fn(vocab, token, buf, length, lstrip, special);
+    if constexpr (requires { ::llama_token_to_piece(vocab, token, buf, length, lstrip, special); }) {
+        return ::llama_token_to_piece(vocab, token, buf, length, lstrip, special);
+    } else if constexpr (requires { ::llama_token_to_piece(model, token, buf, length, lstrip, special); }) {
+        return ::llama_token_to_piece(model, token, buf, length, lstrip, special);
+    } else if constexpr (requires { ::llama_token_to_piece(vocab, token, buf, length, special); }) {
+        (void) lstrip;
+        return ::llama_token_to_piece(vocab, token, buf, length, special);
     } else {
         (void) lstrip;
-        return fn(vocab, token, buf, length, special);
+        return ::llama_token_to_piece(model, token, buf, length, special);
     }
 }
 
@@ -370,6 +402,7 @@ inline void reset_chat_templates_ptr(Ptr & ptr) {
 }
 
 void free_cached_sampler_locked() {
+#ifdef NUCLEO_HAS_SAMPLER_CHAIN
     if (g_cached_sampler != nullptr) {
         llama_sampler_free(g_cached_sampler);
         g_cached_sampler = nullptr;
@@ -379,6 +412,9 @@ void free_cached_sampler_locked() {
     g_sampler_top_p = -1.0f;
     g_sampler_top_k = -1;
     g_sampler_repeat_penalty = -1.0f;
+#else
+    g_recent_tokens.clear();
+#endif
 }
 
 #ifdef NUCLEO_HAS_MTMD
@@ -755,6 +791,21 @@ struct has_mtmd_media_marker : std::false_type {};
 template <typename T>
 struct has_mtmd_media_marker<T, std::void_t<decltype(std::declval<T &>().media_marker)>> : std::true_type {};
 
+template <typename MtmdParams>
+void configure_mtmd_params(MtmdParams & mparams, int n_threads) {
+    mparams.use_gpu = llama_supports_gpu_offload();
+    mparams.n_threads = n_threads;
+    if constexpr (has_mtmd_print_timings<MtmdParams>::value) {
+        mparams.print_timings = false;
+    }
+    if constexpr (has_mtmd_warmup<MtmdParams>::value) {
+        mparams.warmup = false;
+    }
+    if constexpr (has_mtmd_media_marker<MtmdParams>::value) {
+        mparams.media_marker = mtmd_default_marker();
+    }
+}
+
 bool model_may_have_integrated_vision_locked() {
     if (g_model == nullptr) return false;
     if (g_cached_tmpl_lower.find("<|vision_start|>") != std::string::npos ||
@@ -813,17 +864,7 @@ bool load_mmproj_locked(const std::string & mmproj_path, bool is_integrated_prob
 
     const auto t0 = std::chrono::steady_clock::now();
     mtmd_context_params mparams = mtmd_context_params_default();
-    mparams.use_gpu = llama_supports_gpu_offload();
-    mparams.n_threads = recommended_prefill_threads();
-    if constexpr (has_mtmd_print_timings<mtmd_context_params>::value) {
-        mparams.print_timings = false;
-    }
-    if constexpr (has_mtmd_warmup<mtmd_context_params>::value) {
-        mparams.warmup = false;
-    }
-    if constexpr (has_mtmd_media_marker<mtmd_context_params>::value) {
-        mparams.media_marker = mtmd_default_marker();
-    }
+    configure_mtmd_params(mparams, recommended_prefill_threads());
 
     g_mtmd_ctx = mtmd_init_from_file(mmproj_path.c_str(), g_model, mparams);
     if (g_mtmd_ctx == nullptr) {
@@ -936,6 +977,7 @@ void configure_context_params(
     }
 }
 
+#ifdef NUCLEO_HAS_SAMPLER_CHAIN
 // Compatibilidade automática com assinaturas de llama_sampler_init_penalties (4 ou 5 argumentos com n_vocab)
 template <typename Fn>
 llama_sampler * invoke_penalties_sampler(
@@ -952,6 +994,154 @@ llama_sampler * invoke_penalties_sampler(
         return fn(penalty_last_n, penalty_repeat, penalty_freq, penalty_present);
     }
 }
+#else
+inline const float * nucleo_get_last_logits(llama_context * ctx) {
+#ifdef NUCLEO_HAS_LOGITS_ITH
+    return llama_get_logits_ith(ctx, -1);
+#else
+    return llama_get_logits(ctx);
+#endif
+}
+
+llama_token sample_token_fallback(
+    llama_context * ctx,
+    int32_t n_vocab,
+    float temperature,
+    float top_p,
+    int32_t top_k,
+    float repeat_penalty
+) {
+    const float * logits = nucleo_get_last_logits(ctx);
+    if (logits == nullptr || n_vocab <= 0) {
+        return 0;
+    }
+
+    auto record_token = [](llama_token tok) {
+        if (g_recent_tokens.size() >= 64) {
+            g_recent_tokens.erase(g_recent_tokens.begin());
+        }
+        g_recent_tokens.push_back(tok);
+    };
+
+    const bool apply_penalty = (std::abs(repeat_penalty - 1.0f) > 1e-4f) && !g_recent_tokens.empty();
+
+    if (temperature <= 0.01f && !apply_penalty) {
+        llama_token best_id = 0;
+        float best_val = -std::numeric_limits<float>::infinity();
+        for (int32_t i = 0; i < n_vocab; ++i) {
+            const float v = logits[i];
+            if (std::isfinite(v) && v > best_val) {
+                best_val = v;
+                best_id = static_cast<llama_token>(i);
+            }
+        }
+        record_token(best_id);
+        return best_id;
+    }
+
+    thread_local std::vector<float> adjusted;
+    adjusted.assign(logits, logits + n_vocab);
+
+    if (apply_penalty) {
+        llama_token unique_recent[64];
+        size_t unique_count = 0;
+        for (llama_token tok : g_recent_tokens) {
+            if (tok < 0 || tok >= n_vocab) continue;
+            bool seen = false;
+            for (size_t j = 0; j < unique_count; ++j) {
+                if (unique_recent[j] == tok) {
+                    seen = true;
+                    break;
+                }
+            }
+            if (!seen && unique_count < 64) {
+                unique_recent[unique_count++] = tok;
+            }
+        }
+        for (size_t j = 0; j < unique_count; ++j) {
+            float & logit = adjusted[unique_recent[j]];
+            if (logit <= 0.0f) {
+                logit *= repeat_penalty;
+            } else {
+                logit /= repeat_penalty;
+            }
+        }
+    }
+
+    if (temperature <= 0.01f) {
+        llama_token best_id = 0;
+        float best_val = -std::numeric_limits<float>::infinity();
+        for (int32_t i = 0; i < n_vocab; ++i) {
+            const float v = adjusted[i];
+            if (std::isfinite(v) && v > best_val) {
+                best_val = v;
+                best_id = static_cast<llama_token>(i);
+            }
+        }
+        record_token(best_id);
+        return best_id;
+    }
+
+    const int32_t k = std::clamp<int32_t>(top_k, 1, n_vocab);
+    thread_local std::vector<std::pair<float, llama_token>> candidates;
+    candidates.clear();
+    candidates.reserve(static_cast<size_t>(n_vocab));
+    for (int32_t i = 0; i < n_vocab; ++i) {
+        const float v = adjusted[i];
+        if (std::isfinite(v)) {
+            candidates.emplace_back(v, static_cast<llama_token>(i));
+        }
+    }
+    if (candidates.empty()) {
+        record_token(0);
+        return 0;
+    }
+
+    const size_t keep_k = std::min<size_t>(static_cast<size_t>(k), candidates.size());
+    std::partial_sort(
+        candidates.begin(),
+        candidates.begin() + static_cast<std::ptrdiff_t>(keep_k),
+        candidates.end(),
+        [](const auto & a, const auto & b) { return a.first > b.first; }
+    );
+    candidates.resize(keep_k);
+
+    const float inv_temp = 1.0f / std::max(temperature, 1e-4f);
+    const float max_scaled = candidates[0].first * inv_temp;
+    double sum_exp = 0.0;
+    thread_local std::vector<double> probs;
+    probs.resize(candidates.size());
+    for (size_t i = 0; i < candidates.size(); ++i) {
+        const double p = std::exp(static_cast<double>(candidates[i].first * inv_temp - max_scaled));
+        probs[i] = p;
+        sum_exp += p;
+    }
+    if (sum_exp <= 0.0) {
+        const llama_token chosen = candidates[0].second;
+        record_token(chosen);
+        return chosen;
+    }
+
+    const double clamped_p = static_cast<double>(std::clamp(top_p, 0.05f, 1.0f));
+    double cum_p = 0.0;
+    size_t cutoff = 0;
+    for (size_t i = 0; i < probs.size(); ++i) {
+        probs[i] /= sum_exp;
+        cum_p += probs[i];
+        cutoff = i + 1;
+        if (cum_p >= clamped_p) {
+            break;
+        }
+    }
+    probs.resize(cutoff);
+
+    std::discrete_distribution<size_t> dist(probs.begin(), probs.end());
+    const size_t picked_idx = dist(g_sampler_rng);
+    const llama_token chosen = candidates[picked_idx].second;
+    record_token(chosen);
+    return chosen;
+}
+#endif
 
 // Retorna quantos bytes iniciais de `s` formam sequências UTF-8 completas
 size_t valid_utf8_prefix_len(const std::string & s) {
@@ -2027,7 +2217,8 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
         return -10;
 #endif
     } else {
-        n_prompt_tokens = -llama_tokenize(
+        n_prompt_tokens = -nucleo_tokenize(
+            g_model,
             vocab,
             prompt_text.c_str(),
             static_cast<int32_t>(prompt_text.size()),
@@ -2042,7 +2233,8 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
         }
 
         std::vector<llama_token> prompt_tokens(static_cast<size_t>(n_prompt_tokens));
-        if (llama_tokenize(
+        if (nucleo_tokenize(
+                g_model,
                 vocab,
                 prompt_text.c_str(),
                 static_cast<int32_t>(prompt_text.size()),
@@ -2162,6 +2354,7 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
     const int32_t n_vocab = nucleo_vocab_n_tokens(vocab);
     const int32_t clamped_top_k = std::max(1, static_cast<int32_t>(top_k));
     const float clamped_top_p = std::clamp(top_p, 0.05f, 1.0f);
+#ifdef NUCLEO_HAS_SAMPLER_CHAIN
     if (g_cached_sampler != nullptr &&
         g_sampler_n_vocab == n_vocab &&
         g_sampler_temp == temperature &&
@@ -2199,6 +2392,9 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
         g_sampler_repeat_penalty = repeat_penalty;
     }
     llama_sampler * smpl = g_cached_sampler;
+#else
+    g_recent_tokens.clear();
+#endif
 
     const int32_t available_gen = std::max(32, n_ctx - n_prompt_tokens - 4);
     const int32_t requested_gen = std::max<int32_t>(32, max_tokens);
@@ -2226,7 +2422,18 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
             break;
         }
 
+#ifdef NUCLEO_HAS_SAMPLER_CHAIN
         llama_token new_token = llama_sampler_sample(smpl, g_ctx, -1);
+#else
+        llama_token new_token = sample_token_fallback(
+            g_ctx,
+            n_vocab,
+            temperature,
+            clamped_top_p,
+            clamped_top_k,
+            repeat_penalty
+        );
+#endif
         const bool is_eog = nucleo_vocab_is_eog(vocab, new_token);
 
         if (step < 3) {
@@ -2246,8 +2453,8 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
         }
 
         // special=true garante emissão literal de </think> e <think> no Qwen 3.5 (EOG já foi filtrado acima)
-        int32_t n_piece = invoke_token_to_piece(
-            llama_token_to_piece,
+        int32_t n_piece = nucleo_token_to_piece(
+            g_model,
             vocab,
             new_token,
             piece_buf.data(),
@@ -2257,8 +2464,8 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
         );
         if (n_piece < 0) {
             piece_buf.resize(static_cast<size_t>(-n_piece));
-            n_piece = invoke_token_to_piece(
-                llama_token_to_piece,
+            n_piece = nucleo_token_to_piece(
+                g_model,
                 vocab,
                 new_token,
                 piece_buf.data(),

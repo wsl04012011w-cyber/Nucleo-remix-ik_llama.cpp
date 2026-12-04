@@ -4,8 +4,17 @@ project(nucleo_llama LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Limita concorrência do Ninja para evitar OOM ao compilar templates pesados do ik_llama.cpp em CI (~16 GB RAM)
-set_property(GLOBAL PROPERTY JOB_POOLS compile=2 link=1)
+option(NUCLEO_ENABLE_VULKAN "Habilitar backend Vulkan no ggml/ik_llama.cpp" OFF)
+option(NUCLEO_ENABLE_MTMD "Compilar suporte multimodal (libmtmd) para imagens" ON)
+option(NUCLEO_ENABLE_IQK_FA_ALL_QUANTS "Compilar FlashAttention IQK para todos os tipos de KV quantizado (aumenta muito RAM/tempo de build)" OFF)
+
+# Limita concorrência do Ninja para evitar OOM em CI (~15 GB RAM + 6 GB swap):
+# 3 jobs paralelos quando FA_ALL_QUANTS=OFF (seguro com swap) e 2 quando ON
+if(NUCLEO_ENABLE_IQK_FA_ALL_QUANTS)
+    set_property(GLOBAL PROPERTY JOB_POOLS compile=2 link=1)
+else()
+    set_property(GLOBAL PROPERTY JOB_POOLS compile=3 link=1)
+endif()
 set(CMAKE_JOB_POOL_COMPILE compile)
 set(CMAKE_JOB_POOL_LINK link)
 
@@ -21,10 +30,6 @@ endif()
 if(NOT EXISTS "${LLAMA_CPP_DIR}/CMakeLists.txt")
     message(FATAL_ERROR "ik_llama.cpp não encontrado em: ${LLAMA_CPP_DIR}")
 endif()
-
-option(NUCLEO_ENABLE_VULKAN "Habilitar backend Vulkan no ggml/ik_llama.cpp" OFF)
-option(NUCLEO_ENABLE_MTMD "Compilar suporte multimodal (libmtmd) para imagens" ON)
-option(NUCLEO_ENABLE_IQK_FA_ALL_QUANTS "Compilar FlashAttention IQK para todos os tipos de KV quantizado (aumenta muito RAM/tempo de build)" OFF)
 
 # ==============================================================================
 # Configurações e otimizações de CPU para ik_llama.cpp no Android (arm64-v8a)
@@ -176,6 +181,11 @@ if(_NUCLEO_LLAMA_H)
         list(APPEND _NUCLEO_LLAMA_DEFS NUCLEO_HAS_MODEL_LOAD_API=1)
     endif()
 
+    string(FIND "${_LLAMA_H_CONTENT}" "llama_model_free" _IDX_MFREE)
+    if(NOT _IDX_MFREE EQUAL -1)
+        list(APPEND _NUCLEO_LLAMA_DEFS NUCLEO_HAS_MODEL_FREE_API=1)
+    endif()
+
     string(FIND "${_LLAMA_H_CONTENT}" "llama_init_from_model" _IDX_INIT)
     if(NOT _IDX_INIT EQUAL -1)
         list(APPEND _NUCLEO_LLAMA_DEFS NUCLEO_HAS_INIT_FROM_MODEL=1)
@@ -194,6 +204,16 @@ if(_NUCLEO_LLAMA_H)
     string(FIND "${_LLAMA_H_CONTENT}" "LLAMA_FLASH_ATTN_TYPE_ENABLED" _IDX_FA_ENUM)
     if(NOT _IDX_FA_ENUM EQUAL -1)
         list(APPEND _NUCLEO_LLAMA_DEFS NUCLEO_HAS_FLASH_ATTN_ENUM=1)
+    endif()
+
+    string(FIND "${_LLAMA_H_CONTENT}" "llama_sampler_chain_init" _IDX_SCHAIN)
+    if(NOT _IDX_SCHAIN EQUAL -1)
+        list(APPEND _NUCLEO_LLAMA_DEFS NUCLEO_HAS_SAMPLER_CHAIN=1)
+    endif()
+
+    string(FIND "${_LLAMA_H_CONTENT}" "llama_get_logits_ith" _IDX_LOGITS_ITH)
+    if(NOT _IDX_LOGITS_ITH EQUAL -1)
+        list(APPEND _NUCLEO_LLAMA_DEFS NUCLEO_HAS_LOGITS_ITH=1)
     endif()
 endif()
 

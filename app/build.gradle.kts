@@ -43,6 +43,7 @@ android {
     if (enableLlamaCpp && hasLlamaCppSources) {
       externalNativeBuild {
         cmake {
+          targets += listOf("nucleo_llama")
           cFlags += "-march=armv8.2-a+dotprod+fp16"
           cppFlags += "-march=armv8.2-a+dotprod+fp16"
           arguments += listOf(

@@ -173,7 +173,7 @@ jobs:
             LINT_EXCLUDE_ARG=""
           fi
 
-          echo "=== Fase 1: Compilação nativa isolada ($NATIVE_TASK, max 2 jobs C++/Ninja) ==="
+          echo "=== Fase 1: Compilação nativa isolada ($NATIVE_TASK, target nucleo_llama) ==="
           gradle "$NATIVE_TASK" \
             -PenableLlamaCpp=true \
             -PenableVulkan="$VULKAN_FLAG" \
