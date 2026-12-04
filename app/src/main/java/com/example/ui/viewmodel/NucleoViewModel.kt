@@ -19,6 +19,7 @@ import com.example.engine.EngineState
 import com.example.engine.GenerationParameters
 import com.example.engine.PromptProcessingProgress
 import com.example.engine.ThinkingCapability
+import com.example.engine.clampBatchSize
 import com.example.engine.clampStreamingUpdateIntervalMs
 import com.example.ui.theme.AppThemeMode
 import com.example.util.NucleoLogger
@@ -211,27 +212,27 @@ class NucleoViewModel(
             thinkingCapability.collect { cap ->
                 if (!cap.isSupported) {
                     _selectedThinkingMode.value = "off"
-                } else if (_selectedThinkingMode.value !in cap.supportedModes) {
-                    _selectedThinkingMode.value = cap.defaultMode
+                } else {
+                    val savedMode = repository.preferencesFlow.first().savedThinkingMode
+                    if (savedMode != null && savedMode in cap.supportedModes) {
+                        _selectedThinkingMode.value = savedMode
+                    } else if (_selectedThinkingMode.value !in cap.supportedModes) {
+                        _selectedThinkingMode.value = cap.defaultMode
+                    }
                 }
             }
         }
         viewModelScope.launch {
             repository.ensureSeeded()
             val defaultAssistant = repository.getDefaultAssistant()
-            val prefsMax = preferences.value.defaultMaxTokens
-            _draftNewChatConfig.value = DraftNewChatConfig(
-                assistantId = defaultAssistant.id,
-                assistantName = defaultAssistant.name,
-                systemPrompt = defaultAssistant.systemPrompt,
-                parameters = GenerationParameters(
-                    temperature = defaultAssistant.defaultTemperature,
-                    topP = defaultAssistant.defaultTopP,
-                    topK = defaultAssistant.defaultTopK,
-                    repeatPenalty = defaultAssistant.defaultRepeatPenalty,
-                    maxTokens = prefsMax
-                )
-            )
+            val prefs = repository.preferencesFlow.first()
+            _draftNewChatConfig.value = buildNewChatDraft(defaultAssistant, prefs, forceAssistantDefaults = false)
+            prefs.savedThinkingMode?.takeIf { it.isNotBlank() }?.let { savedMode ->
+                val cap = thinkingCapability.value
+                if (cap.isSupported && savedMode in cap.supportedModes) {
+                    _selectedThinkingMode.value = savedMode
+                }
+            }
             repository.getActiveModelSlot()?.let { activeSlot ->
                 preloadingSlotId = activeSlot.id
                 preloadJob = launch {
@@ -247,11 +248,32 @@ class NucleoViewModel(
         }
     }
 
+    private fun buildNewChatDraft(
+        assistant: AssistantPresetEntity,
+        prefs: UserPreferences,
+        forceAssistantDefaults: Boolean
+    ): DraftNewChatConfig {
+        val useSaved = !forceAssistantDefaults && prefs.hasSavedInferenceDefaults
+        return DraftNewChatConfig(
+            assistantId = assistant.id,
+            assistantName = assistant.name,
+            systemPrompt = if (useSaved) prefs.savedSystemPrompt else assistant.systemPrompt,
+            parameters = GenerationParameters(
+                temperature = if (useSaved) prefs.savedTemperature else assistant.defaultTemperature,
+                topP = if (useSaved) prefs.savedTopP else assistant.defaultTopP,
+                topK = if (useSaved) prefs.savedTopK else assistant.defaultTopK,
+                repeatPenalty = if (useSaved) prefs.savedRepeatPenalty else assistant.defaultRepeatPenalty,
+                maxTokens = prefs.defaultMaxTokens
+            )
+        )
+    }
+
     fun setThinkingMode(mode: String) {
         val cap = thinkingCapability.value
         if (!cap.isSupported) return
         if (mode in cap.supportedModes) {
             _selectedThinkingMode.value = mode
+            viewModelScope.launch { repository.setSavedThinkingMode(mode) }
         }
     }
 
@@ -260,7 +282,9 @@ class NucleoViewModel(
         if (modes.isEmpty()) return
         val idx = modes.indexOf(_selectedThinkingMode.value)
         val nextIdx = if (idx < 0) 0 else (idx + 1) % modes.size
-        _selectedThinkingMode.value = modes[nextIdx]
+        val nextMode = modes[nextIdx]
+        _selectedThinkingMode.value = nextMode
+        viewModelScope.launch { repository.setSavedThinkingMode(nextMode) }
     }
 
     fun updateDraftInput(text: String) {
@@ -305,17 +329,11 @@ class NucleoViewModel(
         _selectedConversationId.value = null
         viewModelScope.launch {
             val assistant = withAssistant ?: repository.getDefaultAssistant()
-            _draftNewChatConfig.value = DraftNewChatConfig(
-                assistantId = assistant.id,
-                assistantName = assistant.name,
-                systemPrompt = assistant.systemPrompt,
-                parameters = GenerationParameters(
-                    temperature = assistant.defaultTemperature,
-                    topP = assistant.defaultTopP,
-                    topK = assistant.defaultTopK,
-                    repeatPenalty = assistant.defaultRepeatPenalty,
-                    maxTokens = preferences.value.defaultMaxTokens
-                )
+            val prefs = repository.preferencesFlow.first()
+            _draftNewChatConfig.value = buildNewChatDraft(
+                assistant = assistant,
+                prefs = prefs,
+                forceAssistantDefaults = (withAssistant != null)
             )
         }
     }
@@ -360,20 +378,28 @@ class NucleoViewModel(
         systemPrompt: String,
         params: GenerationParameters
     ) {
+        val cleanPrompt = systemPrompt.trim()
         val currentConv = activeConversation.value
-        if (currentConv == null) {
-            _draftNewChatConfig.update {
-                it.copy(
-                    systemPrompt = systemPrompt.trim(),
-                    parameters = params
-                )
-            }
-        } else {
-            viewModelScope.launch {
+        _draftNewChatConfig.update {
+            it.copy(
+                systemPrompt = cleanPrompt,
+                parameters = params
+            )
+        }
+        viewModelScope.launch {
+            repository.setSavedInferenceDefaults(
+                systemPrompt = cleanPrompt,
+                temperature = params.temperature,
+                topP = params.topP,
+                topK = params.topK,
+                repeatPenalty = params.repeatPenalty,
+                maxTokens = params.maxTokens
+            )
+            if (currentConv != null) {
                 repository.updateConversationConfig(
                     conversationId = currentConv.id,
                     assistant = null,
-                    systemPrompt = systemPrompt.trim(),
+                    systemPrompt = cleanPrompt,
                     modelSlotId = currentConv.modelSlotId,
                     params = params
                 )
@@ -845,17 +871,20 @@ class NucleoViewModel(
         flashAttentionMode: String,
         useJinjaTemplate: Boolean,
         contextLength: Int,
+        batchSize: Int = preferences.value.batchSize,
         threadCountOverride: Int = preferences.value.threadCountOverride,
         pinBigCoresAffinity: Boolean = preferences.value.pinBigCoresAffinity,
         useExtraBufts: Boolean = preferences.value.useExtraBufts,
         useMlock: Boolean = preferences.value.useMlock
     ) {
+        val normalizedBatch = clampBatchSize(batchSize)
         val prev = preferences.value
         val engineEdited = prev.kvCacheTypeK != kvCacheTypeK ||
             prev.kvCacheTypeV != kvCacheTypeV ||
             prev.flashAttentionMode != flashAttentionMode ||
             prev.useJinjaTemplate != useJinjaTemplate ||
             prev.contextLength != contextLength ||
+            prev.batchSize != normalizedBatch ||
             prev.threadCountOverride != threadCountOverride ||
             prev.pinBigCoresAffinity != pinBigCoresAffinity ||
             prev.useExtraBufts != useExtraBufts ||
@@ -867,6 +896,7 @@ class NucleoViewModel(
                 flashAttentionMode = flashAttentionMode,
                 useJinjaTemplate = useJinjaTemplate,
                 contextLength = contextLength,
+                batchSize = normalizedBatch,
                 threadCountOverride = threadCountOverride,
                 pinBigCoresAffinity = pinBigCoresAffinity,
                 useExtraBufts = useExtraBufts,

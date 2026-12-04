@@ -128,7 +128,7 @@ fun SettingsScreen(
                         SettingsLinkRow(
                             icon = NucleoIcons.Tune,
                             title = "Ajustes de inferência",
-                            subtitle = "Temperatura, contexto até 128K, KV cache e prompt",
+                            subtitle = "Temperatura, contexto até 128K, batch, KV cache e prompt",
                             onClick = onOpenInferenceSettings
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

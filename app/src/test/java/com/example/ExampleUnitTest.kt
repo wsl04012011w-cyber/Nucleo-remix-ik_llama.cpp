@@ -3,19 +3,25 @@ package com.example
 import com.example.data.local.MessageEntity
 import com.example.data.local.MessageRole
 import com.example.data.repository.detectVisionSupportHint
+import com.example.engine.BATCH_SIZE_STEPS
 import com.example.engine.CONTEXT_SIZE_STEPS
+import com.example.engine.DEFAULT_BATCH_SIZE
 import com.example.engine.DEFAULT_STREAMING_UPDATE_INTERVAL_MS
 import com.example.engine.EngineRuntimeConfig
 import com.example.engine.FlashAttentionMode
 import com.example.engine.KvCacheType
+import com.example.engine.MAX_BATCH_SIZE
 import com.example.engine.MAX_STREAMING_UPDATE_INTERVAL_MS
+import com.example.engine.MIN_BATCH_SIZE
 import com.example.engine.MIN_STREAMING_UPDATE_INTERVAL_MS
 import com.example.engine.STREAMING_INTERVAL_STEPS_MS
+import com.example.engine.clampBatchSize
 import com.example.engine.clampStreamingUpdateIntervalMs
 import com.example.engine.compressHistoryDeterministically
 import com.example.engine.estimateRamCeilingContext
 import com.example.engine.formatContextTokensLabel
 import com.example.engine.formatStreamingIntervalLabel
+import com.example.engine.snapBatchSizeToStep
 import com.example.engine.splitTextIntoChunks
 import com.example.ui.components.MarkdownBlock
 import com.example.ui.components.parseMarkdownBlocks
@@ -94,11 +100,27 @@ class ExampleUnitTest {
     assertTrue(defaults.pinBigCoresAffinity)
     assertTrue(defaults.useExtraBufts)
     assertFalse(defaults.useMlock)
+    assertEquals(DEFAULT_BATCH_SIZE, defaults.batchSize)
     assertEquals(131072, CONTEXT_SIZE_STEPS.last())
     assertEquals("8K", formatContextTokensLabel(8192))
     assertEquals("128K", formatContextTokensLabel(131072))
     assertEquals(listOf("F16", "Q8_0", "Q5_1", "Q5_0", "Q4_1", "Q4_0"), KvCacheType.entries.map { it.id })
     assertEquals(listOf("AUTO", "ENABLED", "DISABLED"), FlashAttentionMode.entries.map { it.id })
+  }
+
+  @Test
+  fun batchSize_clampsAndSnapsAcrossSupportedSteps() {
+    assertEquals(128, MIN_BATCH_SIZE)
+    assertEquals(4096, MAX_BATCH_SIZE)
+    assertEquals(512, DEFAULT_BATCH_SIZE)
+    assertEquals(128, BATCH_SIZE_STEPS.first())
+    assertEquals(4096, BATCH_SIZE_STEPS.last())
+    assertTrue(BATCH_SIZE_STEPS.contains(1024))
+    assertEquals(128, clampBatchSize(32))
+    assertEquals(4096, clampBatchSize(8192))
+    assertEquals(512, snapBatchSizeToStep(500))
+    assertEquals(1024, snapBatchSizeToStep(1000))
+    assertEquals(2048, snapBatchSizeToStep(2100))
   }
 
   @Test

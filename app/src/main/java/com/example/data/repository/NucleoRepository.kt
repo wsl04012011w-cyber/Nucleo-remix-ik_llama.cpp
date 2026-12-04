@@ -154,6 +154,7 @@ class NucleoRepository(
                 flashAttentionMode = prefs.flashAttentionMode,
                 useJinjaTemplate = prefs.useJinjaTemplate,
                 contextLength = prefs.contextLength,
+                batchSize = prefs.batchSize,
                 threadCountOverride = prefs.threadCountOverride,
                 pinBigCoresAffinity = prefs.pinBigCoresAffinity,
                 useExtraBufts = prefs.useExtraBufts,
@@ -565,6 +566,7 @@ class NucleoRepository(
                 flashAttentionMode = prefs.flashAttentionMode,
                 useJinjaTemplate = prefs.useJinjaTemplate,
                 contextLength = prefs.contextLength,
+                batchSize = prefs.batchSize,
                 threadCountOverride = prefs.threadCountOverride,
                 pinBigCoresAffinity = prefs.pinBigCoresAffinity,
                 useExtraBufts = prefs.useExtraBufts,
@@ -585,12 +587,32 @@ class NucleoRepository(
     suspend fun setStreamingUpdateIntervalMs(intervalMs: Long) =
         preferencesDataStore.setStreamingUpdateIntervalMs(intervalMs)
 
+    suspend fun setSavedInferenceDefaults(
+        systemPrompt: String,
+        temperature: Float,
+        topP: Float,
+        topK: Int,
+        repeatPenalty: Float,
+        maxTokens: Int
+    ) = preferencesDataStore.setSavedInferenceDefaults(
+        systemPrompt = systemPrompt,
+        temperature = temperature,
+        topP = topP,
+        topK = topK,
+        repeatPenalty = repeatPenalty,
+        maxTokens = maxTokens
+    )
+
+    suspend fun setSavedThinkingMode(mode: String) =
+        preferencesDataStore.setSavedThinkingMode(mode)
+
     suspend fun setEngineRuntimeSettings(
         kvCacheTypeK: String,
         kvCacheTypeV: String,
         flashAttentionMode: String,
         useJinjaTemplate: Boolean,
         contextLength: Int,
+        batchSize: Int = com.example.engine.DEFAULT_BATCH_SIZE,
         threadCountOverride: Int = 0,
         pinBigCoresAffinity: Boolean = true,
         useExtraBufts: Boolean = true,
@@ -601,6 +623,7 @@ class NucleoRepository(
         flashAttentionMode = flashAttentionMode,
         useJinjaTemplate = useJinjaTemplate,
         contextLength = contextLength,
+        batchSize = batchSize,
         threadCountOverride = threadCountOverride,
         pinBigCoresAffinity = pinBigCoresAffinity,
         useExtraBufts = useExtraBufts,

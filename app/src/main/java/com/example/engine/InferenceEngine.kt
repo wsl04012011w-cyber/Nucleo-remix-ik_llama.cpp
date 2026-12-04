@@ -31,12 +31,27 @@ enum class FlashAttentionMode(val id: String, val label: String) {
     DISABLED("DISABLED", "Desativado")
 }
 
+const val MIN_BATCH_SIZE = 128
+const val MAX_BATCH_SIZE = 4096
+const val DEFAULT_BATCH_SIZE = 512
+
+val BATCH_SIZE_STEPS = listOf(128, 256, 512, 768, 1024, 1536, 2048, 4096)
+
+fun clampBatchSize(batchSize: Int): Int =
+    batchSize.coerceIn(MIN_BATCH_SIZE, MAX_BATCH_SIZE)
+
+fun snapBatchSizeToStep(batchSize: Int): Int {
+    val clamped = clampBatchSize(batchSize)
+    return BATCH_SIZE_STEPS.minByOrNull { kotlin.math.abs(it - clamped) } ?: DEFAULT_BATCH_SIZE
+}
+
 data class EngineRuntimeConfig(
     val kvCacheTypeK: String = KvCacheType.F16.id,
     val kvCacheTypeV: String = KvCacheType.F16.id,
     val flashAttentionMode: String = FlashAttentionMode.ENABLED.id,
     val useJinjaTemplate: Boolean = true,
     val contextLength: Int = 8192,
+    val batchSize: Int = DEFAULT_BATCH_SIZE,
     val threadCountOverride: Int = 0, // 0 = auto (núcleos grandes)
     val pinBigCoresAffinity: Boolean = true,
     val useExtraBufts: Boolean = true,

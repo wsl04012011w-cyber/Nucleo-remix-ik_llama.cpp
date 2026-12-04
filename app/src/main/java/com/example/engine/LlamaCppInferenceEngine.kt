@@ -209,6 +209,9 @@ class LlamaCppInferenceEngine(
     @Volatile
     private var lastLoadedMlock: Boolean = false
 
+    @Volatile
+    private var lastLoadedBatchSize: Int = DEFAULT_BATCH_SIZE
+
     private val _status = MutableStateFlow(EngineState.READY)
     override val status: StateFlow<EngineState> = _status.asStateFlow()
 
@@ -295,11 +298,12 @@ class LlamaCppInferenceEngine(
             lastLoadedAffinity == runtimeConfig.pinBigCoresAffinity &&
             lastLoadedExtraBufts == runtimeConfig.useExtraBufts &&
             lastLoadedMlock == runtimeConfig.useMlock &&
+            lastLoadedBatchSize == clampBatchSize(runtimeConfig.batchSize) &&
             _status.value == EngineState.READY
         ) {
             NucleoLogger.i(
                 "Inference",
-                "Modelo já pré-carregado em memória: ${modelFile.name} (ctx=$ctxSize, kv=${runtimeConfig.kvCacheTypeK}/${runtimeConfig.kvCacheTypeV}, fa=${runtimeConfig.flashAttentionMode}, mmproj=${mmprojPath.isNotBlank()})"
+                "Modelo já pré-carregado em memória: ${modelFile.name} (ctx=$ctxSize, batch=${clampBatchSize(runtimeConfig.batchSize)}, kv=${runtimeConfig.kvCacheTypeK}/${runtimeConfig.kvCacheTypeV}, fa=${runtimeConfig.flashAttentionMode}, mmproj=${mmprojPath.isNotBlank()})"
             )
             refreshCapabilitiesFromNative()
             return true
@@ -308,7 +312,7 @@ class LlamaCppInferenceEngine(
         _status.value = EngineState.INITIALIZING
         NucleoLogger.i(
             "Inference",
-            "Pré-carregando modelo: ${modelFile.name} (ctx=$ctxSize, kv=${runtimeConfig.kvCacheTypeK}/${runtimeConfig.kvCacheTypeV}, fa=${runtimeConfig.flashAttentionMode}, mmproj=${mmprojPath.isNotBlank()})..."
+            "Pré-carregando modelo: ${modelFile.name} (ctx=$ctxSize, batch=${clampBatchSize(runtimeConfig.batchSize)}, kv=${runtimeConfig.kvCacheTypeK}/${runtimeConfig.kvCacheTypeV}, fa=${runtimeConfig.flashAttentionMode}, mmproj=${mmprojPath.isNotBlank()})..."
         )
 
         return try {
@@ -346,11 +350,15 @@ class LlamaCppInferenceEngine(
                             lastLoadedAffinity = runtimeConfig.pinBigCoresAffinity
                             lastLoadedExtraBufts = runtimeConfig.useExtraBufts
                             lastLoadedMlock = runtimeConfig.useMlock
+                            lastLoadedBatchSize = clampBatchSize(runtimeConfig.batchSize)
                             refreshCapabilitiesFromNative()
                             if (_status.value == EngineState.INITIALIZING) {
                                 _status.value = EngineState.READY
                             }
-                            NucleoLogger.i("Inference", "Pré-carregamento concluído: ${modelFile.name} (ctx=$actualCtx)")
+                            NucleoLogger.i(
+                                "Inference",
+                                "Pré-carregamento concluído: ${modelFile.name} (ctx=$actualCtx, batch=${lastLoadedBatchSize})"
+                            )
                         } else {
                             resetLoadedState()
                             if (_status.value == EngineState.INITIALIZING) {
@@ -398,6 +406,7 @@ class LlamaCppInferenceEngine(
         lastLoadedAffinity = true
         lastLoadedExtraBufts = true
         lastLoadedMlock = false
+        lastLoadedBatchSize = DEFAULT_BATCH_SIZE
         clearThinkingCapability()
     }
 
@@ -407,9 +416,15 @@ class LlamaCppInferenceEngine(
             Os.setenv("NUCLEO_AFFINITY", if (config.pinBigCoresAffinity) "1" else "0", true)
             Os.setenv("NUCLEO_EXTRA_BUFTS", if (config.useExtraBufts) "1" else "0", true)
             Os.setenv("NUCLEO_USE_MLOCK", if (config.useMlock) "1" else "0", true)
+            Os.setenv("NUCLEO_BATCH_SIZE", clampBatchSize(config.batchSize).toString(), true)
         }.onFailure { err ->
             NucleoLogger.w("Inference", "Falha ao configurar variáveis nativas: ${err.message}")
         }
+    }
+
+    private fun computeWatchdogTimeoutMs(batchSize: Int): Long {
+        val normalized = clampBatchSize(batchSize)
+        return maxOf(60_000L, (normalized / 512L) * 60_000L).coerceAtMost(300_000L)
     }
 
     private fun readThermalStatusLabel(): String {
@@ -548,13 +563,14 @@ class LlamaCppInferenceEngine(
                         lastLoadedThreads == rc.threadCountOverride &&
                         lastLoadedAffinity == rc.pinBigCoresAffinity &&
                         lastLoadedExtraBufts == rc.useExtraBufts &&
-                        lastLoadedMlock == rc.useMlock
+                        lastLoadedMlock == rc.useMlock &&
+                        lastLoadedBatchSize == clampBatchSize(rc.batchSize)
                     )
                 if (!alreadyLoaded) {
                     _status.value = EngineState.INITIALIZING
                     NucleoLogger.i(
                         "Inference",
-                        "Carregando/ajustando contexto nativo (ctx=$initialCtx, kv=${rc.kvCacheTypeK}/${rc.kvCacheTypeV}, fa=${rc.flashAttentionMode}, extra_bufts=${rc.useExtraBufts}, mlock=${rc.useMlock}, threads=${rc.threadCountOverride}, mmproj=${mmprojPath.isNotBlank()})..."
+                        "Carregando/ajustando contexto nativo (ctx=$initialCtx, batch=${clampBatchSize(rc.batchSize)}, kv=${rc.kvCacheTypeK}/${rc.kvCacheTypeV}, fa=${rc.flashAttentionMode}, extra_bufts=${rc.useExtraBufts}, mlock=${rc.useMlock}, threads=${rc.threadCountOverride}, mmproj=${mmprojPath.isNotBlank()})..."
                     )
                 }
 
@@ -600,6 +616,7 @@ class LlamaCppInferenceEngine(
                 lastLoadedAffinity = rc.pinBigCoresAffinity
                 lastLoadedExtraBufts = rc.useExtraBufts
                 lastLoadedMlock = rc.useMlock
+                lastLoadedBatchSize = clampBatchSize(rc.batchSize)
                 refreshCapabilitiesFromNative()
 
                 if (decodedImages.isNotEmpty() && !_visionReady.value) {
@@ -724,7 +741,8 @@ class LlamaCppInferenceEngine(
                             channel = this@callbackFlow,
                             olderMessages = olderTurns,
                             maxSummaryChars = (singlePassCharBudget * 0.22f).toInt().coerceIn(700, 3200),
-                            useJinja = rc.useJinjaTemplate
+                            useJinja = rc.useJinjaTemplate,
+                            batchSize = rc.batchSize
                         )
                         if (compressedSummary.isNotBlank()) {
                             val summaryMsg = MessageEntity(
@@ -818,11 +836,13 @@ class LlamaCppInferenceEngine(
                 var prefillLastTokens = 0
                 var prefillTotalTokensMax = 0
 
+                val watchdogTimeoutMs = computeWatchdogTimeoutMs(rc.batchSize)
                 val watchdogJob = launchWatchdog(
                     firstTokenReceived = firstTokenReceived,
                     watchdogTriggered = watchdogTriggered,
                     lastActivityAt = lastActivityAt,
-                    label = "resposta final"
+                    label = "resposta final",
+                    idleTimeoutMs = watchdogTimeoutMs
                 )
 
                 var prefillLastEmitMs = 0L
@@ -946,12 +966,13 @@ class LlamaCppInferenceEngine(
                     "Telemetry",
                     String.format(
                         Locale.US,
-                        "Geração: model=%s quant=%s threads=%s affinity=%s ctx=%d kv=%s/%s fa=%s extra_bufts=%s pp=%dtok (%.2f t/s) tg=%dtok (%.2f t/s) thermal=%s->%s",
+                        "Geração: model=%s quant=%s threads=%s affinity=%s ctx=%d batch=%d kv=%s/%s fa=%s extra_bufts=%s pp=%dtok (%.2f t/s) tg=%dtok (%.2f t/s) thermal=%s->%s",
                         request.modelSlot.displayName,
                         request.modelSlot.quantizationLabel,
                         threadLabel,
                         rc.pinBigCoresAffinity,
                         actualCtx,
+                        clampBatchSize(rc.batchSize),
                         rc.kvCacheTypeK,
                         rc.kvCacheTypeV,
                         rc.flashAttentionMode,
@@ -973,7 +994,7 @@ class LlamaCppInferenceEngine(
                     _status.value = EngineState.ERROR
                     trySend(
                         GenerationChunk(
-                            deltaText = "[Tempo limite excedido: 60 s sem progresso do motor durante o prefill/decode. Consulte os logs em Downloads/NucleoChat.]",
+                            deltaText = "[Tempo limite excedido: ${watchdogTimeoutMs / 1000L} s sem progresso do motor durante o prefill/decode. Consulte os logs em Downloads/NucleoChat.]",
                             isFinished = true,
                             tokensGenerated = tokenCount,
                             elapsedMs = elapsed
@@ -1076,7 +1097,8 @@ class LlamaCppInferenceEngine(
         channel: ProducerScope<GenerationChunk>,
         olderMessages: List<MessageEntity>,
         maxSummaryChars: Int,
-        useJinja: Boolean
+        useJinja: Boolean,
+        batchSize: Int
     ): String {
         val deterministicFallback = compressHistoryDeterministically(olderMessages, maxSummaryChars)
         val transcript = olderMessages.joinToString("\n\n") { msg ->
@@ -1098,7 +1120,8 @@ class LlamaCppInferenceEngine(
             systemPrompt = "Resuma a conversa abaixo em tópicos objetivos em português, preservando fatos, decisões, nomes e preferências do usuário.",
             userPrompt = transcript,
             maxTokens = 320,
-            useJinja = useJinja
+            useJinja = useJinja,
+            idleTimeoutMs = computeWatchdogTimeoutMs(batchSize)
         )
         return if (llmSummary.isNotBlank()) {
             "Resumo do histórico anterior:\n${llmSummary.take(maxSummaryChars)}"
@@ -1111,16 +1134,17 @@ class LlamaCppInferenceEngine(
         firstTokenReceived: AtomicBoolean,
         watchdogTriggered: AtomicBoolean,
         lastActivityAt: AtomicLong,
-        label: String
+        label: String,
+        idleTimeoutMs: Long = 60_000L
     ) = launch(Dispatchers.IO) {
         while (!firstTokenReceived.get() && isActive) {
             delay(5_000L)
             val idleMs = System.currentTimeMillis() - lastActivityAt.get()
-            if (!firstTokenReceived.get() && idleMs >= 60_000L) {
+            if (!firstTokenReceived.get() && idleMs >= idleTimeoutMs) {
                 watchdogTriggered.set(true)
                 NucleoLogger.e(
                     "Inference",
-                    "Watchdog: 60 s sem atividade ($label); cancelando llama_decode."
+                    "Watchdog: ${idleTimeoutMs / 1000L} s sem atividade ($label); cancelando llama_decode."
                 )
                 LlamaCppNativeBridge.nativeCancel()
                 LlamaCppNativeBridge.drainLogsToLogger()
@@ -1213,7 +1237,8 @@ class LlamaCppInferenceEngine(
                 systemPrompt = "Você é um leitor técnico preciso. Extraia fielmente as informações relevantes da parte recebida sem inventar dados.",
                 userPrompt = extractPrompt,
                 maxTokens = extractionTokensPerPart,
-                useJinja = request.runtimeConfig.useJinjaTemplate
+                useJinja = request.runtimeConfig.useJinjaTemplate,
+                idleTimeoutMs = computeWatchdogTimeoutMs(request.runtimeConfig.batchSize)
             )
             extractedNotes += "### ${chunk.fileName} — Parte ${chunk.partNumber}/${chunk.totalParts}\n${note.ifBlank { chunk.content.take(1200) }}"
         }
@@ -1234,7 +1259,8 @@ class LlamaCppInferenceEngine(
                     systemPrompt = "Consolide as anotações abaixo preservando todos os fatos, números e detalhes relevantes para o pedido do usuário.",
                     userPrompt = "Objetivo do usuário: \"$userQuestion\"\n\nAnotações extraídas:\n$groupText",
                     maxTokens = 640,
-                    useJinja = request.runtimeConfig.useJinjaTemplate
+                    useJinja = request.runtimeConfig.useJinjaTemplate,
+                    idleTimeoutMs = computeWatchdogTimeoutMs(request.runtimeConfig.batchSize)
                 )
                 nextNotes += consolidated.ifBlank { groupText.take(2000) }
             }
@@ -1263,7 +1289,8 @@ class LlamaCppInferenceEngine(
         systemPrompt: String,
         userPrompt: String,
         maxTokens: Int,
-        useJinja: Boolean
+        useJinja: Boolean,
+        idleTimeoutMs: Long = 60_000L
     ): String {
         val startedAt = System.currentTimeMillis()
         val firstTokenReceived = AtomicBoolean(false)
@@ -1275,7 +1302,8 @@ class LlamaCppInferenceEngine(
             firstTokenReceived = firstTokenReceived,
             watchdogTriggered = watchdogTriggered,
             lastActivityAt = lastActivityAt,
-            label = phaseLabel
+            label = phaseLabel,
+            idleTimeoutMs = idleTimeoutMs
         )
 
         val callback = object : LlamaCppNativeBridge.TokenCallback {

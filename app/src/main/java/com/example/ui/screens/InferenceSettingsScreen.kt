@@ -69,7 +69,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.engine.BATCH_SIZE_STEPS
 import com.example.engine.CONTEXT_SIZE_STEPS
+import com.example.engine.DEFAULT_BATCH_SIZE
 import com.example.engine.DEFAULT_STREAMING_UPDATE_INTERVAL_MS
 import com.example.engine.FlashAttentionMode
 import com.example.engine.GenerationParameters
@@ -78,6 +80,7 @@ import com.example.engine.STREAMING_INTERVAL_STEPS_MS
 import com.example.engine.clampStreamingUpdateIntervalMs
 import com.example.engine.formatContextTokensLabel
 import com.example.engine.formatStreamingIntervalLabel
+import com.example.engine.snapBatchSizeToStep
 import com.example.ui.components.NucleoIcons
 import com.example.ui.viewmodel.NucleoViewModel
 import kotlinx.coroutines.delay
@@ -140,6 +143,9 @@ fun InferenceSettingsScreen(
     var streamingIntervalMs by remember(preferences.streamingUpdateIntervalMs) {
         mutableLongStateOf(clampStreamingUpdateIntervalMs(preferences.streamingUpdateIntervalMs))
     }
+    var batchSize by remember(preferences.batchSize) {
+        mutableIntStateOf(snapBatchSizeToStep(preferences.batchSize))
+    }
 
     val promptBringIntoView = remember { BringIntoViewRequester() }
     var isPromptFocused by remember { mutableStateOf(false) }
@@ -195,7 +201,7 @@ fun InferenceSettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Text(
-                    text = "Estes valores são aplicados na conversa atual ou quando um assistente não possui ajustes próprios.",
+                    text = "Estes valores são aplicados na conversa atual e ficam salvos automaticamente para novos chats e próximas sessões.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -278,6 +284,24 @@ fun InferenceSettingsScreen(
                         val idx = rawIdx.roundToInt().coerceIn(0, CONTEXT_SIZE_STEPS.lastIndex)
                         contextLength = CONTEXT_SIZE_STEPS[idx]
                     }
+                )
+
+                val batchStepIdx = BATCH_SIZE_STEPS.indexOf(batchSize)
+                    .takeIf { it >= 0 } ?: BATCH_SIZE_STEPS.indexOf(DEFAULT_BATCH_SIZE).coerceAtLeast(0)
+                AtomicParameterCard(
+                    title = "Tamanho do lote (n_batch)",
+                    valueDisplay = "$batchSize tokens",
+                    minLabel = "128",
+                    maxLabel = "4096",
+                    value = batchStepIdx.toFloat(),
+                    range = 0f..(BATCH_SIZE_STEPS.lastIndex).toFloat(),
+                    tickCount = BATCH_SIZE_STEPS.size,
+                    description = "Controla quantos tokens do prompt são processados por lote no prefill (n_batch/n_ubatch). Lotes maiores aceleram leitura de prompts longos, mas exigem mais RAM de workspace.",
+                    onValueChange = { rawIdx ->
+                        val idx = rawIdx.roundToInt().coerceIn(0, BATCH_SIZE_STEPS.lastIndex)
+                        batchSize = BATCH_SIZE_STEPS[idx]
+                    },
+                    cardModifier = Modifier.testTag("batch_size_card")
                 )
 
                 // Card compacto: Template Jinja + Flash Attention + CPU/IQK/mlock
@@ -385,6 +409,7 @@ fun InferenceSettingsScreen(
                             useExtraBufts = true
                             useMlock = false
                             streamingIntervalMs = DEFAULT_STREAMING_UPDATE_INTERVAL_MS
+                            batchSize = DEFAULT_BATCH_SIZE
                             viewModel.restoreAssistantDefaults { restoredPrompt, restoredParams ->
                                 promptText = restoredPrompt
                                 temperature = restoredParams.temperature
@@ -416,7 +441,8 @@ fun InferenceSettingsScreen(
                                 threadCountOverride = threadCountOverride,
                                 pinBigCoresAffinity = pinBigCoresAffinity,
                                 useExtraBufts = useExtraBufts,
-                                useMlock = useMlock
+                                useMlock = useMlock,
+                                batchSize = batchSize
                             )
                             viewModel.applyPromptAndParameters(
                                 systemPrompt = promptText,

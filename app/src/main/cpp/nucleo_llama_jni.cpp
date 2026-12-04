@@ -113,6 +113,7 @@ bool g_loaded_extra_bufts = true;
 bool g_loaded_mlock = false;
 int32_t g_loaded_threads = 0;
 bool g_loaded_affinity = true;
+int32_t g_loaded_batch_size = 512;
 std::vector<llama_token> g_cached_tokens;
 std::string g_cached_tmpl_lower;
 
@@ -454,6 +455,7 @@ void unload_locked() {
     g_loaded_mlock = false;
     g_loaded_threads = 0;
     g_loaded_affinity = true;
+    g_loaded_batch_size = 512;
     g_cached_tokens.clear();
     g_cached_tmpl_lower.clear();
 }
@@ -1557,6 +1559,7 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeLoadModel(
     const bool pin_affinity = get_env_bool("NUCLEO_AFFINITY", true);
     const bool allow_extra_bufts = get_env_bool("NUCLEO_EXTRA_BUFTS", true);
     const bool use_mlock = get_env_bool("NUCLEO_USE_MLOCK", false);
+    const int32_t requested_batch_size = std::clamp(get_env_int("NUCLEO_BATCH_SIZE", 512), 64, 4096);
 
     if (g_model != nullptr && g_ctx != nullptr &&
         g_loaded_model_path == model_path &&
@@ -1567,7 +1570,8 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeLoadModel(
         g_loaded_threads == resolved_threads &&
         g_loaded_affinity == pin_affinity &&
         g_loaded_extra_bufts == allow_extra_bufts &&
-        g_loaded_mlock == use_mlock) {
+        g_loaded_mlock == use_mlock &&
+        g_loaded_batch_size == requested_batch_size) {
 #ifdef NUCLEO_HAS_MTMD
         if (!mmproj_path.empty()) {
             load_mmproj_locked(mmproj_path, false);
@@ -1585,8 +1589,8 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeLoadModel(
         const bool vision_needs_larger_ubatch = false;
 #endif
         if (!vision_needs_larger_ubatch) {
-            LOGI("nativeLoadModel: reutilizando modelo já em memória (%s, n_ctx=%d, n_ubatch=%u, kv=%s/%s, fa=%s, threads=%d, affinity=%d, extra_bufts=%d, mlock=%d, mmproj=%s)",
-                 model_path.c_str(), target_ctx, nucleo_n_ubatch(g_ctx), kv_k_label.c_str(), kv_v_label.c_str(), fa_label.c_str(),
+            LOGI("nativeLoadModel: reutilizando modelo já em memória (%s, n_ctx=%d, n_batch=%u, n_ubatch=%u, kv=%s/%s, fa=%s, threads=%d, affinity=%d, extra_bufts=%d, mlock=%d, mmproj=%s)",
+                 model_path.c_str(), target_ctx, llama_n_batch(g_ctx), nucleo_n_ubatch(g_ctx), kv_k_label.c_str(), kv_v_label.c_str(), fa_label.c_str(),
                  resolved_threads, pin_affinity ? 1 : 0, allow_extra_bufts ? 1 : 0, use_mlock ? 1 : 0,
                  mmproj_path.empty() ? (g_loaded_vision_is_integrated ? "integrated" : "none") : mmproj_path.c_str());
             return JNI_TRUE;
@@ -1604,9 +1608,10 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeLoadModel(
     bool active_extra_bufts = g_loaded_extra_bufts;
 
     if (can_reuse_loaded_weights) {
-        LOGI("nativeLoadModel: reconfigurando contexto em memória (%s, n_ctx %d->%d, kv %s/%s->%s/%s, fa %s->%s, threads=%d)",
+        LOGI("nativeLoadModel: reconfigurando contexto em memória (%s, n_ctx %d->%d, batch %d->%d, kv %s/%s->%s/%s, fa %s->%s, threads=%d)",
              model_path.c_str(),
              g_loaded_ctx_size, target_ctx,
+             g_loaded_batch_size, requested_batch_size,
              g_loaded_kv_type_k.c_str(), g_loaded_kv_type_v.c_str(),
              kv_k_label.c_str(), kv_v_label.c_str(),
              g_loaded_fa_mode.c_str(), fa_label.c_str(),
@@ -1632,7 +1637,7 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeLoadModel(
         bool use_extra_bufts = allow_extra_bufts &&
             ((mem_avail_bytes == 0) || (mem_avail_bytes >= file_size_bytes + 256ULL * 1024ULL * 1024ULL));
 
-        LOGI("nativeLoadModel: iniciando carga de %s (%.1f MB), mem_avail=%.1f MB, extra_bufts=%d (req=%d), mlock=%d, n_ctx=%d, kv=%s/%s, fa=%s, threads=%d",
+        LOGI("nativeLoadModel: iniciando carga de %s (%.1f MB), mem_avail=%.1f MB, extra_bufts=%d (req=%d), mlock=%d, n_ctx=%d, n_batch=%d, kv=%s/%s, fa=%s, threads=%d",
              model_path.c_str(),
              model_mb,
              mem_avail_mb,
@@ -1640,6 +1645,7 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeLoadModel(
              allow_extra_bufts ? 1 : 0,
              use_mlock ? 1 : 0,
              target_ctx,
+             requested_batch_size,
              kv_k_label.c_str(),
              kv_v_label.c_str(),
              fa_label.c_str(),
@@ -1703,9 +1709,11 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeLoadModel(
 
     const auto ctx_t0 = std::chrono::steady_clock::now();
     int32_t effective_ctx = target_ctx;
-    const uint32_t target_batch = has_vision_ctx
-        ? std::min<uint32_t>(1024U, static_cast<uint32_t>(effective_ctx))
-        : 512U;
+    uint32_t target_batch = std::clamp<uint32_t>(
+        std::max<uint32_t>(static_cast<uint32_t>(requested_batch_size), has_vision_ctx ? 1024U : 64U),
+        64U,
+        static_cast<uint32_t>(effective_ctx)
+    );
     llama_context_params cparams = llama_context_default_params();
     cparams.n_ctx = static_cast<uint32_t>(effective_ctx);
     cparams.n_batch = target_batch;
@@ -1721,7 +1729,19 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeLoadModel(
         const int32_t fallback_ctx = std::max<int32_t>(4096, effective_ctx / 2);
         LOGI("Falha ao alocar contexto n_ctx=%d; tentando fallback para n_ctx=%d...", effective_ctx, fallback_ctx);
         effective_ctx = fallback_ctx;
+        target_batch = std::min<uint32_t>(target_batch, static_cast<uint32_t>(effective_ctx));
         cparams.n_ctx = static_cast<uint32_t>(effective_ctx);
+        cparams.n_batch = target_batch;
+        cparams.n_ubatch = target_batch;
+        g_loaded_ubatch_fallback = target_batch;
+        g_ctx = nucleo_init_from_model(g_model, cparams);
+    }
+    if (g_ctx == nullptr && cparams.n_batch > 512U) {
+        LOGI("Contexto com n_batch=%u falhou; tentando fallback para n_batch=512...", cparams.n_batch);
+        target_batch = 512U;
+        cparams.n_batch = target_batch;
+        cparams.n_ubatch = target_batch;
+        g_loaded_ubatch_fallback = target_batch;
         g_ctx = nucleo_init_from_model(g_model, cparams);
     }
     if (g_ctx == nullptr && (kv_k_label != "F16" || kv_v_label != "F16" || fa_label != "ENABLED")) {
@@ -1752,6 +1772,7 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeLoadModel(
     g_loaded_mlock = use_mlock;
     g_loaded_threads = resolved_threads;
     g_loaded_affinity = pin_affinity;
+    g_loaded_batch_size = requested_batch_size;
     g_cached_tokens.clear();
 
     LOGI("Contexto criado em %lld ms (n_ctx=%d, n_batch=%u, n_ubatch=%u, kv_k=%s, kv_v=%s, fa=%s, threads=%d/%d, affinity=%d[%d], big_cores=%d, hw_cores=%u)",
@@ -2285,7 +2306,8 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
         g_cached_tokens.resize(n_match);
 
         const int32_t tokens_to_eval = n_prompt_tokens - static_cast<int32_t>(n_match);
-        LOGI("Prompt pronto: msgs=%d, template=%s (jinja=%d), think_prefix=%d, chars=%zu, tokens=%d, kv_reuse=%zu, novos=%d, n_ctx=%d",
+        const int32_t chunk_size = std::clamp<int32_t>(static_cast<int32_t>(llama_n_batch(g_ctx)), 64, 4096);
+        LOGI("Prompt pronto: msgs=%d, template=%s (jinja=%d), think_prefix=%d, chars=%zu, tokens=%d, kv_reuse=%zu, novos=%d, n_ctx=%d, batch=%d",
              static_cast<int>(msg_count),
              template_source,
              use_jinja ? 1 : 0,
@@ -2294,11 +2316,11 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
              n_prompt_tokens,
              n_match,
              tokens_to_eval,
-             n_ctx);
+             n_ctx,
+             chunk_size);
 
-        // Prefill em blocos de 128-256 tokens para aproveitar n_ubatch=512 sem perder progresso/cancelamento
+        // Prefill em blocos do tamanho configurado em n_batch (padrão 512, configurável de 128 a 4096)
         const auto prefill_t0 = std::chrono::steady_clock::now();
-        const int32_t chunk_size = (tokens_to_eval >= 512) ? 256 : 128;
         int32_t prefill_processed = 0;
         if (tokens_to_eval > 0) {
             emit_prefill_progress(env, callback, on_prefill_method, 0, tokens_to_eval);
