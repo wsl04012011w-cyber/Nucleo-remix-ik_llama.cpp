@@ -42,12 +42,17 @@ android {
     if (enableLlamaCpp && hasLlamaCppSources) {
       externalNativeBuild {
         cmake {
+          cFlags += "-march=armv8.2-a+dotprod+fp16"
+          cppFlags += "-march=armv8.2-a+dotprod+fp16"
           arguments += listOf(
             "-DCMAKE_BUILD_TYPE=Release",
             "-DANDROID_STL=c++_static",
             "-DANDROID_PLATFORM=android-28",
             "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON",
             "-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16",
+            "-DGGML_ARCH_FLAGS=-march=armv8.2-a+dotprod+fp16",
+            "-DGGML_IQK_MUL_MAT=ON",
+            "-DGGML_IQK_FA_ALL_QUANTS=ON",
             "-DLLAMA_CPP_DIR=$llamaCppDirPath",
             "-DNUCLEO_ENABLE_VULKAN=${if (enableVulkan) "ON" else "OFF"}",
             "-DNUCLEO_ENABLE_MTMD=${if (enableMtmd) "ON" else "OFF"}"

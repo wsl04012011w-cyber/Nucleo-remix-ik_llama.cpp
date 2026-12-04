@@ -1,0 +1,1464 @@
+﻿2026-12-04T13:20:01.8669541Z Current runner version: '2.338.2'
+2026-12-04T13:20:01.8691535Z ##[group]Runner Image Provisioner
+2026-12-04T13:20:01.8692957Z Hosted Compute Agent
+2026-12-04T13:20:01.8693469Z Version: 20261111.635
+2026-12-04T13:20:01.8694235Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T13:20:01.8694991Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T13:20:01.8695560Z Worker ID: {9437e2a9-60f1-4444-b10d-22422278b613}
+2026-12-04T13:20:01.8696187Z Region: eastus2
+2026-12-04T13:20:01.8696667Z Cloud: Azure
+2026-12-04T13:20:01.8697113Z ##[endgroup]
+2026-12-04T13:20:01.8698694Z ##[group]Operating System
+2026-12-04T13:20:01.8699241Z Ubuntu
+2026-12-04T13:20:01.8699908Z 26.04.1
+2026-12-04T13:20:01.8700434Z LTS
+2026-12-04T13:20:01.8700885Z ##[endgroup]
+2026-12-04T13:20:01.8701402Z ##[group]Runner Image
+2026-12-04T13:20:01.8701979Z Image: ubuntu-26.04
+2026-12-04T13:20:01.8702483Z Version: 20261129.15.1
+2026-12-04T13:20:01.8703555Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T13:20:01.8705103Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T13:20:01.8705905Z ##[endgroup]
+2026-12-04T13:20:01.8706940Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T13:20:01.8708783Z Contents: read
+2026-12-04T13:20:01.8709339Z Metadata: read
+2026-12-04T13:20:01.8709856Z Packages: read
+2026-12-04T13:20:01.8710331Z ##[endgroup]
+2026-12-04T13:20:01.8712144Z Secret source: Actions
+2026-12-04T13:20:01.8712938Z Cache mode: write
+2026-12-04T13:20:01.8714058Z Prepare workflow directory
+2026-12-04T13:20:01.9141746Z Prepare all required actions
+2026-12-04T13:20:01.9218769Z Getting action download info
+2026-12-04T13:20:02.1005334Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T13:20:02.1774910Z Download action repository 'actions/setup-java@v5' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-04T13:20:02.4947922Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-04T13:20:03.5063102Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T13:20:03.7566458Z Complete job name: Compile arm64-v8a APK with ik_llama.cpp
+2026-12-04T13:20:03.8534490Z ##[group]Run actions/checkout@v4
+2026-12-04T13:20:03.8536460Z with:
+2026-12-04T13:20:03.8537961Z   repository: wsl04012011w-cyber/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:20:03.8548226Z   token: ***
+2026-12-04T13:20:03.8548977Z   ssh-strict: true
+2026-12-04T13:20:03.8549703Z   ssh-user: git
+2026-12-04T13:20:03.8550447Z   persist-credentials: true
+2026-12-04T13:20:03.8551255Z   clean: true
+2026-12-04T13:20:03.8552000Z   sparse-checkout-cone-mode: true
+2026-12-04T13:20:03.8552876Z   fetch-depth: 1
+2026-12-04T13:20:03.8553594Z   fetch-tags: false
+2026-12-04T13:20:03.8554453Z   show-progress: true
+2026-12-04T13:20:03.8555201Z   lfs: false
+2026-12-04T13:20:03.8555902Z   submodules: false
+2026-12-04T13:20:03.8556776Z   set-safe-directory: true
+2026-12-04T13:20:03.8557647Z   allow-unsafe-pr-checkout: false
+2026-12-04T13:20:03.8558836Z env:
+2026-12-04T13:20:03.8559525Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:20:03.8560384Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:20:03.8561223Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:20:03.8562149Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:20:03.8563014Z ##[endgroup]
+2026-12-04T13:20:04.1208669Z Syncing repository: wsl04012011w-cyber/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:20:04.1211119Z ##[group]Getting Git version info
+2026-12-04T13:20:04.1212743Z Working directory is '/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp'
+2026-12-04T13:20:04.1215262Z [command]/usr/bin/git version
+2026-12-04T13:20:04.1361725Z git version 2.56.1
+2026-12-04T13:20:04.1385390Z ##[endgroup]
+2026-12-04T13:20:04.1392319Z Temporarily overriding HOME='/home/runner/work/_temp/de74b6d4-3409-4454-b40d-3a147384012e' before making global git config changes
+2026-12-04T13:20:04.1396312Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:20:04.1399130Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:20:04.1457825Z Deleting the contents of '/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp'
+2026-12-04T13:20:04.1461103Z ##[group]Initializing the repository
+2026-12-04T13:20:04.1464104Z [command]/usr/bin/git init /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:20:04.1558450Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T13:20:04.1560913Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T13:20:04.1563274Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T13:20:04.1565315Z hint: call:
+2026-12-04T13:20:04.1566415Z hint:
+2026-12-04T13:20:04.1567742Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T13:20:04.1569357Z hint:
+2026-12-04T13:20:04.1570861Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T13:20:04.1573220Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T13:20:04.1575429Z hint:
+2026-12-04T13:20:04.1576578Z hint: 	git branch -m <name>
+2026-12-04T13:20:04.1577850Z hint:
+2026-12-04T13:20:04.1579475Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T13:20:04.1583294Z Initialized empty Git repository in /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/.git/
+2026-12-04T13:20:04.1588885Z [command]/usr/bin/git remote add origin https://github.com/wsl04012011w-cyber/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:20:04.1722072Z ##[endgroup]
+2026-12-04T13:20:04.1724188Z ##[group]Disabling automatic garbage collection
+2026-12-04T13:20:04.1725985Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T13:20:04.1767098Z ##[endgroup]
+2026-12-04T13:20:04.1768914Z ##[group]Setting up auth
+2026-12-04T13:20:04.1770674Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:20:04.1795850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:20:04.2509552Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:20:04.2539429Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:20:04.2766279Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:20:04.2794325Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:20:04.3029950Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T13:20:04.3067118Z ##[endgroup]
+2026-12-04T13:20:04.3069031Z ##[group]Fetching the repository
+2026-12-04T13:20:04.3076937Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a646e0fc8d132cd9b0bd00ee272db17f49e5c59d:refs/remotes/origin/main
+2026-12-04T13:20:04.8776796Z From https://github.com/wsl04012011w-cyber/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:20:04.8777913Z  * [new ref]         a646e0fc8d132cd9b0bd00ee272db17f49e5c59d -> origin/main
+2026-12-04T13:20:04.8788725Z ##[endgroup]
+2026-12-04T13:20:04.8789140Z ##[group]Determining the checkout info
+2026-12-04T13:20:04.8789550Z ##[endgroup]
+2026-12-04T13:20:04.8791212Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T13:20:04.8840036Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T13:20:04.8865268Z ##[group]Checking out the ref
+2026-12-04T13:20:04.8875583Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-04T13:20:04.9223096Z Switched to a new branch 'main'
+2026-12-04T13:20:04.9227580Z branch 'main' set up to track 'origin/main'.
+2026-12-04T13:20:04.9234112Z ##[endgroup]
+2026-12-04T13:20:04.9275013Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T13:20:04.9295637Z a646e0fc8d132cd9b0bd00ee272db17f49e5c59d
+2026-12-04T13:20:04.9536495Z ##[group]Run actions/checkout@v4
+2026-12-04T13:20:04.9536807Z with:
+2026-12-04T13:20:04.9537036Z   repository: ikawrakow/ik_llama.cpp
+2026-12-04T13:20:04.9537293Z   ref: main
+2026-12-04T13:20:04.9537511Z   path: third_party/ik_llama.cpp
+2026-12-04T13:20:04.9537760Z   fetch-depth: 1
+2026-12-04T13:20:04.9539923Z   token: ***
+2026-12-04T13:20:04.9540137Z   ssh-strict: true
+2026-12-04T13:20:04.9540349Z   ssh-user: git
+2026-12-04T13:20:04.9540586Z   persist-credentials: true
+2026-12-04T13:20:04.9540828Z   clean: true
+2026-12-04T13:20:04.9541073Z   sparse-checkout-cone-mode: true
+2026-12-04T13:20:04.9541353Z   fetch-tags: false
+2026-12-04T13:20:04.9541572Z   show-progress: true
+2026-12-04T13:20:04.9541792Z   lfs: false
+2026-12-04T13:20:04.9542029Z   submodules: false
+2026-12-04T13:20:04.9542286Z   set-safe-directory: true
+2026-12-04T13:20:04.9542535Z   allow-unsafe-pr-checkout: false
+2026-12-04T13:20:04.9542792Z env:
+2026-12-04T13:20:04.9543004Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:20:04.9543290Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:20:04.9543533Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:20:04.9544011Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:20:04.9544270Z ##[endgroup]
+2026-12-04T13:20:05.0217993Z Syncing repository: ikawrakow/ik_llama.cpp
+2026-12-04T13:20:05.0220551Z ##[group]Getting Git version info
+2026-12-04T13:20:05.0221608Z Working directory is '/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp'
+2026-12-04T13:20:05.0243148Z [command]/usr/bin/git version
+2026-12-04T13:20:05.0279580Z git version 2.56.1
+2026-12-04T13:20:05.0297056Z ##[endgroup]
+2026-12-04T13:20:05.0309082Z Temporarily overriding HOME='/home/runner/work/_temp/b3c8ad6f-abf8-4916-a2d0-feaa6a1eddcf' before making global git config changes
+2026-12-04T13:20:05.0310016Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:20:05.0314329Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp
+2026-12-04T13:20:05.0364666Z ##[group]Initializing the repository
+2026-12-04T13:20:05.0370826Z [command]/usr/bin/git init /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp
+2026-12-04T13:20:05.0414581Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T13:20:05.0434586Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T13:20:05.0435774Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T13:20:05.0436555Z hint: call:
+2026-12-04T13:20:05.0437099Z hint:
+2026-12-04T13:20:05.0437660Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T13:20:05.0438272Z hint:
+2026-12-04T13:20:05.0438889Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T13:20:05.0439844Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T13:20:05.0440527Z hint:
+2026-12-04T13:20:05.0441031Z hint: 	git branch -m <name>
+2026-12-04T13:20:05.0453004Z hint:
+2026-12-04T13:20:05.0454235Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T13:20:05.0455549Z Initialized empty Git repository in /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/.git/
+2026-12-04T13:20:05.0457579Z [command]/usr/bin/git remote add origin https://github.com/ikawrakow/ik_llama.cpp
+2026-12-04T13:20:05.0463504Z ##[endgroup]
+2026-12-04T13:20:05.0464406Z ##[group]Disabling automatic garbage collection
+2026-12-04T13:20:05.0468313Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T13:20:05.0496342Z ##[endgroup]
+2026-12-04T13:20:05.0496755Z ##[group]Setting up auth
+2026-12-04T13:20:05.0502468Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:20:05.0533440Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:20:05.0792287Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:20:05.0836192Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:20:05.1115525Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:20:05.1147195Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:20:05.1382802Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T13:20:05.1418740Z ##[endgroup]
+2026-12-04T13:20:05.1419233Z ##[group]Fetching the repository
+2026-12-04T13:20:05.1426168Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-12-04T13:20:07.4100214Z From https://github.com/ikawrakow/ik_llama.cpp
+2026-12-04T13:20:07.4100685Z  * [new branch]      main       -> origin/main
+2026-12-04T13:20:07.4104895Z ##[endgroup]
+2026-12-04T13:20:07.4105456Z ##[group]Determining the checkout info
+2026-12-04T13:20:07.4112335Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-04T13:20:07.4135378Z   origin/main
+2026-12-04T13:20:07.4139213Z ##[endgroup]
+2026-12-04T13:20:07.4144697Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T13:20:07.4631290Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T13:20:07.4659039Z ##[group]Checking out the ref
+2026-12-04T13:20:07.4662250Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-04T13:20:07.8878592Z Switched to a new branch 'main'
+2026-12-04T13:20:07.8879032Z branch 'main' set up to track 'origin/main'.
+2026-12-04T13:20:07.8897548Z ##[endgroup]
+2026-12-04T13:20:07.8933943Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T13:20:07.8955598Z 241f74993899c2d169bbcea80283a197a6f770b2
+2026-12-04T13:20:07.9150001Z ##[group]Run actions/setup-java@v5
+2026-12-04T13:20:07.9150238Z with:
+2026-12-04T13:20:07.9150416Z   distribution: temurin
+2026-12-04T13:20:07.9150605Z   java-version: 21
+2026-12-04T13:20:07.9150779Z   java-package: jdk
+2026-12-04T13:20:07.9150955Z   check-latest: false
+2026-12-04T13:20:07.9151150Z   set-default: true
+2026-12-04T13:20:07.9151324Z   verify-signature: false
+2026-12-04T13:20:07.9151511Z   server-id: github
+2026-12-04T13:20:07.9151687Z   server-username: GITHUB_ACTOR
+2026-12-04T13:20:07.9151898Z   server-password: GITHUB_TOKEN
+2026-12-04T13:20:07.9152097Z   overwrite-settings: true
+2026-12-04T13:20:07.9152286Z   job-status: success
+2026-12-04T13:20:07.9154556Z   token: ***
+2026-12-04T13:20:07.9154744Z   show-download-progress: false
+2026-12-04T13:20:07.9154956Z env:
+2026-12-04T13:20:07.9155123Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:20:07.9155338Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:20:07.9155528Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:20:07.9155785Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:20:07.9155992Z ##[endgroup]
+2026-12-04T13:20:08.0396555Z ##[group]Installed distributions
+2026-12-04T13:20:08.0552895Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-04T13:20:08.0553158Z Setting Java 21.0.13+2 as the default
+2026-12-04T13:20:08.0561008Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-04T13:20:08.0616685Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-04T13:20:08.0617225Z 
+2026-12-04T13:20:08.0617398Z Java configuration:
+2026-12-04T13:20:08.0646462Z   Distribution: temurin
+2026-12-04T13:20:08.0664099Z   Version: 21.0.13+2
+2026-12-04T13:20:08.0666662Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:20:08.0667193Z 
+2026-12-04T13:20:08.0667643Z ##[endgroup]
+2026-12-04T13:20:08.0696388Z Creating settings.xml with server-id: github
+2026-12-04T13:20:08.0696824Z Writing to /home/runner/.m2/settings.xml
+2026-12-04T13:20:08.0697722Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-04T13:20:08.0785828Z ##[group]Run SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+2026-12-04T13:20:08.0786610Z [36;1mSDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"[0m
+2026-12-04T13:20:08.0787214Z [36;1mecho "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"[0m
+2026-12-04T13:20:08.0787690Z [36;1mecho "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"[0m
+2026-12-04T13:20:08.0788093Z [36;1m[0m
+2026-12-04T13:20:08.0788457Z [36;1mSDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"[0m
+2026-12-04T13:20:08.0788940Z [36;1mif [ ! -x "$SDKMANAGER" ]; then[0m
+2026-12-04T13:20:08.0789323Z [36;1m  SDKMANAGER="$(command -v sdkmanager)"[0m
+2026-12-04T13:20:08.0789681Z [36;1mfi[0m
+2026-12-04T13:20:08.0789930Z [36;1m[0m
+2026-12-04T13:20:08.0790279Z [36;1mecho "${SDK_ROOT}/cmdline-tools/latest/bin" >> "$GITHUB_PATH"[0m
+2026-12-04T13:20:08.0790804Z [36;1mecho "${SDK_ROOT}/platform-tools" >> "$GITHUB_PATH"[0m
+2026-12-04T13:20:08.0791235Z [36;1m[0m
+2026-12-04T13:20:08.0791475Z [36;1mset +o pipefail[0m
+2026-12-04T13:20:08.0791894Z [36;1myes | "$SDKMANAGER" --sdk_root="${SDK_ROOT}" --licenses > /dev/null[0m
+2026-12-04T13:20:08.0792366Z [36;1mset -o pipefail[0m
+2026-12-04T13:20:08.0792654Z [36;1m[0m
+2026-12-04T13:20:08.0792961Z [36;1m"$SDKMANAGER" --sdk_root="${SDK_ROOT}" --install \[0m
+2026-12-04T13:20:08.0793364Z [36;1m  "platform-tools" \[0m
+2026-12-04T13:20:08.0793861Z [36;1m  "platforms;${ANDROID_PLATFORM_VERSION}" \[0m
+2026-12-04T13:20:08.0794272Z [36;1m  "platforms;android-36.1" \[0m
+2026-12-04T13:20:08.0794669Z [36;1m  "build-tools;${ANDROID_BUILD_TOOLS_VERSION}" \[0m
+2026-12-04T13:20:08.0795083Z [36;1m  "ndk;${ANDROID_NDK_VERSION}" \[0m
+2026-12-04T13:20:08.0795435Z [36;1m  "cmake;${CMAKE_VERSION}"[0m
+2026-12-04T13:20:08.0839184Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T13:20:08.0839475Z env:
+2026-12-04T13:20:08.0839656Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:20:08.0839889Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:20:08.0840147Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:20:08.0840517Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:20:08.0840873Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:20:08.0841410Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:20:08.0841773Z   MAVEN_ARGS: -ntp
+2026-12-04T13:20:08.0841986Z ##[endgroup]
+2026-12-04T13:20:16.6459073Z yes: standard output: Broken pipe
+2026-12-04T13:20:17.3054853Z Loading package information...                                                  
+2026-12-04T13:20:17.3817874Z Loading local repository...                                                     
+2026-12-04T13:20:17.3818774Z [                                       ] 3% Loading local repository...        
+2026-12-04T13:20:17.3849276Z [                                       ] 3% Fetch remote repository...         
+2026-12-04T13:20:17.6097482Z [=                                      ] 3% Fetch remote repository...         
+2026-12-04T13:20:17.6575934Z [=                                      ] 4% Fetch remote repository...         
+2026-12-04T13:20:17.6785606Z [=                                      ] 5% Fetch remote repository...         
+2026-12-04T13:20:17.7193811Z [==                                     ] 5% Fetch remote repository...         
+2026-12-04T13:20:17.7695048Z [==                                     ] 6% Fetch remote repository...         
+2026-12-04T13:20:17.8195203Z [==                                     ] 7% Fetch remote repository...         
+2026-12-04T13:20:17.8224494Z [==                                     ] 7% Computing updates...               
+2026-12-04T13:20:17.8291732Z [===                                    ] 8% Computing updates...               
+2026-12-04T13:20:17.8482791Z [===                                    ] 10% Computing updates...              
+2026-12-04T13:20:18.1951079Z [===                                    ] 10% Installing CMake 3.31.6           
+2026-12-04T13:20:18.2274028Z [===                                    ] 10% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.2727866Z [====                                   ] 10% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.3036569Z [====                                   ] 11% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.3259761Z [====                                   ] 12% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.3485554Z [=====                                  ] 13% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.3683409Z [=====                                  ] 14% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.3809590Z [=====                                  ] 15% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.3908541Z [======                                 ] 15% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.4131987Z [======                                 ] 16% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.4351097Z [======                                 ] 17% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.4563737Z [=======                                ] 18% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.4769993Z [=======                                ] 19% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.4859901Z [=======                                ] 20% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.4973462Z [========                               ] 20% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.5284685Z [========                               ] 21% Downloading cmake-3.31.6-linux.zip
+2026-12-04T13:20:18.7678761Z [========                               ] 21% Unzipping...                      
+2026-12-04T13:20:18.7797815Z [========                               ] 21% Unzipping... bin/cmake            
+2026-12-04T13:20:18.8235764Z [========                               ] 22% Unzipping... bin/cmake            
+2026-12-04T13:20:18.8644550Z [=========                              ] 23% Unzipping... bin/cmake            
+2026-12-04T13:20:18.9196876Z [=========                              ] 24% Unzipping... bin/cmake            
+2026-12-04T13:20:18.9227855Z [=========                              ] 24% Unzipping... bin/cpack            
+2026-12-04T13:20:18.9382674Z [=========                              ] 25% Unzipping... bin/cpack            
+2026-12-04T13:20:18.9554808Z [==========                             ] 25% Unzipping... bin/cpack            
+2026-12-04T13:20:18.9887241Z [==========                             ] 26% Unzipping... bin/cpack            
+2026-12-04T13:20:19.0149116Z [==========                             ] 27% Unzipping... bin/cpack            
+2026-12-04T13:20:19.0209327Z [===========                            ] 28% Unzipping... bin/cpack            
+2026-12-04T13:20:19.0494763Z [===========                            ] 28% Unzipping... bin/ctest            
+2026-12-04T13:20:19.0830769Z [===========                            ] 29% Unzipping... bin/ctest            
+2026-12-04T13:20:19.0975294Z [===========                            ] 30% Unzipping... bin/ctest            
+2026-12-04T13:20:19.1116115Z [============                           ] 30% Unzipping... bin/ctest            
+2026-12-04T13:20:19.1545164Z [============                           ] 31% Unzipping... bin/ctest            
+2026-12-04T13:20:19.1550383Z [============                           ] 31% Unzipping... doc/openssl-openssl-3
+2026-12-04T13:20:19.1553478Z [============                           ] 31% Unzipping... doc/cmake-3.31/Copyri
+2026-12-04T13:20:19.1556504Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmlibl
+2026-12-04T13:20:19.1558616Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmlibr
+2026-12-04T13:20:19.1561082Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmzstd
+2026-12-04T13:20:19.1563138Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmcurl
+2026-12-04T13:20:19.1565997Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmzlib
+2026-12-04T13:20:19.1567970Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmnght
+2026-12-04T13:20:19.1571713Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmcppd
+2026-12-04T13:20:19.1590613Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmliba
+2026-12-04T13:20:19.1591115Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmsys/
+2026-12-04T13:20:19.1591979Z [============                           ] 31% Unzipping... doc/cmake-3.31/cmlibu
+2026-12-04T13:20:19.1599034Z [============                           ] 31% Unzipping... share/emacs/site-lisp
+2026-12-04T13:20:19.1609469Z [============                           ] 31% Unzipping... share/vim/vimfiles/sy
+2026-12-04T13:20:19.1612214Z [============                           ] 31% Unzipping... share/vim/vimfiles/in
+2026-12-04T13:20:19.1614981Z [============                           ] 31% Unzipping... share/aclocal/cmake.m
+2026-12-04T13:20:19.2589294Z [============                           ] 31% Unzipping... share/bash-completion
+2026-12-04T13:20:19.4547104Z [============                           ] 31% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:20:19.5494706Z [============                           ] 32% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:20:19.5586996Z [============                           ] 32% Unzipping... share/cmake-3.31/Temp
+2026-12-04T13:20:19.9055112Z [============                           ] 32% Unzipping... share/cmake-3.31/Help
+2026-12-04T13:20:19.9056651Z [============                           ] 32% Unzipping... share/cmake-3.31/incl
+2026-12-04T13:20:19.9058380Z [============                           ] 32% Unzipping... source.properties    
+2026-12-04T13:20:19.9111978Z [============                           ] 32% Unzipping... bin/ninja            
+2026-12-04T13:20:19.9114950Z [============                           ] 32% Unzipping... doc/ninja/LICENSE    
+2026-12-04T13:20:19.9118790Z [============                           ] 32% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:20:19.9191135Z [=============                          ] 33% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:20:20.3584859Z [=====================                  ] 55% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:20:20.5872459Z [=====================                  ] 55% Installing NDK (Side by side) 28.2
+2026-12-04T13:20:20.6589868Z [=====================                  ] 55% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:20.7575848Z [======================                 ] 55% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:21.2415514Z [======================                 ] 56% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:21.4746611Z [======================                 ] 57% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:22.3619714Z [=======================                ] 58% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:23.0260631Z [=======================                ] 59% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:23.1770348Z [=======================                ] 60% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:23.8325999Z [========================               ] 60% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:24.4405990Z [========================               ] 61% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:24.6672600Z [========================               ] 62% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:24.9316350Z [=========================              ] 63% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:25.2256291Z [=========================              ] 64% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:25.5128230Z [=========================              ] 65% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:25.6477425Z [==========================             ] 65% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:25.8506826Z [==========================             ] 66% Downloading android-ndk-r28c-linux
+2026-12-04T13:20:26.0076317Z [==========================             ] 66% Unzipping... share/cmake-3.31/Modu
+2026-12-04T13:20:26.0077154Z [==========================             ] 66% Unzipping... android-ndk-r28c/    
+2026-12-04T13:20:26.0081406Z [==========================             ] 66% Unzipping... android-ndk-r28c/READ
+2026-12-04T13:20:26.0116458Z [==========================             ] 66% Unzipping... android-ndk-r28c/meta
+2026-12-04T13:20:26.0849594Z [==========================             ] 66% Unzipping... android-ndk-r28c/shad
+2026-12-04T13:20:26.0850431Z [==========================             ] 66% Unzipping... android-ndk-r28c/ndk-
+2026-12-04T13:20:26.0854219Z [==========================             ] 66% Unzipping... android-ndk-r28c/wrap
+2026-12-04T13:20:26.0858186Z [==========================             ] 66% Unzipping... android-ndk-r28c/ndk-
+2026-12-04T13:20:26.1813972Z [==========================             ] 66% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:28.0779706Z [==========================             ] 67% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:29.6675920Z [===========================            ] 68% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:31.8261808Z [===========================            ] 69% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:32.5481353Z [===========================            ] 70% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:33.3274275Z [============================           ] 70% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:35.1565340Z [============================           ] 71% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:37.1014873Z [============================           ] 72% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:38.6638238Z [=============================          ] 73% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:40.0677236Z [=============================          ] 74% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:40.8449899Z [=============================          ] 75% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:41.3215864Z [==============================         ] 75% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:42.7886880Z [==============================         ] 76% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:43.9801645Z [==============================         ] 77% Unzipping... android-ndk-r28c/tool
+2026-12-04T13:20:44.0738479Z [==============================         ] 77% Unzipping... android-ndk-r28c/buil
+2026-12-04T13:20:44.3213131Z [==============================         ] 77% Unzipping... android-ndk-r28c/sour
+2026-12-04T13:20:44.3230288Z [==============================         ] 77% Unzipping... android-ndk-r28c/NOTI
+2026-12-04T13:20:44.3231413Z [==============================         ] 77% Unzipping... android-ndk-r28c/ndk-
+2026-12-04T13:20:44.3242391Z [==============================         ] 77% Unzipping... android-ndk-r28c/NOTI
+2026-12-04T13:20:44.3267161Z [==============================         ] 77% Unzipping... android-ndk-r28c/pyth
+2026-12-04T13:20:44.3605782Z [==============================         ] 77% Unzipping... android-ndk-r28c/preb
+2026-12-04T13:20:44.3607422Z [==============================         ] 77% Unzipping... android-ndk-r28c/ndk-
+2026-12-04T13:20:44.3608361Z [==============================         ] 77% Unzipping... android-ndk-r28c/sour
+2026-12-04T13:20:44.5928480Z [==============================         ] 77% Unzipping... android-ndk-r28c/simp
+2026-12-04T13:20:44.5929017Z [==============================         ] 77% Unzipping... android-ndk-r28c/CHAN
+2026-12-04T13:20:44.6644629Z [==============================         ] 78% Unzipping... android-ndk-r28c/CHAN
+2026-12-04T13:20:44.6645305Z [=======================================] 100% Unzipping... android-ndk-r28c/CHA
+2026-12-04T13:20:44.6677007Z 
+2026-12-04T13:20:44.6927459Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-04T13:20:44.6927703Z with:
+2026-12-04T13:20:44.6927879Z   gradle-version: 9.3.1
+2026-12-04T13:20:44.6928077Z   cache-disabled: false
+2026-12-04T13:20:44.6928260Z   cache-read-only: false
+2026-12-04T13:20:44.6928450Z   cache-write-only: false
+2026-12-04T13:20:44.6928652Z   cache-overwrite-existing: false
+2026-12-04T13:20:44.6928890Z   cache-cleanup: on-success
+2026-12-04T13:20:44.6929121Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-04T13:20:44.6929389Z   add-job-summary: always
+2026-12-04T13:20:44.6929592Z   add-job-summary-as-pr-comment: never
+2026-12-04T13:20:44.6929827Z   dependency-graph: disabled
+2026-12-04T13:20:44.6930083Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-04T13:20:44.6930366Z   dependency-graph-continue-on-failure: true
+2026-12-04T13:20:44.6930604Z   build-scan-publish: false
+2026-12-04T13:20:44.6930811Z   validate-wrappers: true
+2026-12-04T13:20:44.6931044Z   allow-snapshot-wrappers: false
+2026-12-04T13:20:44.6931272Z   gradle-home-cache-strict-match: false
+2026-12-04T13:20:44.6931499Z   workflow-job-context: null
+2026-12-04T13:20:44.6933564Z   github-token: ***
+2026-12-04T13:20:44.6933980Z env:
+2026-12-04T13:20:44.6934151Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:20:44.6934365Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:20:44.6934559Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:20:44.6934787Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:20:44.6935076Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:20:44.6935445Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:20:44.6935747Z   MAVEN_ARGS: -ntp
+2026-12-04T13:20:44.6935940Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-04T13:20:44.6936177Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-04T13:20:44.6936406Z ##[endgroup]
+2026-12-04T13:20:45.0070572Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-04T13:20:45.0071988Z Preparing cache for cleanup.
+2026-12-04T13:20:45.0075558Z ##[group]Restore Gradle state from cache
+2026-12-04T13:20:45.0988803Z Gradle User Home cache not found. Will initialize empty.
+2026-12-04T13:20:45.0989430Z ##[endgroup]
+2026-12-04T13:20:45.3466314Z Fetched 10 of 75 checksums
+2026-12-04T13:20:45.4271882Z Fetched 20 of 75 checksums
+2026-12-04T13:20:45.5013401Z Fetched 30 of 75 checksums
+2026-12-04T13:20:45.6336631Z Fetched 40 of 75 checksums
+2026-12-04T13:20:45.7171501Z Fetched 50 of 75 checksums
+2026-12-04T13:20:45.7950114Z Fetched 60 of 75 checksums
+2026-12-04T13:20:45.8797445Z Fetched 70 of 75 checksums
+2026-12-04T13:20:45.9562557Z Fetched 75 of 75 checksums
+2026-12-04T13:20:45.9563407Z ##[group]All Gradle Wrapper jars are valid
+2026-12-04T13:20:45.9564485Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-04T13:20:45.9565243Z   e996d452d2645e70c01c11143ca2d3742734a28da2bf61f25c82bdc288c9e637 third_party/ik_llama.cpp/examples/llama.android/gradle/wrapper/gradle-wrapper.jar
+2026-12-04T13:20:45.9566279Z   b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13 gradle/wrapper/gradle-wrapper.jar
+2026-12-04T13:20:45.9567500Z ##[endgroup]
+2026-12-04T13:20:46.0155988Z ##[group]Provision Gradle 9.3.1
+2026-12-04T13:20:49.0375744Z Gradle distribution 9.3.1 not found in cache. Will download.
+2026-12-04T13:20:49.7832717Z Downloaded https://services.gradle.org/distributions/gradle-9.3.1-bin.zip to /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-9.3.1-bin.zip (size 137037885)
+2026-12-04T13:20:49.7994537Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T13:20:51.0059542Z Sent 69834239 of 136943103 (51.0%), 66.6 MBs/sec
+2026-12-04T13:20:51.2870951Z Sent 136943103 of 136943103 (100.0%), 102.0 MBs/sec
+2026-12-04T13:20:51.4932114Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-9.3.1-bin.zip
+2026-12-04T13:20:52.3434160Z Extracted Gradle 9.3.1 to /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-9.3.1
+2026-12-04T13:20:52.3435207Z Provisioned Gradle executable /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-9.3.1/bin/gradle
+2026-12-04T13:20:52.3436184Z ##[endgroup]
+2026-12-04T13:20:52.3637746Z ##[group]Run if [ -f debug.keystore.base64 ]; then
+2026-12-04T13:20:52.3638099Z [36;1mif [ -f debug.keystore.base64 ]; then[0m
+2026-12-04T13:20:52.3638400Z [36;1m  base64 -d debug.keystore.base64 > debug.keystore[0m
+2026-12-04T13:20:52.3638661Z [36;1melse[0m
+2026-12-04T13:20:52.3638888Z [36;1m  keytool -genkeypair -v -keystore debug.keystore \[0m
+2026-12-04T13:20:52.3639250Z [36;1m    -storepass android -alias androiddebugkey -keypass android \[0m
+2026-12-04T13:20:52.3639588Z [36;1m    -keyalg RSA -keysize 2048 -validity 10000 \[0m
+2026-12-04T13:20:52.3639872Z [36;1m    -dname "CN=Android Debug,O=Android,C=US"[0m
+2026-12-04T13:20:52.3640111Z [36;1mfi[0m
+2026-12-04T13:20:52.3669725Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:20:52.3669940Z env:
+2026-12-04T13:20:52.3670121Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:20:52.3670351Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:20:52.3670557Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:20:52.3670828Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:20:52.3671139Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:20:52.3671526Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:20:52.3671833Z   MAVEN_ARGS: -ntp
+2026-12-04T13:20:52.3672028Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-04T13:20:52.3672268Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-04T13:20:52.3672721Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-04T13:20:52.3672977Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-04T13:20:52.3673212Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-04T13:20:52.3673453Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-04T13:20:52.3673921Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-04T13:20:52.3674298Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-04T13:20:52.3674553Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-04T13:20:52.3674782Z ##[endgroup]
+2026-12-04T13:20:52.8256498Z Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 10,000 days
+2026-12-04T13:20:52.8304443Z 	for: CN=Android Debug, O=Android, C=US
+2026-12-04T13:20:52.9207724Z [Storing debug.keystore]
+2026-12-04T13:20:52.9928259Z ##[group]Run gradle :app:testDebugUnitTest --no-daemon
+2026-12-04T13:20:52.9928622Z [36;1mgradle :app:testDebugUnitTest --no-daemon[0m
+2026-12-04T13:20:52.9958574Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:20:52.9958790Z env:
+2026-12-04T13:20:52.9958970Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:20:52.9959202Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:20:52.9959413Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:20:52.9959648Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:20:52.9959956Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:20:52.9960351Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:20:52.9960934Z   MAVEN_ARGS: -ntp
+2026-12-04T13:20:52.9961134Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-04T13:20:52.9961381Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-04T13:20:52.9961649Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-04T13:20:52.9961934Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-04T13:20:52.9962175Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-04T13:20:52.9962417Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-04T13:20:52.9962768Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-04T13:20:52.9963161Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-04T13:20:52.9963422Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-04T13:20:52.9963889Z ##[endgroup]
+2026-12-04T13:20:53.4851879Z 
+2026-12-04T13:20:53.4852796Z Welcome to Gradle 9.3.1!
+2026-12-04T13:20:53.4853417Z 
+2026-12-04T13:20:53.4853873Z Here are the highlights of this release:
+2026-12-04T13:20:53.4854611Z  - Test reporting improvements
+2026-12-04T13:20:53.4855104Z  - Error and warning improvements
+2026-12-04T13:20:53.4855560Z  - Build authoring improvements
+2026-12-04T13:20:53.4855954Z 
+2026-12-04T13:20:53.4856558Z For more details see https://docs.gradle.org/9.3.1/release-notes.html
+2026-12-04T13:20:53.4857057Z 
+2026-12-04T13:20:53.5849717Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-04T13:20:54.7848349Z Daemon will be stopped at the end of the build 
+2026-12-04T13:20:55.9854555Z Calculating task graph as no cached configuration is available for tasks: :app:testDebugUnitTest
+2026-12-04T13:22:22.7878619Z > Task :app:preBuild UP-TO-DATE
+2026-12-04T13:22:22.7904451Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-12-04T13:22:22.7934485Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-04T13:22:22.8876657Z > Task :app:generateDebugResources
+2026-12-04T13:22:22.8894227Z 
+2026-12-04T13:22:22.8899014Z > Task :app:processDebugGoogleServices
+2026-12-04T13:22:22.8899541Z File google-services.json is missing.
+2026-12-04T13:22:22.8900059Z The Google Services Plugin cannot function without it.
+2026-12-04T13:22:22.8903290Z Searched locations: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/debug/google-services.json, /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/debug/google-services.json, /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/google-services.json, /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/debug/google-services.json, /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/Debug/google-services.json, /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/google-services.json
+2026-12-04T13:22:22.8906481Z 
+2026-12-04T13:22:22.8906740Z > Task :app:generateDebugBuildConfig
+2026-12-04T13:22:23.1870841Z > Task :app:packageDebugResources
+2026-12-04T13:22:24.7854862Z > Task :app:javaPreCompileDebug
+2026-12-04T13:22:24.8906585Z > Task :app:mapDebugSourceSetPaths
+2026-12-04T13:22:25.1852399Z > Task :app:processDebugNavigationResources
+2026-12-04T13:22:27.9881312Z > Task :app:checkDebugAarMetadata
+2026-12-04T13:22:28.1877207Z > Task :app:parseDebugLocalResources
+2026-12-04T13:22:28.2849008Z > Task :app:compileDebugNavigationResources
+2026-12-04T13:22:28.2975501Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-04T13:22:28.2994281Z > Task :app:extractDeepLinksDebug
+2026-12-04T13:22:29.0864729Z > Task :app:generateDebugRFile
+2026-12-04T13:22:29.0894471Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-12-04T13:22:29.2864638Z > Task :app:javaPreCompileDebugUnitTest
+2026-12-04T13:22:29.5854916Z > Task :app:mergeDebugResources
+2026-12-04T13:22:29.5857531Z > Task :app:mergeDebugAssets
+2026-12-04T13:22:29.7852188Z > Task :app:processDebugMainManifest
+2026-12-04T13:22:29.9851643Z > Task :app:processDebugManifest
+2026-12-04T13:22:29.9853479Z > Task :app:processDebugManifestForPackage
+2026-12-04T13:22:29.9874678Z > Task :app:processDebugUnitTestManifest
+2026-12-04T13:22:30.4847162Z > Task :app:processDebugResources
+2026-12-04T13:22:30.4847782Z > Task :app:packageDebugUnitTestForUnitTest
+2026-12-04T13:22:30.4848868Z > Task :app:generateDebugUnitTestConfig
+2026-12-04T13:22:36.5848814Z > Task :app:kspDebugKotlin
+2026-12-04T13:23:04.8848957Z 
+2026-12-04T13:23:04.8857407Z > Task :app:compileDebugKotlin
+2026-12-04T13:23:04.8863750Z w: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/main/java/com/example/ui/screens/ModelsScreen.kt:589:59 Condition is always 'true'.
+2026-12-04T13:23:04.8869396Z w: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/main/java/com/example/ui/screens/ModelsScreen.kt:650:43 Unnecessary safe call on a non-null receiver of type 'ModelDownloadState'.
+2026-12-04T13:23:04.8894943Z w: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/main/java/com/example/ui/screens/ModelsScreen.kt:733:52 Condition is always 'true'.
+2026-12-04T13:23:04.8925007Z w: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/main/java/com/example/ui/screens/ModelsScreen.kt:758:65 Unnecessary safe call on a non-null receiver of type 'ModelDownloadState'.
+2026-12-04T13:23:05.8846898Z 
+2026-12-04T13:23:05.8855425Z > Task :app:processDebugJavaRes
+2026-12-04T13:23:10.8852057Z > Task :app:compileDebugJavaWithJavac
+2026-12-04T13:23:10.8885160Z > Task :app:bundleDebugClassesToCompileJar
+2026-12-04T13:23:10.8885833Z > Task :app:bundleDebugClassesToRuntimeJar
+2026-12-04T13:23:12.6961159Z ##[error]Exception in thread "AWT-EventQueue-0" java.lang.NullPointerException: Cannot invoke "ksp.com.intellij.openapi.application.Application.getService(java.lang.Class)" because the return value of "ksp.com.intellij.openapi.application.ApplicationManager.getApplication()" is null
+2026-12-04T13:23:12.6971623Z > Task :app:kspDebugUnitTestKotlin
+2026-12-04T13:23:12.6972496Z 	at ksp.com.intellij.openapi.fileEditor.FileDocumentManager.getInstance(FileDocumentManager.java:35)
+2026-12-04T13:23:12.6973987Z 	at ksp.com.intellij.openapi.fileTypes.BinaryFileTypeDecompilers.lambda$notifyDecompilerSetChange$1(BinaryFileTypeDecompilers.java:29)
+2026-12-04T13:23:12.6975084Z 	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:318)
+2026-12-04T13:23:12.6975809Z 	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:773)
+2026-12-04T13:23:12.6976437Z 	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:720)
+2026-12-04T13:23:12.6977001Z 	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:714)
+2026-12-04T13:23:12.6977641Z 	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+2026-12-04T13:23:12.6978636Z 	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:87)
+2026-12-04T13:23:12.6979507Z 	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:742)
+2026-12-04T13:23:12.6980288Z 	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+2026-12-04T13:23:12.6981532Z 	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+2026-12-04T13:23:12.6982480Z 	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+2026-12-04T13:23:12.6983321Z 	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+2026-12-04T13:23:12.7061299Z 	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+2026-12-04T13:23:12.7062133Z 	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+2026-12-04T13:23:14.2865821Z > Task :app:compileDebugUnitTestKotlin
+2026-12-04T13:23:14.2884539Z > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-04T13:23:14.2884997Z > Task :app:processDebugUnitTestJavaRes
+2026-12-04T13:23:30.6864894Z > Task :app:testDebugUnitTest
+2026-12-04T13:23:30.7849062Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796390458287.json
+2026-12-04T13:23:30.7849465Z 
+2026-12-04T13:23:30.7849929Z [Incubating] Problems report is available at: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/build/reports/problems/problems-report.html
+2026-12-04T13:23:30.7850406Z 
+2026-12-04T13:23:30.7850495Z BUILD SUCCESSFUL in 2m 37s
+2026-12-04T13:23:30.7850717Z 33 actionable tasks: 33 executed
+2026-12-04T13:23:30.7850949Z Configuration cache entry stored.
+2026-12-04T13:23:31.0388307Z ##[group]Run VARIANT="release"
+2026-12-04T13:23:31.0388590Z [36;1mVARIANT="release"[0m
+2026-12-04T13:23:31.0388794Z [36;1mVULKAN_FLAG="false"[0m
+2026-12-04T13:23:31.0388985Z [36;1mMTMD_FLAG="false"[0m
+2026-12-04T13:23:31.0389173Z [36;1m[0m
+2026-12-04T13:23:31.0389351Z [36;1mif [ "$VARIANT" = "release" ]; then[0m
+2026-12-04T13:23:31.0389608Z [36;1m  if [ -n "" ]; then[0m
+2026-12-04T13:23:31.0389895Z [36;1m    echo "" | base64 -d > my-upload-key.jks[0m
+2026-12-04T13:23:31.0390143Z [36;1m  else[0m
+2026-12-04T13:23:31.0390531Z [36;1m    echo "RELEASE_KEYSTORE_BASE64 ausente; convertendo debug.keystore (alias upload) para assinar assembleRelease"[0m
+2026-12-04T13:23:31.0390990Z [36;1m    rm -f my-upload-key.jks[0m
+2026-12-04T13:23:31.0391225Z [36;1m    keytool -importkeystore \[0m
+2026-12-04T13:23:31.0391571Z [36;1m      -srckeystore debug.keystore -srcstorepass android -srcalias androiddebugkey \[0m
+2026-12-04T13:23:31.0392115Z [36;1m      -destkeystore my-upload-key.jks -deststorepass android -destalias upload -destkeypass android \[0m
+2026-12-04T13:23:31.0392501Z [36;1m      -noprompt[0m
+2026-12-04T13:23:31.0392763Z [36;1m    export KEYSTORE_PATH="$GITHUB_WORKSPACE/my-upload-key.jks"[0m
+2026-12-04T13:23:31.0393073Z [36;1m    export STORE_PASSWORD="android"[0m
+2026-12-04T13:23:31.0393314Z [36;1m    export KEY_PASSWORD="android"[0m
+2026-12-04T13:23:31.0393533Z [36;1m  fi[0m
+2026-12-04T13:23:31.0393842Z [36;1m  GRADLE_TASK="assembleRelease"[0m
+2026-12-04T13:23:31.0394065Z [36;1melse[0m
+2026-12-04T13:23:31.0394235Z [36;1m  GRADLE_TASK="assembleDebug"[0m
+2026-12-04T13:23:31.0394439Z [36;1mfi[0m
+2026-12-04T13:23:31.0394596Z [36;1m[0m
+2026-12-04T13:23:31.0394765Z [36;1mgradle "$GRADLE_TASK" \[0m
+2026-12-04T13:23:31.0395003Z [36;1m  -PenableLlamaCpp=true \[0m
+2026-12-04T13:23:31.0395243Z [36;1m  -PenableVulkan="$VULKAN_FLAG" \[0m
+2026-12-04T13:23:31.0395472Z [36;1m  -PenableMtmd="$MTMD_FLAG" \[0m
+2026-12-04T13:23:31.0395765Z [36;1m  -PllamaCppDir="$GITHUB_WORKSPACE/third_party/ik_llama.cpp" \[0m
+2026-12-04T13:23:31.0396069Z [36;1m  --no-daemon --stacktrace[0m
+2026-12-04T13:23:31.0425455Z shell: /usr/bin/bash -e {0}
+2026-12-04T13:23:31.0425670Z env:
+2026-12-04T13:23:31.0425840Z   ANDROID_NDK_VERSION: 28.2.13676358
+2026-12-04T13:23:31.0426067Z   CMAKE_VERSION: 3.31.6
+2026-12-04T13:23:31.0426271Z   ANDROID_PLATFORM_VERSION: android-36
+2026-12-04T13:23:31.0426514Z   ANDROID_BUILD_TOOLS_VERSION: 36.0.0
+2026-12-04T13:23:31.0426807Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:23:31.0427191Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T13:23:31.0427490Z   MAVEN_ARGS: -ntp
+2026-12-04T13:23:31.0427690Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-04T13:23:31.0427933Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-04T13:23:31.0428185Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-04T13:23:31.0428427Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-04T13:23:31.0428670Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-04T13:23:31.0428908Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-04T13:23:31.0429253Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-04T13:23:31.0429623Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-04T13:23:31.0429889Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-04T13:23:31.0430291Z   STORE_PASSWORD: 
+2026-12-04T13:23:31.0430464Z   KEY_PASSWORD: 
+2026-12-04T13:23:31.0430631Z ##[endgroup]
+2026-12-04T13:23:31.0480986Z RELEASE_KEYSTORE_BASE64 ausente; convertendo debug.keystore (alias upload) para assinar assembleRelease
+2026-12-04T13:23:31.1587869Z Importing keystore debug.keystore to my-upload-key.jks...
+2026-12-04T13:23:31.9646832Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-04T13:23:32.8627301Z Daemon will be stopped at the end of the build 
+2026-12-04T13:23:33.9622819Z Calculating task graph as no cached configuration is available for tasks: assembleRelease
+2026-12-04T13:23:46.8666623Z > Task :app:preBuild UP-TO-DATE
+2026-12-04T13:23:46.8669226Z > Task :app:generateReleaseAssets UP-TO-DATE
+2026-12-04T13:23:46.8670338Z > Task :app:preReleaseBuild UP-TO-DATE
+2026-12-04T13:23:46.9631202Z > Task :app:processReleaseGoogleServices FROM-CACHE
+2026-12-04T13:23:46.9654499Z > Task :app:generateReleaseBuildConfig
+2026-12-04T13:23:46.9662160Z > Task :app:generateReleaseResources FROM-CACHE
+2026-12-04T13:23:47.3643454Z > Task :app:packageReleaseResources
+2026-12-04T13:23:47.8634916Z > Task :app:mergeReleaseJniLibFolders
+2026-12-04T13:23:47.8652398Z > Task :app:processReleaseNavigationResources FROM-CACHE
+2026-12-04T13:23:47.8694119Z > Task :app:parseReleaseLocalResources FROM-CACHE
+2026-12-04T13:23:47.9644672Z > Task :app:generateReleaseRFile FROM-CACHE
+2026-12-04T13:23:47.9704646Z > Task :app:javaPreCompileRelease FROM-CACHE
+2026-12-04T13:23:48.1671027Z > Task :app:checkReleaseDuplicateClasses
+2026-12-04T13:23:48.2625202Z > Task :app:mergeReleaseArtProfile
+2026-12-04T13:23:48.2644104Z > Task :app:mapReleaseSourceSetPaths
+2026-12-04T13:23:48.2664613Z > Task :app:compileReleaseNavigationResources FROM-CACHE
+2026-12-04T13:23:48.2684807Z > Task :app:checkReleaseAarMetadata
+2026-12-04T13:23:48.3641253Z > Task :app:createReleaseCompatibleScreenManifests
+2026-12-04T13:23:48.3664623Z > Task :app:extractDeepLinksRelease FROM-CACHE
+2026-12-04T13:23:48.7654880Z > Task :app:processReleaseMainManifest
+2026-12-04T13:23:48.8674831Z > Task :app:configureCMakeRelease[arm64-v8a]
+2026-12-04T13:23:48.9705734Z > Task :app:processReleaseManifest
+2026-12-04T13:23:49.0677828Z > Task :app:processReleaseManifestForPackage
+2026-12-04T13:23:49.0724372Z > Task :app:extractProguardFiles
+2026-12-04T13:23:49.0783365Z > Task :app:mergeReleaseStartupProfile
+2026-12-04T13:23:49.2644746Z > Task :app:mergeReleaseAssets
+2026-12-04T13:23:49.2734864Z > Task :app:compressReleaseAssets
+2026-12-04T13:23:49.5694429Z > Task :app:extractReleaseVersionControlInfo
+2026-12-04T13:23:49.5804636Z > Task :app:validateSigningRelease
+2026-12-04T13:23:49.5834401Z > Task :app:writeReleaseAppMetadata
+2026-12-04T13:23:49.6634761Z > Task :app:writeReleaseSigningConfigVersions
+2026-12-04T13:23:50.7694143Z 
+2026-12-04T13:23:50.7724650Z > Task :app:buildCMakeRelease[arm64-v8a]
+2026-12-04T13:23:50.7814892Z C/C++: ninja: Entering directory `/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/.cxx/Release/1i1t3n6p/arm64-v8a'
+2026-12-04T13:23:50.7895830Z C/C++: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android28 --sysroot=/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DGGML_EXPERT_CHUNKING -DGGML_IQK_FA_ALL_QUANTS -DGGML_IQK_FLASH_ATTENTION -DGGML_SCHED_MAX_COPIES=1 -DGGML_USE_IQK_MULMAT -DNDEBUG -D_XOPEN_SOURCE=600 -I/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/../include -I/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O3 -DNDEBUG  -std=gnu++20 -fPIC -Wmissing-declarations -Wmissing-noreturn -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wunreachable-code-break -Wunreachable-code-return -Wmissing-prototypes -Wextra-semi -pthread -MD -MT ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o -MF ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o.d -o ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o -c /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp
+2026-12-04T13:23:50.7965156Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2983:25: warning: no previous prototype for function 'iqk_mul_mat' [-Wmissing-prototypes]
+2026-12-04T13:23:50.8009947Z C/C++:  2983 | extern "C" IQK_API bool iqk_mul_mat(int, long, long, long, int, const void *, long, int, const void *, long, float *, long, int, int) {
+2026-12-04T13:23:50.8114334Z C/C++:       |                         ^
+2026-12-04T13:23:50.8144884Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2983:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:23:50.8225881Z C/C++:  2983 | extern "C" IQK_API bool iqk_mul_mat(int, long, long, long, int, const void *, long, int, const void *, long, float *, long, int, int) {
+2026-12-04T13:23:50.8273790Z C/C++:       |                    ^
+2026-12-04T13:23:50.8284975Z C/C++:       |                    static 
+2026-12-04T13:23:50.8365229Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2985:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:23:50.8396697Z C/C++:  2985 |     return false;
+2026-12-04T13:23:50.8424212Z C/C++:       |            ^~~~~
+2026-12-04T13:23:50.8425213Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2988:25: warning: no previous prototype for function 'iqk_mul_mat_4d' [-Wmissing-prototypes]
+2026-12-04T13:23:50.8426339Z C/C++:  2988 | extern "C" IQK_API bool iqk_mul_mat_4d(long /*Nx*/, long /*Ny*/, long /*ne00*/,
+2026-12-04T13:23:50.8426835Z C/C++:       |                         ^
+2026-12-04T13:23:50.8427869Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2988:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:23:50.8429225Z C/C++:  2988 | extern "C" IQK_API bool iqk_mul_mat_4d(long /*Nx*/, long /*Ny*/, long /*ne00*/,
+2026-12-04T13:23:50.8429700Z C/C++:       |                    ^
+2026-12-04T13:23:50.8430007Z C/C++:       |                    static 
+2026-12-04T13:23:50.8431104Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2995:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:23:50.8432123Z C/C++:  2995 |     return false;
+2026-12-04T13:23:50.8479160Z C/C++:       |            ^~~~~
+2026-12-04T13:23:50.8505171Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2998:25: warning: no previous prototype for function 'iqk_mul_mat_moe' [-Wmissing-prototypes]
+2026-12-04T13:23:50.8574851Z C/C++:  2998 | extern "C" IQK_API bool iqk_mul_mat_moe(long, long, long, int, int, const void *, long, int, const void *, long, float *, long, long,
+2026-12-04T13:23:50.8597666Z C/C++:       |                         ^
+2026-12-04T13:23:50.8665126Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2998:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:23:50.8694643Z C/C++:  2998 | extern "C" IQK_API bool iqk_mul_mat_moe(long, long, long, int, int, const void *, long, int, const void *, long, float *, long, long,
+2026-12-04T13:23:50.8704226Z C/C++:       |                    ^
+2026-12-04T13:23:50.8724094Z C/C++:       |                    static 
+2026-12-04T13:23:50.8752853Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3001:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:23:50.8834756Z C/C++:  3001 |     return false;
+2026-12-04T13:23:50.8924272Z C/C++:       |            ^~~~~
+2026-12-04T13:23:50.8934866Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3004:25: warning: no previous prototype for function 'iqk_moe_fused_up_gate' [-Wmissing-prototypes]
+2026-12-04T13:23:50.8936370Z C/C++:  3004 | extern "C" IQK_API bool iqk_moe_fused_up_gate(long /*Nx*/, long /*Ny*/, long /*ne00*/, int /*ne11*/, int /*unary_op*/,
+2026-12-04T13:23:50.8937076Z C/C++:       |                         ^
+2026-12-04T13:23:50.8938140Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3004:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:23:50.8939573Z C/C++:  3004 | extern "C" IQK_API bool iqk_moe_fused_up_gate(long /*Nx*/, long /*Ny*/, long /*ne00*/, int /*ne11*/, int /*unary_op*/,
+2026-12-04T13:23:50.8940161Z C/C++:       |                    ^
+2026-12-04T13:23:50.8940483Z C/C++:       |                    static 
+2026-12-04T13:23:50.8941506Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3010:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:23:50.8942548Z C/C++:  3010 |     return false;
+2026-12-04T13:23:50.8942874Z C/C++:       |            ^~~~~
+2026-12-04T13:23:50.8944024Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3013:6: warning: no previous prototype for function 'iqk_fused_delta_net' [-Wmissing-prototypes]
+2026-12-04T13:23:50.8945178Z C/C++:  3013 | bool iqk_fused_delta_net(int, int, int, int, int, int,
+2026-12-04T13:23:50.8945775Z C/C++:       |      ^
+2026-12-04T13:23:50.9004898Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3013:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:23:50.9094392Z C/C++:  3013 | bool iqk_fused_delta_net(int, int, int, int, int, int,
+2026-12-04T13:23:50.9124107Z C/C++:       | ^
+2026-12-04T13:23:50.9134073Z C/C++:       | static 
+2026-12-04T13:23:50.9194784Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3020:53: error: unknown type name 'barrier_t'
+2026-12-04T13:23:50.9284640Z C/C++:  3020 | bool iqk_indexer_topk(struct ggml_tensor *, void *, barrier_t, void *, int, int) {
+2026-12-04T13:23:50.9285308Z C/C++:       |                                                     ^
+2026-12-04T13:23:50.9314985Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3024:8: warning: no previous prototype for function 'iqk_idx_topk_work_buffer_size' [-Wmissing-prototypes]
+2026-12-04T13:23:50.9344400Z C/C++:  3024 | size_t iqk_idx_topk_work_buffer_size(const struct ggml_tensor *, int) {
+2026-12-04T13:23:50.9344952Z C/C++:       |        ^
+2026-12-04T13:23:50.9374877Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3024:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:23:50.9404258Z C/C++:  3024 | size_t iqk_idx_topk_work_buffer_size(const struct ggml_tensor *, int) {
+2026-12-04T13:23:50.9434108Z C/C++:       | ^
+2026-12-04T13:23:50.9454077Z C/C++:       | static 
+2026-12-04T13:23:50.9464098Z C/C++: 10 warnings and 1 error generated.
+2026-12-04T13:23:51.7644307Z 
+2026-12-04T13:23:51.7734632Z > Task :app:mergeReleaseResources
+2026-12-04T13:23:52.9664685Z > Task :app:processReleaseResources
+2026-12-04T13:23:57.9634246Z 
+2026-12-04T13:23:57.9681110Z > Task :app:buildCMakeRelease[arm64-v8a]
+2026-12-04T13:23:57.9731996Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml-quants.c:16001:13: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:23:57.9785300Z C/C++:  16001 |             break;
+2026-12-04T13:23:57.9824294Z C/C++:        |             ^~~~~
+2026-12-04T13:23:57.9874289Z C/C++: 1 warning generated.
+2026-12-04T13:24:00.6624072Z 
+2026-12-04T13:24:00.6657506Z ##[error]Exception in thread "AWT-EventQueue-0" java.lang.NullPointerException: Cannot invoke "ksp.com.intellij.openapi.application.Application.getService(java.lang.Class)" because the return value of "ksp.com.intellij.openapi.application.ApplicationManager.getApplication()" is null
+2026-12-04T13:24:00.6660111Z 
+2026-12-04T13:24:00.6674657Z 	at ksp.com.intellij.openapi.fileEditor.FileDocumentManager.getInstance(FileDocumentManager.java:35)
+2026-12-04T13:24:00.6675412Z > Task :app:kspReleaseKotlin
+2026-12-04T13:24:00.6694553Z 	at ksp.com.intellij.openapi.fileTypes.BinaryFileTypeDecompilers.lambda$notifyDecompilerSetChange$1(BinaryFileTypeDecompilers.java:29)
+2026-12-04T13:24:00.6734252Z 	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:318)
+2026-12-04T13:24:00.6761550Z 	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:773)
+2026-12-04T13:24:00.6784157Z 	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:720)
+2026-12-04T13:24:00.6839524Z 	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:714)
+2026-12-04T13:24:00.6864410Z 	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+2026-12-04T13:24:00.6914437Z 	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:87)
+2026-12-04T13:24:00.6915274Z 	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:742)
+2026-12-04T13:24:00.6954409Z 	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+2026-12-04T13:24:00.6984338Z 	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+2026-12-04T13:24:00.7014367Z 	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+2026-12-04T13:24:00.7041123Z 	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+2026-12-04T13:24:00.7063977Z 	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+2026-12-04T13:24:00.7064864Z 	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+2026-12-04T13:24:02.7673281Z 
+2026-12-04T13:24:02.7685470Z > Task :app:buildCMakeRelease[arm64-v8a]
+2026-12-04T13:24:02.7687123Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:3452:5: warning: implicit conversion increases floating-point precision: 'float32_t' (aka 'float') to 'ggml_float' (aka 'double') [-Wdouble-promotion]
+2026-12-04T13:24:02.7688677Z C/C++:  3452 |     GGML_F16_VEC_REDUCE(sumf, sum);
+2026-12-04T13:24:02.7689250Z C/C++:       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:02.7690319Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2524:41: note: expanded from macro 'GGML_F16_VEC_REDUCE'
+2026-12-04T13:24:02.7691494Z C/C++:  2524 |     #define GGML_F16_VEC_REDUCE         GGML_F32Cx4_REDUCE
+2026-12-04T13:24:02.7692099Z C/C++:       |                                         ^
+2026-12-04T13:24:02.7693503Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2514:38: note: expanded from macro 'GGML_F32Cx4_REDUCE'
+2026-12-04T13:24:02.7694764Z C/C++:  2514 |     #define GGML_F32Cx4_REDUCE       GGML_F32x4_REDUCE
+2026-12-04T13:24:02.7695349Z C/C++:       |                                      ^
+2026-12-04T13:24:02.7696691Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2444:11: note: expanded from macro 'GGML_F32x4_REDUCE'
+2026-12-04T13:24:02.7697855Z C/C++:  2444 |     res = GGML_F32x4_REDUCE_ONE(x[0]);         \
+2026-12-04T13:24:02.7698536Z C/C++:       |         ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:02.7699941Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2429:34: note: expanded from macro 'GGML_F32x4_REDUCE_ONE'
+2026-12-04T13:24:02.7718178Z C/C++:  2429 | #define GGML_F32x4_REDUCE_ONE(x) vaddvq_f32(x)
+2026-12-04T13:24:02.7718840Z C/C++:       |                                  ^~~~~~~~~~~~~
+2026-12-04T13:24:02.7720383Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:3500:9: warning: implicit conversion increases floating-point precision: 'float32_t' (aka 'float') to 'ggml_float' (aka 'double') [-Wdouble-promotion]
+2026-12-04T13:24:02.7721959Z C/C++:  3500 |         GGML_F16_VEC_REDUCE(sumf[k], sum[k]);
+2026-12-04T13:24:02.7722542Z C/C++:       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:02.7723565Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2524:41: note: expanded from macro 'GGML_F16_VEC_REDUCE'
+2026-12-04T13:24:02.7725090Z C/C++:  2524 |     #define GGML_F16_VEC_REDUCE         GGML_F32Cx4_REDUCE
+2026-12-04T13:24:02.7725702Z C/C++:       |                                         ^
+2026-12-04T13:24:02.7726747Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2514:38: note: expanded from macro 'GGML_F32Cx4_REDUCE'
+2026-12-04T13:24:02.7727837Z C/C++:  2514 |     #define GGML_F32Cx4_REDUCE       GGML_F32x4_REDUCE
+2026-12-04T13:24:02.7728403Z C/C++:       |                                      ^
+2026-12-04T13:24:02.7729430Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2444:11: note: expanded from macro 'GGML_F32x4_REDUCE'
+2026-12-04T13:24:02.7730523Z C/C++:  2444 |     res = GGML_F32x4_REDUCE_ONE(x[0]);         \
+2026-12-04T13:24:02.7731092Z C/C++:       |         ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:02.7732160Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2429:34: note: expanded from macro 'GGML_F32x4_REDUCE_ONE'
+2026-12-04T13:24:02.7733278Z C/C++:  2429 | #define GGML_F32x4_REDUCE_ONE(x) vaddvq_f32(x)
+2026-12-04T13:24:02.7734040Z C/C++:       |                                  ^~~~~~~~~~~~~
+2026-12-04T13:24:02.7735209Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:25585:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:02.7736337Z C/C++:  25585 |             } break;
+2026-12-04T13:24:02.7736803Z C/C++:        |               ^~~~~
+2026-12-04T13:24:02.7737899Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29638:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:02.7739014Z C/C++:  29638 |             } break;
+2026-12-04T13:24:02.7739470Z C/C++:        |               ^~~~~
+2026-12-04T13:24:02.7740553Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29634:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:02.7741932Z C/C++:  29634 |             } break;
+2026-12-04T13:24:02.7742398Z C/C++:        |               ^~~~~
+2026-12-04T13:24:02.7743551Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29630:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:02.7744782Z C/C++:  29630 |             } break;
+2026-12-04T13:24:02.7745259Z C/C++:        |               ^~~~~
+2026-12-04T13:24:02.7746475Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31511:16: warning: unused variable 'g_hc_n_threads' [-Wunused-variable]
+2026-12-04T13:24:02.7747581Z C/C++:  31511 | static int     g_hc_n_threads = 0;
+2026-12-04T13:24:02.7748113Z C/C++:        |                ^~~~~~~~~~~~~~
+2026-12-04T13:24:02.7749202Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31512:16: warning: unused variable 'g_hc_n_aff' [-Wunused-variable]
+2026-12-04T13:24:02.7750299Z C/C++:  31512 | static int     g_hc_n_aff     = 0;
+2026-12-04T13:24:02.7750812Z C/C++:        |                ^~~~~~~~~~
+2026-12-04T13:24:02.7751877Z C/C++: /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31513:16: warning: unused variable 'g_hc_aff' [-Wunused-variable]
+2026-12-04T13:24:02.7753021Z C/C++:  31513 | static int32_t g_hc_aff[GGML_HC_MAX_AFFINITY];
+2026-12-04T13:24:02.7753588Z C/C++:        |                ^~~~~~~~
+2026-12-04T13:24:02.7754164Z C/C++: 9 warnings generated.
+2026-12-04T13:24:02.8635762Z 
+2026-12-04T13:24:02.8664606Z > Task :app:buildCMakeRelease[arm64-v8a] FAILED
+2026-12-04T13:24:26.1631928Z 
+2026-12-04T13:24:26.1644517Z > Task :app:compileReleaseKotlin
+2026-12-04T13:24:26.1674787Z w: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/main/java/com/example/ui/screens/ModelsScreen.kt:589:59 Condition is always 'true'.
+2026-12-04T13:24:26.1695120Z w: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/main/java/com/example/ui/screens/ModelsScreen.kt:650:43 Unnecessary safe call on a non-null receiver of type 'ModelDownloadState'.
+2026-12-04T13:24:26.1734550Z w: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/main/java/com/example/ui/screens/ModelsScreen.kt:733:52 Condition is always 'true'.
+2026-12-04T13:24:26.1736434Z w: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/src/main/java/com/example/ui/screens/ModelsScreen.kt:758:65 Unnecessary safe call on a non-null receiver of type 'ModelDownloadState'.
+2026-12-04T13:24:27.0645027Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1796390614616.json
+2026-12-04T13:24:27.1634683Z 
+2026-12-04T13:24:27.1653884Z 
+2026-12-04T13:24:27.1655026Z [Incubating] Problems report is available at: file:///home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/build/reports/problems/problems-report.html
+2026-12-04T13:24:27.1676070Z FAILURE: Build failed with an exception.
+2026-12-04T13:24:27.1685188Z 
+2026-12-04T13:24:27.1685486Z * What went wrong:
+2026-12-04T13:24:27.1714275Z Execution failed for task ':app:buildCMakeRelease[arm64-v8a]'.
+2026-12-04T13:24:27.1744825Z > com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/.cxx/Release/1i1t3n6p/arm64-v8a'
+2026-12-04T13:24:27.1838289Z   [1/163] Building CXX object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o
+2026-12-04T13:24:27.1844413Z   FAILED: ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o 
+2026-12-04T13:24:27.1851236Z   /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android28 --sysroot=/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DGGML_EXPERT_CHUNKING -DGGML_IQK_FA_ALL_QUANTS -DGGML_IQK_FLASH_ATTENTION -DGGML_SCHED_MAX_COPIES=1 -DGGML_USE_IQK_MULMAT -DNDEBUG -D_XOPEN_SOURCE=600 -I/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/../include -I/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O3 -DNDEBUG  -std=gnu++20 -fPIC -Wmissing-declarations -Wmissing-noreturn -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wunreachable-code-break -Wunreachable-code-return -Wmissing-prototypes -Wextra-semi -pthread -MD -MT ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o -MF ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o.d -o ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o -c /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp
+2026-12-04T13:24:27.1874304Z 33 actionable tasks: 25 executed, 8 from cache
+2026-12-04T13:24:27.1874939Z Configuration cache entry stored.
+2026-12-04T13:24:27.1876267Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2983:25: warning: no previous prototype for function 'iqk_mul_mat' [-Wmissing-prototypes]
+2026-12-04T13:24:27.1879816Z    2983 | extern "C" IQK_API bool iqk_mul_mat(int, long, long, long, int, const void *, long, int, const void *, long, float *, long, int, int) {
+2026-12-04T13:24:27.1880780Z         |                         ^
+2026-12-04T13:24:27.1882094Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2983:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.1883980Z    2983 | extern "C" IQK_API bool iqk_mul_mat(int, long, long, long, int, const void *, long, int, const void *, long, float *, long, int, int) {
+2026-12-04T13:24:27.1914298Z         |                    ^
+2026-12-04T13:24:27.1934116Z         |                    static 
+2026-12-04T13:24:27.1954786Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2985:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.1974482Z    2985 |     return false;
+2026-12-04T13:24:27.1996334Z         |            ^~~~~
+2026-12-04T13:24:27.2025004Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2988:25: warning: no previous prototype for function 'iqk_mul_mat_4d' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2034488Z    2988 | extern "C" IQK_API bool iqk_mul_mat_4d(long /*Nx*/, long /*Ny*/, long /*ne00*/,
+2026-12-04T13:24:27.2035316Z         |                         ^
+2026-12-04T13:24:27.2037214Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2988:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2040014Z    2988 | extern "C" IQK_API bool iqk_mul_mat_4d(long /*Nx*/, long /*Ny*/, long /*ne00*/,
+2026-12-04T13:24:27.2043565Z         |                    ^
+2026-12-04T13:24:27.2044179Z         |                    static 
+2026-12-04T13:24:27.2045355Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2995:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2046528Z    2995 |     return false;
+2026-12-04T13:24:27.2046956Z         |            ^~~~~
+2026-12-04T13:24:27.2048210Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2998:25: warning: no previous prototype for function 'iqk_mul_mat_moe' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2050100Z    2998 | extern "C" IQK_API bool iqk_mul_mat_moe(long, long, long, int, int, const void *, long, int, const void *, long, float *, long, long,
+2026-12-04T13:24:27.2050927Z         |                         ^
+2026-12-04T13:24:27.2052376Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2998:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2054122Z    2998 | extern "C" IQK_API bool iqk_mul_mat_moe(long, long, long, int, int, const void *, long, int, const void *, long, float *, long, long,
+2026-12-04T13:24:27.2054951Z         |                    ^
+2026-12-04T13:24:27.2055372Z         |                    static 
+2026-12-04T13:24:27.2056506Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3001:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2057654Z    3001 |     return false;
+2026-12-04T13:24:27.2058063Z         |            ^~~~~
+2026-12-04T13:24:27.2059256Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3004:25: warning: no previous prototype for function 'iqk_moe_fused_up_gate' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2060789Z    3004 | extern "C" IQK_API bool iqk_moe_fused_up_gate(long /*Nx*/, long /*Ny*/, long /*ne00*/, int /*ne11*/, int /*unary_op*/,
+2026-12-04T13:24:27.2061545Z         |                         ^
+2026-12-04T13:24:27.2062764Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3004:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2065851Z    3004 | extern "C" IQK_API bool iqk_moe_fused_up_gate(long /*Nx*/, long /*Ny*/, long /*ne00*/, int /*ne11*/, int /*unary_op*/,
+2026-12-04T13:24:27.2068783Z         |                    ^
+2026-12-04T13:24:27.2069434Z         |                    static 
+2026-12-04T13:24:27.2070990Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3010:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2072262Z    3010 |     return false;
+2026-12-04T13:24:27.2072715Z         |            ^~~~~
+2026-12-04T13:24:27.2074057Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3013:6: warning: no previous prototype for function 'iqk_fused_delta_net' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2075629Z    3013 | bool iqk_fused_delta_net(int, int, int, int, int, int,
+2026-12-04T13:24:27.2076196Z         |      ^
+2026-12-04T13:24:27.2077400Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3013:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2078840Z    3013 | bool iqk_fused_delta_net(int, int, int, int, int, int,
+2026-12-04T13:24:27.2079400Z         | ^
+2026-12-04T13:24:27.2079774Z         | static 
+2026-12-04T13:24:27.2080731Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3020:53: error: unknown type name 'barrier_t'
+2026-12-04T13:24:27.2081967Z    3020 | bool iqk_indexer_topk(struct ggml_tensor *, void *, barrier_t, void *, int, int) {
+2026-12-04T13:24:27.2082675Z         |                                                     ^
+2026-12-04T13:24:27.2084099Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3024:8: warning: no previous prototype for function 'iqk_idx_topk_work_buffer_size' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2085804Z    3024 | size_t iqk_idx_topk_work_buffer_size(const struct ggml_tensor *, int) {
+2026-12-04T13:24:27.2086427Z         |        ^
+2026-12-04T13:24:27.2087611Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3024:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2089025Z    3024 | size_t iqk_idx_topk_work_buffer_size(const struct ggml_tensor *, int) {
+2026-12-04T13:24:27.2089784Z         | ^
+2026-12-04T13:24:27.2090171Z         | static 
+2026-12-04T13:24:27.2090609Z   10 warnings and 1 error generated.
+2026-12-04T13:24:27.2091260Z   [2/163] Building C object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-alloc.c.o
+2026-12-04T13:24:27.2097573Z   [3/163] Building CXX object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-moe-prefetch.cpp.o
+2026-12-04T13:24:27.2098549Z   [4/163] Building CXX object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend.cpp.o
+2026-12-04T13:24:27.2099402Z   [5/163] Building C object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-quants.c.o
+2026-12-04T13:24:27.2100795Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml-quants.c:16001:13: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2101945Z    16001 |             break;
+2026-12-04T13:24:27.2102384Z          |             ^~~~~
+2026-12-04T13:24:27.2103240Z   1 warning generated.
+2026-12-04T13:24:27.2103964Z   [6/163] Building C object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml.c.o
+2026-12-04T13:24:27.2105535Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:3452:5: warning: implicit conversion increases floating-point precision: 'float32_t' (aka 'float') to 'ggml_float' (aka 'double') [-Wdouble-promotion]
+2026-12-04T13:24:27.2107001Z    3452 |     GGML_F16_VEC_REDUCE(sumf, sum);
+2026-12-04T13:24:27.2107505Z         |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2108523Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2524:41: note: expanded from macro 'GGML_F16_VEC_REDUCE'
+2026-12-04T13:24:27.2109627Z    2524 |     #define GGML_F16_VEC_REDUCE         GGML_F32Cx4_REDUCE
+2026-12-04T13:24:27.2110207Z         |                                         ^
+2026-12-04T13:24:27.2111221Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2514:38: note: expanded from macro 'GGML_F32Cx4_REDUCE'
+2026-12-04T13:24:27.2111970Z    2514 |     #define GGML_F32Cx4_REDUCE       GGML_F32x4_REDUCE
+2026-12-04T13:24:27.2112367Z         |                                      ^
+2026-12-04T13:24:27.2113031Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2444:11: note: expanded from macro 'GGML_F32x4_REDUCE'
+2026-12-04T13:24:27.2113918Z    2444 |     res = GGML_F32x4_REDUCE_ONE(x[0]);         \
+2026-12-04T13:24:27.2114450Z         |         ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2115253Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2429:34: note: expanded from macro 'GGML_F32x4_REDUCE_ONE'
+2026-12-04T13:24:27.2116094Z    2429 | #define GGML_F32x4_REDUCE_ONE(x) vaddvq_f32(x)
+2026-12-04T13:24:27.2116468Z         |                                  ^~~~~~~~~~~~~
+2026-12-04T13:24:27.2117690Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:3500:9: warning: implicit conversion increases floating-point precision: 'float32_t' (aka 'float') to 'ggml_float' (aka 'double') [-Wdouble-promotion]
+2026-12-04T13:24:27.2118927Z    3500 |         GGML_F16_VEC_REDUCE(sumf[k], sum[k]);
+2026-12-04T13:24:27.2119311Z         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2120332Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2524:41: note: expanded from macro 'GGML_F16_VEC_REDUCE'
+2026-12-04T13:24:27.2121106Z    2524 |     #define GGML_F16_VEC_REDUCE         GGML_F32Cx4_REDUCE
+2026-12-04T13:24:27.2121512Z         |                                         ^
+2026-12-04T13:24:27.2122273Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2514:38: note: expanded from macro 'GGML_F32Cx4_REDUCE'
+2026-12-04T13:24:27.2123331Z    2514 |     #define GGML_F32Cx4_REDUCE       GGML_F32x4_REDUCE
+2026-12-04T13:24:27.2123855Z         |                                      ^
+2026-12-04T13:24:27.2124666Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2444:11: note: expanded from macro 'GGML_F32x4_REDUCE'
+2026-12-04T13:24:27.2125450Z    2444 |     res = GGML_F32x4_REDUCE_ONE(x[0]);         \
+2026-12-04T13:24:27.2125805Z         |         ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2126637Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2429:34: note: expanded from macro 'GGML_F32x4_REDUCE_ONE'
+2026-12-04T13:24:27.2127495Z    2429 | #define GGML_F32x4_REDUCE_ONE(x) vaddvq_f32(x)
+2026-12-04T13:24:27.2127905Z         |                                  ^~~~~~~~~~~~~
+2026-12-04T13:24:27.2128836Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:25585:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2129746Z    25585 |             } break;
+2026-12-04T13:24:27.2130035Z          |               ^~~~~
+2026-12-04T13:24:27.2130897Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29638:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2131801Z    29638 |             } break;
+2026-12-04T13:24:27.2132074Z          |               ^~~~~
+2026-12-04T13:24:27.2132921Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29634:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2134316Z    29634 |             } break;
+2026-12-04T13:24:27.2134789Z          |               ^~~~~
+2026-12-04T13:24:27.2135860Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29630:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2137137Z    29630 |             } break;
+2026-12-04T13:24:27.2137577Z          |               ^~~~~
+2026-12-04T13:24:27.2138602Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31511:16: warning: unused variable 'g_hc_n_threads' [-Wunused-variable]
+2026-12-04T13:24:27.2139818Z    31511 | static int     g_hc_n_threads = 0;
+2026-12-04T13:24:27.2140303Z          |                ^~~~~~~~~~~~~~
+2026-12-04T13:24:27.2141339Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31512:16: warning: unused variable 'g_hc_n_aff' [-Wunused-variable]
+2026-12-04T13:24:27.2142514Z    31512 | static int     g_hc_n_aff     = 0;
+2026-12-04T13:24:27.2142860Z          |                ^~~~~~~~~~
+2026-12-04T13:24:27.2144082Z   /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31513:16: warning: unused variable 'g_hc_aff' [-Wunused-variable]
+2026-12-04T13:24:27.2146705Z    31513 | static int32_t g_hc_aff[GGML_HC_MAX_AFFINITY];
+2026-12-04T13:24:27.2147093Z          |                ^~~~~~~~
+2026-12-04T13:24:27.2147399Z   9 warnings generated.
+2026-12-04T13:24:27.2147803Z   ninja: build stopped: subcommand failed.
+2026-12-04T13:24:27.2148393Z   
+2026-12-04T13:24:27.2148681Z   C++ build system [build] failed while executing:
+2026-12-04T13:24:27.2149116Z       /usr/local/lib/android/sdk/cmake/3.31.6/bin/ninja \
+2026-12-04T13:24:27.2149497Z         -C \
+2026-12-04T13:24:27.2150064Z         /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/.cxx/Release/1i1t3n6p/arm64-v8a \
+2026-12-04T13:24:27.2150765Z         nucleo_llama
+2026-12-04T13:24:27.2151413Z     from /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app
+2026-12-04T13:24:27.2151824Z 
+2026-12-04T13:24:27.2151916Z * Try:
+2026-12-04T13:24:27.2152434Z > Run with --info or --debug option to get more log output.
+2026-12-04T13:24:27.2153001Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-04T13:24:27.2153535Z > Get more help at https://help.gradle.org.
+2026-12-04T13:24:27.2153923Z 
+2026-12-04T13:24:27.2154032Z * Exception is:
+2026-12-04T13:24:27.2154610Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:buildCMakeRelease[arm64-v8a]'.
+2026-12-04T13:24:27.2155727Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+2026-12-04T13:24:27.2156685Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+2026-12-04T13:24:27.2157616Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+2026-12-04T13:24:27.2158815Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+2026-12-04T13:24:27.2160113Z 	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+2026-12-04T13:24:27.2161446Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-04T13:24:27.2162716Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-04T13:24:27.2166183Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-04T13:24:27.2167382Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-04T13:24:27.2168512Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-04T13:24:27.2169658Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-04T13:24:27.2170721Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-04T13:24:27.2171752Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-04T13:24:27.2172962Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-04T13:24:27.2174532Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-04T13:24:27.2175758Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-04T13:24:27.2176818Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-04T13:24:27.2177897Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-04T13:24:27.2178969Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-04T13:24:27.2180014Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-04T13:24:27.2181059Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-04T13:24:27.2182281Z 	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+2026-12-04T13:24:27.2183175Z 	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+2026-12-04T13:24:27.2184341Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+2026-12-04T13:24:27.2185318Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+2026-12-04T13:24:27.2186260Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+2026-12-04T13:24:27.2187015Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+2026-12-04T13:24:27.2187718Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+2026-12-04T13:24:27.2188564Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+2026-12-04T13:24:27.2189259Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+2026-12-04T13:24:27.2189820Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+2026-12-04T13:24:27.2190389Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-04T13:24:27.2191163Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-04T13:24:27.2192403Z Caused by: org.gradle.internal.UncheckedException: com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/.cxx/Release/1i1t3n6p/arm64-v8a'
+2026-12-04T13:24:27.2193297Z [1/163] Building CXX object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o
+2026-12-04T13:24:27.2194180Z FAILED: ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o 
+2026-12-04T13:24:27.2199971Z /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android28 --sysroot=/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DGGML_EXPERT_CHUNKING -DGGML_IQK_FA_ALL_QUANTS -DGGML_IQK_FLASH_ATTENTION -DGGML_SCHED_MAX_COPIES=1 -DGGML_USE_IQK_MULMAT -DNDEBUG -D_XOPEN_SOURCE=600 -I/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/../include -I/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O3 -DNDEBUG  -std=gnu++20 -fPIC -Wmissing-declarations -Wmissing-noreturn -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wunreachable-code-break -Wunreachable-code-return -Wmissing-prototypes -Wextra-semi -pthread -MD -MT ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o -MF ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o.d -o ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o -c /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp
+2026-12-04T13:24:27.2206436Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2983:25: warning: no previous prototype for function 'iqk_mul_mat' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2207877Z  2983 | extern "C" IQK_API bool iqk_mul_mat(int, long, long, long, int, const void *, long, int, const void *, long, float *, long, int, int) {
+2026-12-04T13:24:27.2208566Z       |                         ^
+2026-12-04T13:24:27.2209853Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2983:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2211307Z  2983 | extern "C" IQK_API bool iqk_mul_mat(int, long, long, long, int, const void *, long, int, const void *, long, float *, long, int, int) {
+2026-12-04T13:24:27.2211984Z       |                    ^
+2026-12-04T13:24:27.2212271Z       |                    static 
+2026-12-04T13:24:27.2213374Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2985:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2214593Z  2985 |     return false;
+2026-12-04T13:24:27.2214867Z       |            ^~~~~
+2026-12-04T13:24:27.2215887Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2988:25: warning: no previous prototype for function 'iqk_mul_mat_4d' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2217118Z  2988 | extern "C" IQK_API bool iqk_mul_mat_4d(long /*Nx*/, long /*Ny*/, long /*ne00*/,
+2026-12-04T13:24:27.2217593Z       |                         ^
+2026-12-04T13:24:27.2218651Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2988:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2219912Z  2988 | extern "C" IQK_API bool iqk_mul_mat_4d(long /*Nx*/, long /*Ny*/, long /*ne00*/,
+2026-12-04T13:24:27.2220390Z       |                    ^
+2026-12-04T13:24:27.2220674Z       |                    static 
+2026-12-04T13:24:27.2221633Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2995:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2222634Z  2995 |     return false;
+2026-12-04T13:24:27.2222902Z       |            ^~~~~
+2026-12-04T13:24:27.2224004Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2998:25: warning: no previous prototype for function 'iqk_mul_mat_moe' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2225425Z  2998 | extern "C" IQK_API bool iqk_mul_mat_moe(long, long, long, int, int, const void *, long, int, const void *, long, float *, long, long,
+2026-12-04T13:24:27.2226104Z       |                         ^
+2026-12-04T13:24:27.2227182Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2998:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2228604Z  2998 | extern "C" IQK_API bool iqk_mul_mat_moe(long, long, long, int, int, const void *, long, int, const void *, long, float *, long, long,
+2026-12-04T13:24:27.2229280Z       |                    ^
+2026-12-04T13:24:27.2229565Z       |                    static 
+2026-12-04T13:24:27.2230509Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3001:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2231491Z  3001 |     return false;
+2026-12-04T13:24:27.2231768Z       |            ^~~~~
+2026-12-04T13:24:27.2232795Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3004:25: warning: no previous prototype for function 'iqk_moe_fused_up_gate' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2234301Z  3004 | extern "C" IQK_API bool iqk_moe_fused_up_gate(long /*Nx*/, long /*Ny*/, long /*ne00*/, int /*ne11*/, int /*unary_op*/,
+2026-12-04T13:24:27.2234917Z       |                         ^
+2026-12-04T13:24:27.2236025Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3004:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2237582Z  3004 | extern "C" IQK_API bool iqk_moe_fused_up_gate(long /*Nx*/, long /*Ny*/, long /*ne00*/, int /*ne11*/, int /*unary_op*/,
+2026-12-04T13:24:27.2238187Z       |                    ^
+2026-12-04T13:24:27.2238480Z       |                    static 
+2026-12-04T13:24:27.2239572Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3010:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2240562Z  3010 |     return false;
+2026-12-04T13:24:27.2240846Z       |            ^~~~~
+2026-12-04T13:24:27.2241867Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3013:6: warning: no previous prototype for function 'iqk_fused_delta_net' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2243016Z  3013 | bool iqk_fused_delta_net(int, int, int, int, int, int,
+2026-12-04T13:24:27.2243413Z       |      ^
+2026-12-04T13:24:27.2244545Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3013:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2245720Z  3013 | bool iqk_fused_delta_net(int, int, int, int, int, int,
+2026-12-04T13:24:27.2246107Z       | ^
+2026-12-04T13:24:27.2246339Z       | static 
+2026-12-04T13:24:27.2247126Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3020:53: error: unknown type name 'barrier_t'
+2026-12-04T13:24:27.2248173Z  3020 | bool iqk_indexer_topk(struct ggml_tensor *, void *, barrier_t, void *, int, int) {
+2026-12-04T13:24:27.2248714Z       |                                                     ^
+2026-12-04T13:24:27.2249856Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3024:8: warning: no previous prototype for function 'iqk_idx_topk_work_buffer_size' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2251185Z  3024 | size_t iqk_idx_topk_work_buffer_size(const struct ggml_tensor *, int) {
+2026-12-04T13:24:27.2251648Z       |        ^
+2026-12-04T13:24:27.2252675Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3024:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2254087Z  3024 | size_t iqk_idx_topk_work_buffer_size(const struct ggml_tensor *, int) {
+2026-12-04T13:24:27.2254540Z       | ^
+2026-12-04T13:24:27.2254768Z       | static 
+2026-12-04T13:24:27.2255036Z 10 warnings and 1 error generated.
+2026-12-04T13:24:27.2255517Z [2/163] Building C object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-alloc.c.o
+2026-12-04T13:24:27.2256240Z [3/163] Building CXX object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-moe-prefetch.cpp.o
+2026-12-04T13:24:27.2256983Z [4/163] Building CXX object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend.cpp.o
+2026-12-04T13:24:27.2257659Z [5/163] Building C object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-quants.c.o
+2026-12-04T13:24:27.2258801Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml-quants.c:16001:13: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2259764Z  16001 |             break;
+2026-12-04T13:24:27.2260062Z        |             ^~~~~
+2026-12-04T13:24:27.2260345Z 1 warning generated.
+2026-12-04T13:24:27.2260756Z [6/163] Building C object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml.c.o
+2026-12-04T13:24:27.2261999Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:3452:5: warning: implicit conversion increases floating-point precision: 'float32_t' (aka 'float') to 'ggml_float' (aka 'double') [-Wdouble-promotion]
+2026-12-04T13:24:27.2263109Z  3452 |     GGML_F16_VEC_REDUCE(sumf, sum);
+2026-12-04T13:24:27.2263460Z       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2264426Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2524:41: note: expanded from macro 'GGML_F16_VEC_REDUCE'
+2026-12-04T13:24:27.2265371Z  2524 |     #define GGML_F16_VEC_REDUCE         GGML_F32Cx4_REDUCE
+2026-12-04T13:24:27.2265792Z       |                                         ^
+2026-12-04T13:24:27.2266890Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2514:38: note: expanded from macro 'GGML_F32Cx4_REDUCE'
+2026-12-04T13:24:27.2267837Z  2514 |     #define GGML_F32Cx4_REDUCE       GGML_F32x4_REDUCE
+2026-12-04T13:24:27.2268240Z       |                                      ^
+2026-12-04T13:24:27.2269082Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2444:11: note: expanded from macro 'GGML_F32x4_REDUCE'
+2026-12-04T13:24:27.2269987Z  2444 |     res = GGML_F32x4_REDUCE_ONE(x[0]);         \
+2026-12-04T13:24:27.2270375Z       |         ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2271223Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2429:34: note: expanded from macro 'GGML_F32x4_REDUCE_ONE'
+2026-12-04T13:24:27.2272119Z  2429 | #define GGML_F32x4_REDUCE_ONE(x) vaddvq_f32(x)
+2026-12-04T13:24:27.2272520Z       |                                  ^~~~~~~~~~~~~
+2026-12-04T13:24:27.2273960Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:3500:9: warning: implicit conversion increases floating-point precision: 'float32_t' (aka 'float') to 'ggml_float' (aka 'double') [-Wdouble-promotion]
+2026-12-04T13:24:27.2275253Z  3500 |         GGML_F16_VEC_REDUCE(sumf[k], sum[k]);
+2026-12-04T13:24:27.2275630Z       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2276494Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2524:41: note: expanded from macro 'GGML_F16_VEC_REDUCE'
+2026-12-04T13:24:27.2277426Z  2524 |     #define GGML_F16_VEC_REDUCE         GGML_F32Cx4_REDUCE
+2026-12-04T13:24:27.2277843Z       |                                         ^
+2026-12-04T13:24:27.2278713Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2514:38: note: expanded from macro 'GGML_F32Cx4_REDUCE'
+2026-12-04T13:24:27.2279630Z  2514 |     #define GGML_F32Cx4_REDUCE       GGML_F32x4_REDUCE
+2026-12-04T13:24:27.2280025Z       |                                      ^
+2026-12-04T13:24:27.2280871Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2444:11: note: expanded from macro 'GGML_F32x4_REDUCE'
+2026-12-04T13:24:27.2281762Z  2444 |     res = GGML_F32x4_REDUCE_ONE(x[0]);         \
+2026-12-04T13:24:27.2282137Z       |         ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2283001Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2429:34: note: expanded from macro 'GGML_F32x4_REDUCE_ONE'
+2026-12-04T13:24:27.2284029Z  2429 | #define GGML_F32x4_REDUCE_ONE(x) vaddvq_f32(x)
+2026-12-04T13:24:27.2284418Z       |                                  ^~~~~~~~~~~~~
+2026-12-04T13:24:27.2285370Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:25585:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2286308Z  25585 |             } break;
+2026-12-04T13:24:27.2286591Z        |               ^~~~~
+2026-12-04T13:24:27.2287474Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29638:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2288541Z  29638 |             } break;
+2026-12-04T13:24:27.2288824Z        |               ^~~~~
+2026-12-04T13:24:27.2289695Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29634:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2290609Z  29634 |             } break;
+2026-12-04T13:24:27.2290881Z        |               ^~~~~
+2026-12-04T13:24:27.2291884Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29630:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2292820Z  29630 |             } break;
+2026-12-04T13:24:27.2293090Z        |               ^~~~~
+2026-12-04T13:24:27.2294090Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31511:16: warning: unused variable 'g_hc_n_threads' [-Wunused-variable]
+2026-12-04T13:24:27.2295042Z  31511 | static int     g_hc_n_threads = 0;
+2026-12-04T13:24:27.2295389Z        |                ^~~~~~~~~~~~~~
+2026-12-04T13:24:27.2296244Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31512:16: warning: unused variable 'g_hc_n_aff' [-Wunused-variable]
+2026-12-04T13:24:27.2297154Z  31512 | static int     g_hc_n_aff     = 0;
+2026-12-04T13:24:27.2297483Z        |                ^~~~~~~~~~
+2026-12-04T13:24:27.2298327Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31513:16: warning: unused variable 'g_hc_aff' [-Wunused-variable]
+2026-12-04T13:24:27.2299278Z  31513 | static int32_t g_hc_aff[GGML_HC_MAX_AFFINITY];
+2026-12-04T13:24:27.2299653Z        |                ^~~~~~~~
+2026-12-04T13:24:27.2299937Z 9 warnings generated.
+2026-12-04T13:24:27.2300206Z ninja: build stopped: subcommand failed.
+2026-12-04T13:24:27.2300460Z 
+2026-12-04T13:24:27.2300619Z C++ build system [build] failed while executing:
+2026-12-04T13:24:27.2301040Z     /usr/local/lib/android/sdk/cmake/3.31.6/bin/ninja \
+2026-12-04T13:24:27.2301400Z       -C \
+2026-12-04T13:24:27.2301952Z       /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/.cxx/Release/1i1t3n6p/arm64-v8a \
+2026-12-04T13:24:27.2302586Z       nucleo_llama
+2026-12-04T13:24:27.2303009Z   from /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app
+2026-12-04T13:24:27.2304175Z 	at org.gradle.internal.UncheckedException.throwAsUncheckedException(UncheckedException.java:69)
+2026-12-04T13:24:27.2304968Z 	at org.gradle.internal.UncheckedException.throwAsUncheckedException(UncheckedException.java:42)
+2026-12-04T13:24:27.2305443Z 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:129)
+2026-12-04T13:24:27.2305946Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+2026-12-04T13:24:27.2306549Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+2026-12-04T13:24:27.2307130Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+2026-12-04T13:24:27.2307655Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+2026-12-04T13:24:27.2308204Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+2026-12-04T13:24:27.2308828Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+2026-12-04T13:24:27.2309424Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-04T13:24:27.2310015Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-04T13:24:27.2310618Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-04T13:24:27.2311382Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-04T13:24:27.2311989Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+2026-12-04T13:24:27.2312561Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+2026-12-04T13:24:27.2313109Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+2026-12-04T13:24:27.2314103Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+2026-12-04T13:24:27.2315033Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+2026-12-04T13:24:27.2315855Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:110)
+2026-12-04T13:24:27.2316660Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+2026-12-04T13:24:27.2317335Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:64)
+2026-12-04T13:24:27.2317919Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:61)
+2026-12-04T13:24:27.2318800Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-04T13:24:27.2319978Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-04T13:24:27.2320986Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-04T13:24:27.2321847Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-04T13:24:27.2322828Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-04T13:24:27.2324029Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-04T13:24:27.2325028Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-04T13:24:27.2325828Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:61)
+2026-12-04T13:24:27.2326502Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:47)
+2026-12-04T13:24:27.2327213Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+2026-12-04T13:24:27.2328075Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+2026-12-04T13:24:27.2328853Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-04T13:24:27.2329707Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+2026-12-04T13:24:27.2330710Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+2026-12-04T13:24:27.2331746Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:70)
+2026-12-04T13:24:27.2332755Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:40)
+2026-12-04T13:24:27.2333586Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-04T13:24:27.2340138Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:62)
+2026-12-04T13:24:27.2341229Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:27)
+2026-12-04T13:24:27.2342370Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+2026-12-04T13:24:27.2343517Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+2026-12-04T13:24:27.2345156Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+2026-12-04T13:24:27.2346242Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+2026-12-04T13:24:27.2347167Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-04T13:24:27.2348013Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:192)
+2026-12-04T13:24:27.2349068Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+2026-12-04T13:24:27.2349838Z 	at org.gradle.internal.Either$Right.fold(Either.java:176)
+2026-12-04T13:24:27.2350476Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-04T13:24:27.2351228Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+2026-12-04T13:24:27.2352037Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+2026-12-04T13:24:27.2352954Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+2026-12-04T13:24:27.2354125Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+2026-12-04T13:24:27.2355105Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+2026-12-04T13:24:27.2356036Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+2026-12-04T13:24:27.2356940Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+2026-12-04T13:24:27.2357784Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+2026-12-04T13:24:27.2358898Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-04T13:24:27.2360293Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-04T13:24:27.2361678Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+2026-12-04T13:24:27.2363059Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+2026-12-04T13:24:27.2364481Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+2026-12-04T13:24:27.2365555Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+2026-12-04T13:24:27.2366609Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+2026-12-04T13:24:27.2367483Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+2026-12-04T13:24:27.2368274Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-04T13:24:27.2368952Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:64)
+2026-12-04T13:24:27.2369688Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:42)
+2026-12-04T13:24:27.2370811Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:77)
+2026-12-04T13:24:27.2372140Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:46)
+2026-12-04T13:24:27.2373502Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:133)
+2026-12-04T13:24:27.2375180Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:59)
+2026-12-04T13:24:27.2376140Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+2026-12-04T13:24:27.2378907Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-04T13:24:27.2380203Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+2026-12-04T13:24:27.2381384Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+2026-12-04T13:24:27.2382689Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+2026-12-04T13:24:27.2383943Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+2026-12-04T13:24:27.2384926Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-04T13:24:27.2385866Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+2026-12-04T13:24:27.2386902Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+2026-12-04T13:24:27.2387897Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+2026-12-04T13:24:27.2388983Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+2026-12-04T13:24:27.2389967Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-04T13:24:27.2390867Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-04T13:24:27.2392014Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-04T13:24:27.2393373Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-04T13:24:27.2394825Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-04T13:24:27.2395925Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-04T13:24:27.2396787Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-04T13:24:27.2397603Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+2026-12-04T13:24:27.2398378Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+2026-12-04T13:24:27.2399247Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+2026-12-04T13:24:27.2400361Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+2026-12-04T13:24:27.2401148Z 	... 30 more
+2026-12-04T13:24:27.2402102Z Caused by: com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/.cxx/Release/1i1t3n6p/arm64-v8a'
+2026-12-04T13:24:27.2403343Z [1/163] Building CXX object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o
+2026-12-04T13:24:27.2404184Z FAILED: ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o 
+2026-12-04T13:24:27.2410552Z /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android28 --sysroot=/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DGGML_EXPERT_CHUNKING -DGGML_IQK_FA_ALL_QUANTS -DGGML_IQK_FLASH_ATTENTION -DGGML_SCHED_MAX_COPIES=1 -DGGML_USE_IQK_MULMAT -DNDEBUG -D_XOPEN_SOURCE=600 -I/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/../include -I/home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O3 -DNDEBUG  -std=gnu++20 -fPIC -Wmissing-declarations -Wmissing-noreturn -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wunreachable-code-break -Wunreachable-code-return -Wmissing-prototypes -Wextra-semi -pthread -MD -MT ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o -MF ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o.d -o ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/iqk/iqk_mul_mat.cpp.o -c /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp
+2026-12-04T13:24:27.2417727Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2983:25: warning: no previous prototype for function 'iqk_mul_mat' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2419102Z  2983 | extern "C" IQK_API bool iqk_mul_mat(int, long, long, long, int, const void *, long, int, const void *, long, float *, long, int, int) {
+2026-12-04T13:24:27.2419766Z       |                         ^
+2026-12-04T13:24:27.2420795Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2983:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2422186Z  2983 | extern "C" IQK_API bool iqk_mul_mat(int, long, long, long, int, const void *, long, int, const void *, long, float *, long, int, int) {
+2026-12-04T13:24:27.2422822Z       |                    ^
+2026-12-04T13:24:27.2423098Z       |                    static 
+2026-12-04T13:24:27.2425933Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2985:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2426938Z  2985 |     return false;
+2026-12-04T13:24:27.2427230Z       |            ^~~~~
+2026-12-04T13:24:27.2428187Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2988:25: warning: no previous prototype for function 'iqk_mul_mat_4d' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2429340Z  2988 | extern "C" IQK_API bool iqk_mul_mat_4d(long /*Nx*/, long /*Ny*/, long /*ne00*/,
+2026-12-04T13:24:27.2429794Z       |                         ^
+2026-12-04T13:24:27.2430823Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2988:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2431981Z  2988 | extern "C" IQK_API bool iqk_mul_mat_4d(long /*Nx*/, long /*Ny*/, long /*ne00*/,
+2026-12-04T13:24:27.2432452Z       |                    ^
+2026-12-04T13:24:27.2432728Z       |                    static 
+2026-12-04T13:24:27.2440388Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2995:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2441466Z  2995 |     return false;
+2026-12-04T13:24:27.2441757Z       |            ^~~~~
+2026-12-04T13:24:27.2442735Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2998:25: warning: no previous prototype for function 'iqk_mul_mat_moe' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2444379Z  2998 | extern "C" IQK_API bool iqk_mul_mat_moe(long, long, long, int, int, const void *, long, int, const void *, long, float *, long, long,
+2026-12-04T13:24:27.2445005Z       |                         ^
+2026-12-04T13:24:27.2445997Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:2998:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2447644Z  2998 | extern "C" IQK_API bool iqk_mul_mat_moe(long, long, long, int, int, const void *, long, int, const void *, long, float *, long, long,
+2026-12-04T13:24:27.2448289Z       |                    ^
+2026-12-04T13:24:27.2448586Z       |                    static 
+2026-12-04T13:24:27.2449574Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3001:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2450558Z  3001 |     return false;
+2026-12-04T13:24:27.2469256Z       |            ^~~~~
+2026-12-04T13:24:27.2470445Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3004:25: warning: no previous prototype for function 'iqk_moe_fused_up_gate' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2471834Z  3004 | extern "C" IQK_API bool iqk_moe_fused_up_gate(long /*Nx*/, long /*Ny*/, long /*ne00*/, int /*ne11*/, int /*unary_op*/,
+2026-12-04T13:24:27.2472473Z       |                         ^
+2026-12-04T13:24:27.2473552Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3004:20: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2475070Z  3004 | extern "C" IQK_API bool iqk_moe_fused_up_gate(long /*Nx*/, long /*Ny*/, long /*ne00*/, int /*ne11*/, int /*unary_op*/,
+2026-12-04T13:24:27.2475619Z       |                    ^
+2026-12-04T13:24:27.2475874Z       |                    static 
+2026-12-04T13:24:27.2476754Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3010:12: warning: 'return' will never be executed [-Wunreachable-code-return]
+2026-12-04T13:24:27.2477648Z  3010 |     return false;
+2026-12-04T13:24:27.2477910Z       |            ^~~~~
+2026-12-04T13:24:27.2478842Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3013:6: warning: no previous prototype for function 'iqk_fused_delta_net' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2479967Z  3013 | bool iqk_fused_delta_net(int, int, int, int, int, int,
+2026-12-04T13:24:27.2480341Z       |      ^
+2026-12-04T13:24:27.2481262Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3013:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2482335Z  3013 | bool iqk_fused_delta_net(int, int, int, int, int, int,
+2026-12-04T13:24:27.2482685Z       | ^
+2026-12-04T13:24:27.2482906Z       | static 
+2026-12-04T13:24:27.2483567Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3020:53: error: unknown type name 'barrier_t'
+2026-12-04T13:24:27.2509215Z  3020 | bool iqk_indexer_topk(struct ggml_tensor *, void *, barrier_t, void *, int, int) {
+2026-12-04T13:24:27.2509837Z       |                                                     ^
+2026-12-04T13:24:27.2511079Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3024:8: warning: no previous prototype for function 'iqk_idx_topk_work_buffer_size' [-Wmissing-prototypes]
+2026-12-04T13:24:27.2512457Z  3024 | size_t iqk_idx_topk_work_buffer_size(const struct ggml_tensor *, int) {
+2026-12-04T13:24:27.2512951Z       |        ^
+2026-12-04T13:24:27.2514184Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/iqk/iqk_mul_mat.cpp:3024:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+2026-12-04T13:24:27.2515394Z  3024 | size_t iqk_idx_topk_work_buffer_size(const struct ggml_tensor *, int) {
+2026-12-04T13:24:27.2515835Z       | ^
+2026-12-04T13:24:27.2516303Z       | static 
+2026-12-04T13:24:27.2516566Z 10 warnings and 1 error generated.
+2026-12-04T13:24:27.2517074Z [2/163] Building C object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-alloc.c.o
+2026-12-04T13:24:27.2517782Z [3/163] Building CXX object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-moe-prefetch.cpp.o
+2026-12-04T13:24:27.2518515Z [4/163] Building CXX object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend.cpp.o
+2026-12-04T13:24:27.2519182Z [5/163] Building C object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-quants.c.o
+2026-12-04T13:24:27.2520481Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml-quants.c:16001:13: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2521466Z  16001 |             break;
+2026-12-04T13:24:27.2521747Z        |             ^~~~~
+2026-12-04T13:24:27.2522024Z 1 warning generated.
+2026-12-04T13:24:27.2522431Z [6/163] Building C object ik_llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml.c.o
+2026-12-04T13:24:27.2523989Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:3452:5: warning: implicit conversion increases floating-point precision: 'float32_t' (aka 'float') to 'ggml_float' (aka 'double') [-Wdouble-promotion]
+2026-12-04T13:24:27.2525200Z  3452 |     GGML_F16_VEC_REDUCE(sumf, sum);
+2026-12-04T13:24:27.2525569Z       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2526458Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2524:41: note: expanded from macro 'GGML_F16_VEC_REDUCE'
+2026-12-04T13:24:27.2527442Z  2524 |     #define GGML_F16_VEC_REDUCE         GGML_F32Cx4_REDUCE
+2026-12-04T13:24:27.2527880Z       |                                         ^
+2026-12-04T13:24:27.2528759Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2514:38: note: expanded from macro 'GGML_F32Cx4_REDUCE'
+2026-12-04T13:24:27.2529731Z  2514 |     #define GGML_F32Cx4_REDUCE       GGML_F32x4_REDUCE
+2026-12-04T13:24:27.2530168Z       |                                      ^
+2026-12-04T13:24:27.2531074Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2444:11: note: expanded from macro 'GGML_F32x4_REDUCE'
+2026-12-04T13:24:27.2532029Z  2444 |     res = GGML_F32x4_REDUCE_ONE(x[0]);         \
+2026-12-04T13:24:27.2532426Z       |         ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2533335Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2429:34: note: expanded from macro 'GGML_F32x4_REDUCE_ONE'
+2026-12-04T13:24:27.2534560Z  2429 | #define GGML_F32x4_REDUCE_ONE(x) vaddvq_f32(x)
+2026-12-04T13:24:27.2535072Z       |                                  ^~~~~~~~~~~~~
+2026-12-04T13:24:27.2536403Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:3500:9: warning: implicit conversion increases floating-point precision: 'float32_t' (aka 'float') to 'ggml_float' (aka 'double') [-Wdouble-promotion]
+2026-12-04T13:24:27.2537771Z  3500 |         GGML_F16_VEC_REDUCE(sumf[k], sum[k]);
+2026-12-04T13:24:27.2538181Z       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2539076Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2524:41: note: expanded from macro 'GGML_F16_VEC_REDUCE'
+2026-12-04T13:24:27.2540048Z  2524 |     #define GGML_F16_VEC_REDUCE         GGML_F32Cx4_REDUCE
+2026-12-04T13:24:27.2540494Z       |                                         ^
+2026-12-04T13:24:27.2541397Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2514:38: note: expanded from macro 'GGML_F32Cx4_REDUCE'
+2026-12-04T13:24:27.2542361Z  2514 |     #define GGML_F32Cx4_REDUCE       GGML_F32x4_REDUCE
+2026-12-04T13:24:27.2542776Z       |                                      ^
+2026-12-04T13:24:27.2544025Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2444:11: note: expanded from macro 'GGML_F32x4_REDUCE'
+2026-12-04T13:24:27.2544958Z  2444 |     res = GGML_F32x4_REDUCE_ONE(x[0]);         \
+2026-12-04T13:24:27.2545343Z       |         ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-04T13:24:27.2546166Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:2429:34: note: expanded from macro 'GGML_F32x4_REDUCE_ONE'
+2026-12-04T13:24:27.2547250Z  2429 | #define GGML_F32x4_REDUCE_ONE(x) vaddvq_f32(x)
+2026-12-04T13:24:27.2547637Z       |                                  ^~~~~~~~~~~~~
+2026-12-04T13:24:27.2548596Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:25585:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2549589Z  25585 |             } break;
+2026-12-04T13:24:27.2549887Z        |               ^~~~~
+2026-12-04T13:24:27.2550779Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29638:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2551615Z  29638 |             } break;
+2026-12-04T13:24:27.2551858Z        |               ^~~~~
+2026-12-04T13:24:27.2552628Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29634:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2553508Z  29634 |             } break;
+2026-12-04T13:24:27.2553990Z        |               ^~~~~
+2026-12-04T13:24:27.2554856Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:29630:15: warning: 'break' will never be executed [-Wunreachable-code-break]
+2026-12-04T13:24:27.2555756Z  29630 |             } break;
+2026-12-04T13:24:27.2556053Z        |               ^~~~~
+2026-12-04T13:24:27.2556963Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31511:16: warning: unused variable 'g_hc_n_threads' [-Wunused-variable]
+2026-12-04T13:24:27.2557910Z  31511 | static int     g_hc_n_threads = 0;
+2026-12-04T13:24:27.2558259Z        |                ^~~~~~~~~~~~~~
+2026-12-04T13:24:27.2559117Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31512:16: warning: unused variable 'g_hc_n_aff' [-Wunused-variable]
+2026-12-04T13:24:27.2559989Z  31512 | static int     g_hc_n_aff     = 0;
+2026-12-04T13:24:27.2560307Z        |                ^~~~~~~~~~
+2026-12-04T13:24:27.2561089Z /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp/ggml/src/ggml.c:31513:16: warning: unused variable 'g_hc_aff' [-Wunused-variable]
+2026-12-04T13:24:27.2561989Z  31513 | static int32_t g_hc_aff[GGML_HC_MAX_AFFINITY];
+2026-12-04T13:24:27.2562354Z        |                ^~~~~~~~
+2026-12-04T13:24:27.2562637Z 9 warnings generated.
+2026-12-04T13:24:27.2562926Z ninja: build stopped: subcommand failed.
+2026-12-04T13:24:27.2563163Z 
+2026-12-04T13:24:27.2563307Z C++ build system [build] failed while executing:
+2026-12-04T13:24:27.2563871Z     /usr/local/lib/android/sdk/cmake/3.31.6/bin/ninja \
+2026-12-04T13:24:27.2564208Z       -C \
+2026-12-04T13:24:27.2564743Z       /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/.cxx/Release/1i1t3n6p/arm64-v8a \
+2026-12-04T13:24:27.2565385Z       nucleo_llama
+2026-12-04T13:24:27.2565817Z   from /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app
+2026-12-04T13:24:27.2566643Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.execute(ExecuteProcess.kt:271)
+2026-12-04T13:24:27.2567639Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt$executeProcess$1.invoke(ExecuteProcess.kt:98)
+2026-12-04T13:24:27.2569024Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt$executeProcess$1.invoke(ExecuteProcess.kt:96)
+2026-12-04T13:24:27.2570036Z 	at com.android.build.gradle.internal.cxx.timing.TimingEnvironmentKt.time(TimingEnvironment.kt:28)
+2026-12-04T13:24:27.2571076Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.executeProcess(ExecuteProcess.kt:96)
+2026-12-04T13:24:27.2572148Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.executeProcess$default(ExecuteProcess.kt:73)
+2026-12-04T13:24:27.2573444Z 	at com.android.build.gradle.internal.cxx.build.CxxRegularBuilder.executeProcessBatch(CxxRegularBuilder.kt:283)
+2026-12-04T13:24:27.2574591Z 	at com.android.build.gradle.internal.cxx.build.CxxRegularBuilder.build(CxxRegularBuilder.kt:107)
+2026-12-04T13:24:27.2575722Z 	at com.android.build.gradle.tasks.ExternalNativeBuildTask.doTaskAction(ExternalNativeBuildTask.kt:61)
+2026-12-04T13:24:27.2577216Z 	at com.android.build.gradle.internal.tasks.UnsafeOutputsTask$taskAction$$inlined$recordTaskAction$1.invoke(BaseTask.kt:71)
+2026-12-04T13:24:27.2578460Z 	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+2026-12-04T13:24:27.2579443Z 	at com.android.build.gradle.internal.tasks.UnsafeOutputsTask.taskAction(UnsafeOutputsTask.kt:72)
+2026-12-04T13:24:27.2580507Z 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+2026-12-04T13:24:27.2581190Z 	... 122 more
+2026-12-04T13:24:27.2582555Z Caused by: com.android.ide.common.process.ProcessException: Error while executing process /usr/local/lib/android/sdk/cmake/3.31.6/bin/ninja with arguments {-C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/app/.cxx/Release/1i1t3n6p/arm64-v8a nucleo_llama}
+2026-12-04T13:24:27.2585061Z 	at com.android.build.gradle.internal.process.GradleProcessResult.buildProcessException(GradleProcessResult.java:73)
+2026-12-04T13:24:27.2605033Z 	at com.android.build.gradle.internal.process.GradleProcessResult.assertNormalExitValue(GradleProcessResult.java:48)
+2026-12-04T13:24:27.2606074Z 	at com.android.build.gradle.internal.cxx.process.ExecuteProcessKt.execute(ExecuteProcess.kt:258)
+2026-12-04T13:24:27.2606701Z 	... 134 more
+2026-12-04T13:24:27.2607468Z Caused by: org.gradle.process.ProcessExecutionException: Process 'command '/usr/local/lib/android/sdk/cmake/3.31.6/bin/ninja'' finished with non-zero exit value 1
+2026-12-04T13:24:27.2608701Z 	at org.gradle.process.internal.DefaultExecHandle$ExecResultImpl.assertNormalExitValue(DefaultExecHandle.java:454)
+2026-12-04T13:24:27.2609793Z 	at com.android.build.gradle.internal.process.GradleProcessResult.assertNormalExitValue(GradleProcessResult.java:46)
+2026-12-04T13:24:27.2610556Z 	... 135 more
+2026-12-04T13:24:27.2610709Z 
+2026-12-04T13:24:27.2610716Z 
+2026-12-04T13:24:27.2610838Z BUILD FAILED in 55s
+2026-12-04T13:24:27.5170790Z ##[error]Process completed with exit code 1.
+2026-12-04T13:24:27.5283965Z Post job cleanup.
+2026-12-04T13:24:27.7275739Z In post-action step
+2026-12-04T13:24:27.7289272Z ##[group]Stopping Gradle daemons
+2026-12-04T13:24:27.7290032Z Stopping Gradle daemons for /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-9.3.1
+2026-12-04T13:24:27.7304586Z [command]/home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-9.3.1/bin/gradle --stop
+2026-12-04T13:24:28.3191078Z No Gradle daemons are running.
+2026-12-04T13:24:28.3315509Z ##[endgroup]
+2026-12-04T13:24:28.3316169Z Not performing cache-cleanup due to build failure
+2026-12-04T13:24:28.3316852Z ##[group]Caching Gradle state
+2026-12-04T13:24:28.3431240Z Not saving configuration-cache state, as no encryption key was provided
+2026-12-04T13:24:28.3624686Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T13:24:28.7889157Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T13:24:28.8204474Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T13:24:28.8285629Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T13:24:28.9051606Z Sent 60898 of 60898 (100.0%), 2.1 MBs/sec
+2026-12-04T13:24:28.9581153Z Sent 92842 of 92842 (100.0%), 1.9 MBs/sec
+2026-12-04T13:24:28.9770197Z Sent 91710 of 91710 (100.0%), 1.9 MBs/sec
+2026-12-04T13:24:29.0161533Z Saved cache entry with key gradle-instrumented-jars-v1-da27189608cc64b8ccdc1e8234084779 from /home/runner/.gradle/caches/jars-*/*/ in 245ms
+2026-12-04T13:24:29.0559188Z Saved cache entry with key gradle-kotlin-dsl-v1-2cc23deb54c25a98feddbd04c0001672 from /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 269ms
+2026-12-04T13:24:29.1270533Z Saved cache entry with key gradle-groovy-dsl-v1-28b9a41f693ba754e53f6f5a3dfc445c from /home/runner/.gradle/caches/*/groovy-dsl/*/ in 325ms
+2026-12-04T13:24:29.3961959Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T13:24:29.5697831Z Sent 41993404 of 41993404 (100.0%), 54.7 MBs/sec
+2026-12-04T13:24:29.6775594Z Saved cache entry with key gradle-generated-gradle-jars-v1-cb4b032a7d08b9bf1e84e9eacaebcc29 from /home/runner/.gradle/caches/9.3.1/generated-gradle-jars/gradle-api-9.3.1.jar in 1328ms
+2026-12-04T13:24:29.8024916Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T13:24:32.0287770Z Sent 0 of 627167043 (0.0%), 0.0 MBs/sec
+2026-12-04T13:24:32.2615352Z Sent 1606203 of 135823931 (1.2%), 1.5 MBs/sec
+2026-12-04T13:24:32.2910095Z Sent 135823931 of 135823931 (100.0%), 125.8 MBs/sec
+2026-12-04T13:24:32.3934145Z Saved cache entry with key gradle-transforms-v1-e41a4d8ed3fbc027b96912b31eb74206 from /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 3038ms
+2026-12-04T13:24:33.3336029Z Sent 67108864 of 627167043 (10.7%), 27.8 MBs/sec
+2026-12-04T13:24:34.3347020Z Sent 560058179 of 627167043 (89.3%), 161.5 MBs/sec
+2026-12-04T13:24:34.6485629Z Sent 627167043 of 627167043 (100.0%), 165.2 MBs/sec
+2026-12-04T13:24:34.7763927Z Saved cache entry with key gradle-dependencies-v1-8ecfc73ec1e0e5ba1e4098ce6e601700 from /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 6024ms
+2026-12-04T13:24:35.0777965Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp --files-from manifest.txt --use-compress-program zstdmt
+2026-12-04T13:24:35.4541640Z Sent 16697990 of 16697990 (100.0%), 82.1 MBs/sec
+2026-12-04T13:24:35.5461987Z Saved cache entry with key gradle-home-v1|Linux-X64|build-apk[ecb0fc2153744197f85dfdb49217527f]-a646e0fc8d132cd9b0bd00ee272db17f49e5c59d from /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 482ms
+2026-12-04T13:24:35.5463568Z ##[endgroup]
+2026-12-04T13:24:35.5468429Z Generating Job Summary
+2026-12-04T13:24:35.5479557Z Completed post-action step
+2026-12-04T13:24:35.5758134Z Post job cleanup.
+2026-12-04T13:24:35.6871505Z Post job cleanup.
+2026-12-04T13:24:35.7596240Z [command]/usr/bin/git version
+2026-12-04T13:24:35.7633229Z git version 2.56.1
+2026-12-04T13:24:35.7667889Z Temporarily overriding HOME='/home/runner/work/_temp/16f64383-10ef-4fc5-b6b3-3925b18ad817' before making global git config changes
+2026-12-04T13:24:35.7669051Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:24:35.7670787Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp/third_party/ik_llama.cpp
+2026-12-04T13:24:35.7722919Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:24:35.7751434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:24:35.8119185Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:24:35.8165715Z http.https://github.com/.extraheader
+2026-12-04T13:24:35.8175849Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T13:24:35.8221598Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:24:35.8497856Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:24:35.8533124Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:24:35.8938355Z Post job cleanup.
+2026-12-04T13:24:35.9654345Z [command]/usr/bin/git version
+2026-12-04T13:24:35.9692862Z git version 2.56.1
+2026-12-04T13:24:35.9722992Z Temporarily overriding HOME='/home/runner/work/_temp/bc72c9af-9223-46b0-b92e-1271ae29db9d' before making global git config changes
+2026-12-04T13:24:35.9724258Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T13:24:35.9728808Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Nucleo-remix-ik_llama.cpp/Nucleo-remix-ik_llama.cpp
+2026-12-04T13:24:35.9762107Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T13:24:35.9793229Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T13:24:36.0058039Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T13:24:36.0084701Z http.https://github.com/.extraheader
+2026-12-04T13:24:36.0094856Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T13:24:36.0126961Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T13:24:36.0404696Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T13:24:36.0453176Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T13:24:36.0901213Z Cleaning up orphan processes
+2026-12-04T13:24:36.1208777Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

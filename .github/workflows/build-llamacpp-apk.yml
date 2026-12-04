@@ -118,7 +118,11 @@ jobs:
         run: |
           VARIANT="${{ inputs.build_variant || 'release' }}"
           VULKAN_FLAG="${{ inputs.enable_vulkan || false }}"
-          MTMD_FLAG="${{ inputs.enable_mtmd != false }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MTMD_FLAG="${{ inputs.enable_mtmd }}"
+          else
+            MTMD_FLAG="true"
+          fi
 
           if [ "$VARIANT" = "release" ]; then
             if [ -n "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" ]; then
@@ -149,7 +153,7 @@ jobs:
       - name: Verify native library inside APK
         run: |
           echo "=== CMakeCache (CMAKE_BUILD_TYPE / flags / IQK / ggml-cpu) ==="
-          find app/.cxx -name "CMakeCache.txt" -exec grep -E "CMAKE_BUILD_TYPE:|CMAKE_C_FLAGS(_DEBUG|_RELEASE)?:|CMAKE_CXX_FLAGS(_DEBUG|_RELEASE)?:|GGML_CPU_ARM_ARCH:|GGML_CPU_KLEIDIAI:|GGML_IQK_MUL_MAT:|GGML_IQK_FA_ALL_QUANTS:|NUCLEO_ENABLE_MTMD:" {} + || true
+          find app/.cxx -name "CMakeCache.txt" -exec grep -E "CMAKE_BUILD_TYPE:|CMAKE_C_FLAGS(_DEBUG|_RELEASE)?:|CMAKE_CXX_FLAGS(_DEBUG|_RELEASE)?:|GGML_ARCH_FLAGS:|GGML_CPU_ARM_ARCH:|GGML_CPU_KLEIDIAI:|GGML_IQK_MUL_MAT:|GGML_IQK_FA_ALL_QUANTS:|NUCLEO_ENABLE_MTMD:" {} + || true
           echo "=== Flags de compilação do ggml/iqk (build.ninja) ==="
           find app/.cxx -name "build.ninja" -exec grep -A 4 -E "ggml-cpu|iqk_mul_mat" {} + | head -n 45 || true
           echo "=== Tamanho .so antes e depois do strip ==="

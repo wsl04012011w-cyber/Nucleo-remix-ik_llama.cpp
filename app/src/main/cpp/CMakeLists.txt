@@ -37,13 +37,32 @@ set(GGML_IQK_MUL_MAT ON CACHE BOOL "" FORCE)
 set(GGML_IQK_FA_ALL_QUANTS ON CACHE BOOL "" FORCE)
 
 # 4. ISA alvo armv8.2-a+dotprod+fp16 + KleidiAI (quando disponível no fork)
+#    android.toolchain.cmake define CMAKE_*_FLAGS_* como variáveis normais (que sombreiam CACHE),
+#    então atualizamos as variáveis normais, o cache, GGML_ARCH_FLAGS e add_compile_options.
 if(ANDROID_ABI STREQUAL "arm64-v8a")
     set(GGML_CPU_KLEIDIAI ON CACHE BOOL "" FORCE)
     set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
+    set(GGML_ARCH_FLAGS "-march=armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
+    set(GGML_ARCH_FLAGS "-march=armv8.2-a+dotprod+fp16")
+    add_compile_options(-march=armv8.2-a+dotprod+fp16)
+
+    if(NOT CMAKE_C_FLAGS MATCHES "armv8\\.2-a\\+dotprod")
+        string(APPEND CMAKE_C_FLAGS " -march=armv8.2-a+dotprod+fp16")
+    endif()
+    if(NOT CMAKE_CXX_FLAGS MATCHES "armv8\\.2-a\\+dotprod")
+        string(APPEND CMAKE_CXX_FLAGS " -march=armv8.2-a+dotprod+fp16")
+    endif()
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}" CACHE STRING "" FORCE)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}" CACHE STRING "" FORCE)
+
     set(CMAKE_C_FLAGS_DEBUG "-O3 -DNDEBUG -march=armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
     set(CMAKE_CXX_FLAGS_DEBUG "-O3 -DNDEBUG -march=armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
     set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -march=armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
     set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG -march=armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
+    set(CMAKE_C_FLAGS_DEBUG "-O3 -DNDEBUG -march=armv8.2-a+dotprod+fp16")
+    set(CMAKE_CXX_FLAGS_DEBUG "-O3 -DNDEBUG -march=armv8.2-a+dotprod+fp16")
+    set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG -march=armv8.2-a+dotprod+fp16")
+    set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG -march=armv8.2-a+dotprod+fp16")
 else()
     set(GGML_CPU_KLEIDIAI OFF CACHE BOOL "" FORCE)
     set(CMAKE_C_FLAGS_DEBUG "-O3 -DNDEBUG" CACHE STRING "" FORCE)
@@ -168,7 +187,7 @@ if(_NUCLEO_LLAMA_H)
     endif()
 endif()
 
-message(STATUS "[NucleoCMake/ik_llama] CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} | GGML_IQK_MUL_MAT=${GGML_IQK_MUL_MAT} | GGML_IQK_FA_ALL_QUANTS=${GGML_IQK_FA_ALL_QUANTS} | GGML_CPU_ARM_ARCH=${GGML_CPU_ARM_ARCH} | GGML_CPU_KLEIDIAI=${GGML_CPU_KLEIDIAI} | COMMON=${NUCLEO_COMMON_TARGET} | MTMD=${NUCLEO_MTMD_TARGET} | DEFS=${_NUCLEO_LLAMA_DEFS}")
+message(STATUS "[NucleoCMake/ik_llama] CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} | GGML_IQK_MUL_MAT=${GGML_IQK_MUL_MAT} | GGML_IQK_FA_ALL_QUANTS=${GGML_IQK_FA_ALL_QUANTS} | GGML_ARCH_FLAGS=${GGML_ARCH_FLAGS} | GGML_CPU_ARM_ARCH=${GGML_CPU_ARM_ARCH} | GGML_CPU_KLEIDIAI=${GGML_CPU_KLEIDIAI} | COMMON=${NUCLEO_COMMON_TARGET} | MTMD=${NUCLEO_MTMD_TARGET} | DEFS=${_NUCLEO_LLAMA_DEFS}")
 
 add_library(nucleo_llama SHARED
     nucleo_llama_jni.cpp
