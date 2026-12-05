@@ -351,18 +351,28 @@ fun AtomicEmptyState(
     activeAssistantName: String,
     isDefaultAssistant: Boolean,
     isModelLoading: Boolean = false,
+    isTermuxAgentActive: Boolean = false,
     onSelectAssistantChip: () -> Unit,
     onSelectStarterPrompt: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val starters = remember {
-        listOf(
-            "Surpreenda-me",
-            "Resumir um texto",
-            "Planejar meu dia",
-            "Escrever código",
-            "Revisar e-mail"
-        )
+    val starters = remember(isTermuxAgentActive) {
+        if (isTermuxAgentActive) {
+            listOf(
+                "Verificar ambiente do Termux",
+                "Listar arquivos da pasta home",
+                "Criar script Python no Termux",
+                "Surpreenda-me"
+            )
+        } else {
+            listOf(
+                "Surpreenda-me",
+                "Resumir um texto",
+                "Planejar meu dia",
+                "Escrever código",
+                "Revisar e-mail"
+            )
+        }
     }
 
     Column(
@@ -395,30 +405,63 @@ fun AtomicEmptyState(
             color = MaterialTheme.colorScheme.onBackground
         )
 
-        if (!isDefaultAssistant) {
+        if (!isDefaultAssistant || isTermuxAgentActive) {
             Spacer(modifier = Modifier.height(10.dp))
-            Surface(
-                onClick = onSelectAssistantChip,
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = NucleoIcons.Psychology,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(15.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = activeAssistantName,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                if (!isDefaultAssistant) {
+                    Surface(
+                        onClick = onSelectAssistantChip,
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = NucleoIcons.Psychology,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = activeAssistantName,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+                if (isTermuxAgentActive) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = TagGreenBg,
+                        border = BorderStroke(1.dp, TagGreenFg.copy(alpha = 0.4f)),
+                        modifier = Modifier.testTag("termux_active_badge")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = NucleoIcons.Terminal,
+                                contentDescription = null,
+                                tint = TagGreenFg,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "Termux ativo",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = TagGreenFg
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -635,7 +678,23 @@ fun AtomicMessageItem(
                 }
             }
 
-            if (isCurrentlyStreaming && split.mainBody.isBlank() && split.headerTitle.isBlank()) {
+            if (split.toolExecutions.isNotEmpty()) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp)
+                ) {
+                    split.toolExecutions.forEachIndexed { idx, toolExec ->
+                        TermuxToolExecutionCard(
+                            toolExec = toolExec,
+                            keySuffix = "${message.id}_$idx"
+                        )
+                    }
+                }
+            }
+
+            if (isCurrentlyStreaming && split.mainBody.isBlank() && split.headerTitle.isBlank() && split.toolExecutions.isEmpty()) {
                 if (engineStatus == EngineState.INITIALIZING) {
                     SilverShimmerLoadingText(
                         text = "Carregando modelo...",
@@ -744,12 +803,221 @@ fun AtomicMessageItem(
 private fun androidx.compose.material3.ColorScheme.surfaceHighOrContainer(): Color =
     surfaceContainerHigh
 
+@Composable
+private fun TermuxToolExecutionCard(
+    toolExec: ToolExecutionUiItem,
+    keySuffix: String
+) {
+    val isRunning = toolExec.status == "running"
+    var expanded by remember(keySuffix, isRunning) { mutableStateOf(isRunning) }
+
+    val statusBg = when (toolExec.status) {
+        "done" -> TagGreenBg
+        "error" -> MaterialTheme.colorScheme.errorContainer
+        else -> TagAmberBg
+    }
+    val statusFg = when (toolExec.status) {
+        "done" -> TagGreenFg
+        "error" -> MaterialTheme.colorScheme.onErrorContainer
+        else -> TagAmberFg
+    }
+    val statusLabel = when (toolExec.status) {
+        "running" -> "Executando..."
+        "done" -> "exit ${toolExec.exitCode}"
+        else -> if (toolExec.exitCode >= 0) "exit ${toolExec.exitCode}" else "erro"
+    }
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { expanded = !expanded }
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = NucleoIcons.Terminal,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(16.dp)
+                )
+                Text(
+                    text = toolExec.name,
+                    style = MaterialTheme.typography.labelLarge.copy(fontFamily = JetBrainsMonoFontFamily),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = statusBg
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        if (isRunning) {
+                            CircularProgressIndicator(
+                                color = statusFg,
+                                strokeWidth = 1.5.dp,
+                                modifier = Modifier.size(10.dp)
+                            )
+                        }
+                        Text(
+                            text = statusLabel,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontFamily = JetBrainsMonoFontFamily,
+                                fontWeight = FontWeight.SemiBold
+                            ),
+                            color = statusFg
+                        )
+                    }
+                }
+                Icon(
+                    imageVector = if (expanded) NucleoIcons.ExpandLess else NucleoIcons.ExpandMore,
+                    contentDescription = "Alternar saída da ferramenta",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+
+            AnimatedVisibility(visible = expanded && toolExec.detail.isNotBlank()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.6f))
+                        .heightIn(max = 180.dp)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    Text(
+                        text = toolExec.detail,
+                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = JetBrainsMonoFontFamily),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    }
+}
+
+internal data class ToolExecutionUiItem(
+    val name: String,
+    val status: String,
+    val exitCode: Int,
+    val detail: String
+)
+
 internal data class AssistantSectionSplit(
     val headerTitle: String,
     val collapsibleBody: String,
     val mainBody: String,
     val isThinking: Boolean = false,
-    val isThinkingInProgress: Boolean = false
+    val isThinkingInProgress: Boolean = false,
+    val toolExecutions: List<ToolExecutionUiItem> = emptyList()
+)
+
+private data class ThinkingTagPair(
+    val openTags: List<String>,
+    val closeTags: List<String>
+)
+
+private val THINKING_TAG_FAMILIES = listOf(
+    ThinkingTagPair(
+        openTags = listOf("<|channel>thought", "<|channel|>thought", "<|channel>reasoning"),
+        closeTags = listOf("<channel|>", "<|/channel|>", "<|channel|>")
+    ),
+    ThinkingTagPair(
+        openTags = listOf("<think>"),
+        closeTags = listOf("</think>")
+    ),
+    ThinkingTagPair(
+        openTags = listOf("<|think|>"),
+        closeTags = listOf("<|/think|>")
+    ),
+    ThinkingTagPair(
+        openTags = listOf("<thought>"),
+        closeTags = listOf("</thought>")
+    )
+)
+
+private val STRAY_TURN_TOKEN_REGEX = Regex(
+    "(?:<\\|?turn\\|?>|<turn\\|>|<\\|turn>\\s*(?:model|assistant|user)?|<end_of_turn>|<\\|im_end\\|>)"
+)
+
+private fun sanitizeAssistantDisplayText(raw: String): String {
+    return raw.replace(STRAY_TURN_TOKEN_REGEX, "").trim()
+}
+
+private data class MatchedThinkingSpan(
+    val openIdx: Int,
+    val openTagLen: Int,
+    val closeIdx: Int,
+    val closeTagLen: Int
+)
+
+private fun findEarliestThinkingSpan(content: String): MatchedThinkingSpan? {
+    var best: MatchedThinkingSpan? = null
+
+    for (family in THINKING_TAG_FAMILIES) {
+        var bestOpenIdx = -1
+        var bestOpenLen = 0
+        for (openTag in family.openTags) {
+            val idx = content.indexOf(openTag)
+            if (idx >= 0 && (bestOpenIdx < 0 || idx < bestOpenIdx)) {
+                bestOpenIdx = idx
+                bestOpenLen = openTag.length
+            }
+        }
+
+        val closeSearchStart = if (bestOpenIdx >= 0) bestOpenIdx + bestOpenLen else 0
+        var bestCloseIdx = -1
+        var bestCloseLen = 0
+        for (closeTag in family.closeTags) {
+            val idx = content.indexOf(closeTag, startIndex = closeSearchStart)
+            if (idx >= 0 && (bestCloseIdx < 0 || idx < bestCloseIdx)) {
+                bestCloseIdx = idx
+                bestCloseLen = closeTag.length
+            }
+        }
+
+        val candidate = when {
+            bestCloseIdx >= 0 -> MatchedThinkingSpan(
+                openIdx = bestOpenIdx,
+                openTagLen = bestOpenLen,
+                closeIdx = bestCloseIdx,
+                closeTagLen = bestCloseLen
+            )
+            bestOpenIdx >= 0 -> MatchedThinkingSpan(
+                openIdx = bestOpenIdx,
+                openTagLen = bestOpenLen,
+                closeIdx = -1,
+                closeTagLen = 0
+            )
+            else -> null
+        } ?: continue
+
+        val candidateStart = if (candidate.openIdx >= 0) candidate.openIdx else 0
+        val currentBestStart = best?.let { if (it.openIdx >= 0) it.openIdx else 0 } ?: Int.MAX_VALUE
+        if (best == null || candidateStart < currentBestStart) {
+            best = candidate
+        }
+    }
+
+    return best
+}
+
+private val NUCLEO_TOOL_REGEX = Regex(
+    "(?s)<nucleo_tool\\s+name=\"([^\"]+)\"\\s+status=\"([^\"]+)\"\\s+exit=\"([^\"]+)\">([\\s\\S]*?)</nucleo_tool>"
 )
 
 internal fun splitAssistantContent(
@@ -769,44 +1037,90 @@ internal fun splitAssistantContent(
         }
     }
 
-    val tagPairs = listOf(
-        "<think>" to "</think>",
-        "<|think|>" to "<|/think|>",
-        "<thought>" to "</thought>"
-    )
+    val toolExecutions = mutableListOf<ToolExecutionUiItem>()
+    var remaining = content.replace(NUCLEO_TOOL_REGEX) { match ->
+        val name = match.groupValues.getOrNull(1).orEmpty().trim()
+        val status = match.groupValues.getOrNull(2).orEmpty().trim()
+        val exitCode = match.groupValues.getOrNull(3).orEmpty().trim().toIntOrNull() ?: -1
+        val detail = match.groupValues.getOrNull(4).orEmpty()
+            .replace("<\\/nucleo_tool>", "</nucleo_tool>")
+            .trim()
+        toolExecutions += ToolExecutionUiItem(
+            name = name,
+            status = status,
+            exitCode = exitCode,
+            detail = detail
+        )
+        ""
+    }
 
-    for ((openTag, closeTag) in tagPairs) {
-        val openIdx = content.indexOf(openTag)
-        val closeIdx = content.indexOf(closeTag)
+    val collectedThoughts = mutableListOf<String>()
 
-        if (closeIdx >= 0) {
-            val thinkStart = if (openIdx in 0 until closeIdx) openIdx + openTag.length else 0
-            val thinkingBody = content.substring(thinkStart, closeIdx).trim()
-            val answerBody = content.substring(closeIdx + closeTag.length).trimStart()
-            return AssistantSectionSplit(
-                headerTitle = "Pensamento",
-                collapsibleBody = thinkingBody,
-                mainBody = answerBody,
-                isThinking = true,
-                isThinkingInProgress = false
+    while (true) {
+        val span = findEarliestThinkingSpan(remaining) ?: break
+        if (span.closeIdx >= 0) {
+            val beforeThink = if (span.openIdx > 0) {
+                remaining.substring(0, span.openIdx)
+            } else {
+                ""
+            }
+            val thinkStart = if (span.openIdx >= 0) span.openIdx + span.openTagLen else 0
+            val thoughtChunk = sanitizeAssistantDisplayText(
+                remaining.substring(thinkStart, span.closeIdx)
             )
-        }
-
-        if (openIdx >= 0) {
-            val beforeThink = content.substring(0, openIdx).trim()
-            val thinkingBody = content.substring(openIdx + openTag.length).trimStart()
+            if (thoughtChunk.isNotBlank()) {
+                collectedThoughts += thoughtChunk
+            }
+            val afterThink = remaining.substring(span.closeIdx + span.closeTagLen)
+            remaining = buildString {
+                if (beforeThink.isNotBlank()) {
+                    append(beforeThink.trimEnd())
+                    if (afterThink.isNotBlank()) append("\n\n")
+                }
+                append(afterThink.trimStart())
+            }
+        } else {
+            val beforeThink = sanitizeAssistantDisplayText(
+                if (span.openIdx > 0) remaining.substring(0, span.openIdx) else ""
+            )
+            val currentThought = sanitizeAssistantDisplayText(
+                remaining.substring(span.openIdx + span.openTagLen)
+            )
+            if (currentThought.isNotBlank()) {
+                collectedThoughts += currentThought
+            }
+            val combinedThought = collectedThoughts.joinToString("\n\n---\n\n").trim()
             val header = if (isCurrentlyStreaming) "Pensando..." else "Pensamento"
             return AssistantSectionSplit(
                 headerTitle = header,
-                collapsibleBody = thinkingBody,
+                collapsibleBody = combinedThought,
                 mainBody = beforeThink,
                 isThinking = true,
-                isThinkingInProgress = isCurrentlyStreaming
+                isThinkingInProgress = isCurrentlyStreaming,
+                toolExecutions = toolExecutions
             )
         }
     }
 
-    return AssistantSectionSplit("", "", content)
+    val cleanMain = sanitizeAssistantDisplayText(remaining)
+    val combinedThought = collectedThoughts.joinToString("\n\n---\n\n").trim()
+    if (combinedThought.isNotBlank()) {
+        return AssistantSectionSplit(
+            headerTitle = "Pensamento",
+            collapsibleBody = combinedThought,
+            mainBody = cleanMain,
+            isThinking = true,
+            isThinkingInProgress = false,
+            toolExecutions = toolExecutions
+        )
+    }
+
+    return AssistantSectionSplit(
+        headerTitle = "",
+        collapsibleBody = "",
+        mainBody = cleanMain,
+        toolExecutions = toolExecutions
+    )
 }
 
 @Composable

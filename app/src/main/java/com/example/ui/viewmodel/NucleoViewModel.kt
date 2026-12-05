@@ -8,6 +8,7 @@ import com.example.data.download.ModelDownloadState
 import com.example.data.local.AssistantPresetEntity
 import com.example.data.local.ConversationEntity
 import com.example.data.local.MessageEntity
+import com.example.data.local.MessageRole
 import com.example.data.local.ModelSlotEntity
 import com.example.data.local.UserPreferences
 import com.example.data.repository.NucleoRepository
@@ -21,6 +22,10 @@ import com.example.engine.PromptProcessingProgress
 import com.example.engine.ThinkingCapability
 import com.example.engine.clampBatchSize
 import com.example.engine.clampStreamingUpdateIntervalMs
+import com.example.termux.ParsedToolCall
+import com.example.termux.TermuxAgentPrompt
+import com.example.termux.TermuxEnvironmentStatus
+import com.example.termux.TermuxToolParser
 import com.example.ui.theme.AppThemeMode
 import com.example.util.NucleoLogger
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -127,6 +132,12 @@ class NucleoViewModel(
     private val _streamingMessage = MutableStateFlow<StreamingMessageUiState?>(null)
     val streamingMessage: StateFlow<StreamingMessageUiState?> = _streamingMessage.asStateFlow()
 
+    private val _termuxTesting = MutableStateFlow(false)
+    val termuxTesting: StateFlow<Boolean> = _termuxTesting.asStateFlow()
+
+    private val _termuxStatus = MutableStateFlow(repository.inspectTermuxStatus(false))
+    val termuxStatus: StateFlow<TermuxEnvironmentStatus> = _termuxStatus.asStateFlow()
+
     val preferences: StateFlow<UserPreferences> = repository.preferencesFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), UserPreferences())
 
@@ -219,6 +230,17 @@ class NucleoViewModel(
                     } else if (_selectedThinkingMode.value !in cap.supportedModes) {
                         _selectedThinkingMode.value = cap.defaultMode
                     }
+                }
+            }
+        }
+        viewModelScope.launch {
+            repository.preferencesFlow.collect { prefs ->
+                _termuxStatus.update { current ->
+                    repository.inspectTermuxStatus(
+                        connectedFlag = prefs.termuxConnected,
+                        lastOutput = current.lastTestOutput,
+                        lastError = current.lastError
+                    )
                 }
             }
         }
@@ -455,11 +477,27 @@ class NucleoViewModel(
             _streamingMessage.value = null
             var assistantMessageId: String? = null
             val streamLock = Any()
-            val accumulated = StringBuilder()
+            val completedPrefix = StringBuilder()
+            var activeToolBlock = ""
+            val currentStepBuffer = StringBuilder()
             var lastTokens = 0
             var lastElapsed = 0L
             var dirty = false
             var streamTickerJob: Job? = null
+
+            fun buildCombinedContent(): String = buildString {
+                if (completedPrefix.isNotEmpty()) {
+                    append(completedPrefix)
+                }
+                if (activeToolBlock.isNotBlank()) {
+                    if (isNotEmpty()) append("\n\n")
+                    append(activeToolBlock)
+                }
+                if (currentStepBuffer.isNotEmpty()) {
+                    if (isNotEmpty()) append("\n\n")
+                    append(currentStepBuffer)
+                }
+            }
 
             try {
                 NucleoLogger.i(
@@ -489,7 +527,7 @@ class NucleoViewModel(
                     created
                 }
 
-                repository.insertUserMessage(conversation.id, text, attachmentsToSend)
+                val insertedUserMsg = repository.insertUserMessage(conversation.id, text, attachmentsToSend)
                 val pending = repository.createPendingAssistantMessage(
                     conversationId = conversation.id,
                     modelLabel = modelSlot.displayName
@@ -511,6 +549,21 @@ class NucleoViewModel(
                     "off"
                 }
 
+                val prefsSnapshot = preferences.value
+                val termuxAgentActive = prefsSnapshot.termuxConnected &&
+                    prefsSnapshot.termuxAgentEnabled &&
+                    repository.inspectTermuxStatus(true).isConnected
+
+                val effectiveSystemPrompt = if (termuxAgentActive) {
+                    if (conversation.activeSystemPrompt.contains(TermuxAgentPrompt.TOOL_PROTOCOL_MARKER)) {
+                        conversation.activeSystemPrompt
+                    } else {
+                        TermuxAgentPrompt.buildAgentSystemPrompt(conversation.activeSystemPrompt)
+                    }
+                } else {
+                    conversation.activeSystemPrompt
+                }
+
                 streamTickerJob = launch {
                     while (isActive) {
                         val intervalMs = clampStreamingUpdateIntervalMs(
@@ -524,7 +577,7 @@ class NucleoViewModel(
                                 dirty = false
                                 StreamingMessageUiState(
                                     messageId = pending.id,
-                                    content = accumulated.toString(),
+                                    content = buildCombinedContent(),
                                     tokenCount = lastTokens,
                                     durationMs = lastElapsed
                                 )
@@ -536,64 +589,184 @@ class NucleoViewModel(
                     }
                 }
 
-                repository.streamInference(
-                    conversation = conversation,
-                    userPrompt = effectivePrompt,
-                    attachments = attachmentsToSend,
-                    modelSlot = modelSlot,
-                    thinkingMode = effectiveThinkingMode
-                ).collect { chunk ->
-                    chunk.contextNotice?.let { notice ->
-                        _contextAdaptationNotice.value = notice
-                        _pendingEngineReload.value = false
+                val workingHistory = repository.observeMessages(conversation.id)
+                    .first()
+                    .filter { it.id != pending.id && it.id != insertedUserMsg.id }
+                    .toMutableList()
+
+                var stepUserPrompt = effectivePrompt
+                var stepAttachments = attachmentsToSend
+                val maxAgentSteps = if (termuxAgentActive) 6 else 1
+                var tokenOffset = 0
+                val generationStartedAt = System.currentTimeMillis()
+
+                for (step in 0 until maxAgentSteps) {
+                    synchronized(streamLock) {
+                        currentStepBuffer.clear()
                     }
-                    if (chunk.isPrefill) {
-                        _promptProgress.value = PromptProcessingProgress(
-                            processedTokens = chunk.prefillProcessedTokens,
-                            totalTokens = chunk.prefillTotalTokens,
-                            phaseLabel = chunk.prefillPhaseLabel
-                        )
-                        return@collect
-                    }
-                    if (chunk.contextNotice != null && chunk.deltaText.isEmpty() && !chunk.isFinished) {
-                        return@collect
+                    var stepTokens = 0
+
+                    repository.streamInference(
+                        conversation = conversation,
+                        userPrompt = stepUserPrompt,
+                        attachments = stepAttachments,
+                        modelSlot = modelSlot,
+                        thinkingMode = effectiveThinkingMode,
+                        overrideSystemPrompt = effectiveSystemPrompt,
+                        overrideHistory = workingHistory.toList()
+                    ).collect { chunk ->
+                        chunk.contextNotice?.let { notice ->
+                            _contextAdaptationNotice.value = notice
+                            _pendingEngineReload.value = false
+                        }
+                        if (chunk.isPrefill) {
+                            _promptProgress.value = PromptProcessingProgress(
+                                processedTokens = chunk.prefillProcessedTokens,
+                                totalTokens = chunk.prefillTotalTokens,
+                                phaseLabel = chunk.prefillPhaseLabel
+                            )
+                            return@collect
+                        }
+                        if (chunk.contextNotice != null && chunk.deltaText.isEmpty() && !chunk.isFinished) {
+                            return@collect
+                        }
+
+                        if (_promptProgress.value != null) {
+                            _promptProgress.value = null
+                        }
+                        val finishedSnapshot = synchronized(streamLock) {
+                            if (chunk.deltaText.isNotEmpty()) {
+                                currentStepBuffer.append(chunk.deltaText)
+                                dirty = true
+                            }
+                            stepTokens = maxOf(stepTokens, chunk.tokensGenerated)
+                            val totalTokensNow = tokenOffset + stepTokens
+                            val totalElapsedNow = (System.currentTimeMillis() - generationStartedAt)
+                                .coerceAtLeast(chunk.elapsedMs)
+                            if (totalTokensNow != lastTokens || totalElapsedNow != lastElapsed) {
+                                lastTokens = totalTokensNow
+                                lastElapsed = totalElapsedNow
+                                dirty = true
+                            }
+                            if (chunk.isFinished) {
+                                dirty = false
+                                StreamingMessageUiState(
+                                    messageId = pending.id,
+                                    content = buildCombinedContent(),
+                                    tokenCount = lastTokens,
+                                    durationMs = lastElapsed
+                                )
+                            } else {
+                                null
+                            }
+                        }
+                        if (finishedSnapshot != null) {
+                            _streamingMessage.value = finishedSnapshot
+                        }
                     }
 
-                    if (_promptProgress.value != null) {
-                        _promptProgress.value = null
+                    tokenOffset += stepTokens
+                    val stepRaw = synchronized(streamLock) { currentStepBuffer.toString() }
+                    val toolCall = if (termuxAgentActive) {
+                        TermuxToolParser.extractFirstToolCall(stepRaw)
+                    } else {
+                        null
                     }
-                    val finishedSnapshot = synchronized(streamLock) {
-                        if (chunk.deltaText.isNotEmpty()) {
-                            accumulated.append(chunk.deltaText)
-                            dirty = true
+
+                    if (toolCall == null) {
+                        synchronized(streamLock) {
+                            if (currentStepBuffer.isNotEmpty()) {
+                                if (completedPrefix.isNotEmpty()) {
+                                    completedPrefix.append("\n\n")
+                                }
+                                completedPrefix.append(currentStepBuffer)
+                                currentStepBuffer.clear()
+                            }
                         }
-                        if (chunk.tokensGenerated != lastTokens || chunk.elapsedMs != lastElapsed) {
-                            lastTokens = chunk.tokensGenerated
-                            lastElapsed = chunk.elapsedMs
-                            dirty = true
+                        break
+                    }
+
+                    val stepTrimmedForModel = stepRaw.substring(
+                        0,
+                        toolCall.blockEndIndex.coerceIn(0, stepRaw.length)
+                    )
+                    val prefaceForUi = stepTrimmedForModel.replace(toolCall.rawBlock, "").trim()
+
+                    val runningSnapshot = synchronized(streamLock) {
+                        currentStepBuffer.clear()
+                        if (prefaceForUi.isNotBlank()) {
+                            if (completedPrefix.isNotEmpty()) completedPrefix.append("\n\n")
+                            completedPrefix.append(prefaceForUi)
                         }
-                        if (chunk.isFinished) {
-                            dirty = false
-                            StreamingMessageUiState(
-                                messageId = pending.id,
-                                content = accumulated.toString(),
-                                tokenCount = lastTokens,
-                                durationMs = lastElapsed
-                            )
+                        activeToolBlock = encodeNucleoToolBlock(
+                            name = toolCall.name,
+                            status = "running",
+                            exitCode = -1,
+                            detail = formatToolArgsSummary(toolCall)
+                        )
+                        dirty = false
+                        StreamingMessageUiState(
+                            messageId = pending.id,
+                            content = buildCombinedContent(),
+                            tokenCount = lastTokens,
+                            durationMs = System.currentTimeMillis() - generationStartedAt
+                        )
+                    }
+                    _streamingMessage.value = runningSnapshot
+
+                    NucleoLogger.i("TermuxAgent", "Executando tool step=$step name=${toolCall.name}")
+                    val execOutput = repository.executeTermuxTool(toolCall)
+
+                    val completedSnapshot = synchronized(streamLock) {
+                        activeToolBlock = ""
+                        val doneBlock = encodeNucleoToolBlock(
+                            name = toolCall.name,
+                            status = if (execOutput.success) "done" else "error",
+                            exitCode = execOutput.exitCode,
+                            detail = execOutput.toUiDetailText()
+                        )
+                        if (completedPrefix.isNotEmpty()) completedPrefix.append("\n\n")
+                        completedPrefix.append(doneBlock)
+                        lastElapsed = System.currentTimeMillis() - generationStartedAt
+                        dirty = false
+                        StreamingMessageUiState(
+                            messageId = pending.id,
+                            content = buildCombinedContent(),
+                            tokenCount = lastTokens,
+                            durationMs = lastElapsed
+                        )
+                    }
+                    _streamingMessage.value = completedSnapshot
+
+                    workingHistory += MessageEntity(
+                        conversationId = conversation.id,
+                        role = MessageRole.USER,
+                        content = stepUserPrompt
+                    )
+                    workingHistory += MessageEntity(
+                        conversationId = conversation.id,
+                        role = MessageRole.ASSISTANT,
+                        content = stepTrimmedForModel
+                    )
+
+                    stepUserPrompt = buildString {
+                        appendLine("<tool_response>")
+                        appendLine(execOutput.toModelObservation())
+                        appendLine("</tool_response>")
+                        if (step >= maxAgentSteps - 1) {
+                            append("Limite de ferramentas atingido neste turno. Responda agora ao usuário em português com base nos resultados obtidos acima.")
                         } else {
-                            null
+                            append("Analise o resultado acima. Se precisar de outro comando/leitura no Termux, emita exatamente um <tool_call>; caso contrário, responda ao usuário em português.")
                         }
                     }
-                    if (finishedSnapshot != null) {
-                        _streamingMessage.value = finishedSnapshot
-                    }
+                    stepAttachments = emptyList()
                 }
             } catch (t: Throwable) {
                 if (t is kotlinx.coroutines.CancellationException) throw t
                 NucleoLogger.e("Chat", "Erro no fluxo de geração", t)
                 synchronized(streamLock) {
-                    if (accumulated.isEmpty()) {
-                        accumulated.append("[Erro ao gerar resposta: ${t.message ?: "falha inesperada"}]")
+                    if (completedPrefix.isEmpty() && currentStepBuffer.isEmpty()) {
+                        completedPrefix.append("[Erro ao gerar resposta: ${t.message ?: "falha inesperada"}]")
                     }
                 }
             } finally {
@@ -615,10 +788,11 @@ class NucleoViewModel(
                 }
                 val id = assistantMessageId
                 val finalState = synchronized(streamLock) {
-                    if (id != null && accumulated.isNotEmpty()) {
+                    val combined = buildCombinedContent()
+                    if (id != null && combined.isNotEmpty()) {
                         StreamingMessageUiState(
                             messageId = id,
-                            content = accumulated.toString(),
+                            content = combined,
                             tokenCount = lastTokens,
                             durationMs = lastElapsed
                         )
@@ -937,6 +1111,78 @@ class NucleoViewModel(
         }
     }
 
+    fun refreshTermuxStatus() {
+        _termuxStatus.value = repository.inspectTermuxStatus(
+            connectedFlag = preferences.value.termuxConnected,
+            lastOutput = _termuxStatus.value.lastTestOutput,
+            lastError = _termuxStatus.value.lastError
+        )
+    }
+
+    fun openTermuxApp(): Boolean = repository.openTermuxApp()
+
+    fun openAppPermissionSettings(): Boolean = repository.openAppPermissionSettings()
+
+    fun loadToolsMarkdown(): String = repository.loadToolsMarkdown()
+
+    fun setTermuxAgentEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            repository.setTermuxAgentEnabled(enabled)
+        }
+    }
+
+    fun disconnectTermux() {
+        viewModelScope.launch {
+            repository.disconnectTermux()
+            _termuxStatus.value = repository.inspectTermuxStatus(
+                connectedFlag = false,
+                lastOutput = "",
+                lastError = null
+            )
+        }
+    }
+
+    fun activateTermuxAgentInNewChat() {
+        viewModelScope.launch {
+            val agent = repository.ensureTermuxAgentAssistantSeeded()
+            startNewChat(withAssistant = agent)
+        }
+    }
+
+    fun connectAndVerifyTermux(onResult: (Boolean, String) -> Unit = { _, _ -> }) {
+        if (_termuxTesting.value) return
+        viewModelScope.launch {
+            _termuxTesting.value = true
+            try {
+                val res = repository.verifyAndConnectTermux()
+                val infoMsg = if (res.success) {
+                    "Conectado ao Termux! Prompt de agente e tools.md ativados."
+                } else {
+                    res.errorMessage.ifBlank {
+                        "Não foi possível executar no Termux (exitCode=${res.exitCode})."
+                    }
+                }
+                _termuxStatus.value = repository.inspectTermuxStatus(
+                    connectedFlag = res.success,
+                    lastOutput = res.stdout,
+                    lastError = if (res.success) null else infoMsg
+                )
+                if (res.success && _selectedConversationId.value == null) {
+                    val agent = repository.ensureTermuxAgentAssistantSeeded()
+                    val prefs = repository.preferencesFlow.first()
+                    _draftNewChatConfig.value = buildNewChatDraft(
+                        assistant = agent,
+                        prefs = prefs,
+                        forceAssistantDefaults = true
+                    )
+                }
+                onResult(res.success, infoMsg)
+            } finally {
+                _termuxTesting.value = false
+            }
+        }
+    }
+
     class Factory(private val repository: NucleoRepository) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -945,5 +1191,27 @@ class NucleoViewModel(
             }
             throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }
+    }
+}
+
+private fun encodeNucleoToolBlock(
+    name: String,
+    status: String,
+    exitCode: Int,
+    detail: String
+): String {
+    val safeName = name.replace("\"", "'")
+    val safeDetail = detail.replace("</nucleo_tool>", "<\\/nucleo_tool>")
+    return "<nucleo_tool name=\"$safeName\" status=\"$status\" exit=\"$exitCode\">\n$safeDetail\n</nucleo_tool>"
+}
+
+private fun formatToolArgsSummary(call: ParsedToolCall): String {
+    return when (call.name.lowercase()) {
+        "termux_exec" -> "$ ${call.arguments["command"] ?: ""}"
+        "termux_list_dir" -> "ls -la ${call.arguments["path"] ?: "~"}"
+        "termux_read_file" -> "Ler ${call.arguments["path"] ?: ""}"
+        "termux_write_file" -> "Gravar ${call.arguments["path"] ?: ""}"
+        "termux_env_info" -> "Inspecionando ambiente Termux..."
+        else -> call.arguments.entries.joinToString(", ") { "${it.key}=${it.value}" }
     }
 }

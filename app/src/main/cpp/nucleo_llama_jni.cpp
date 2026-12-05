@@ -814,6 +814,7 @@ bool model_may_have_integrated_vision_locked() {
         g_cached_tmpl_lower.find("<|image_pad|>") != std::string::npos ||
         g_cached_tmpl_lower.find("<image>") != std::string::npos ||
         g_cached_tmpl_lower.find("<start_of_image>") != std::string::npos ||
+        g_cached_tmpl_lower.find("<|image|>") != std::string::npos ||
         g_cached_tmpl_lower.find("<|img|>") != std::string::npos ||
         g_cached_tmpl_lower.find("<|video_pad|>") != std::string::npos) {
         return true;
@@ -1315,12 +1316,15 @@ std::vector<std::string> detect_thinking_modes_locked() {
         }
     }
 
-    // 2. Verifica suporte binário a thinking pelo template do GGUF (enable_thinking / <think> / <|think|> / <thought>)
+    // 2. Verifica suporte binário a thinking pelo template do GGUF (enable_thinking / <think> / <|think|> / <|channel>thought / <thought>)
     bool supports_binary =
         (tmpl_lower.find("enable_thinking") != std::string::npos) ||
         (tmpl_lower.find("<think>") != std::string::npos) ||
         (tmpl_lower.find("</think>") != std::string::npos) ||
         (tmpl_lower.find("<|think|>") != std::string::npos) ||
+        (tmpl_lower.find("<|channel>thought") != std::string::npos) ||
+        (tmpl_lower.find("<channel|>") != std::string::npos) ||
+        (tmpl_lower.find("<|/channel|>") != std::string::npos) ||
         (tmpl_lower.find("<thought>") != std::string::npos);
 
     if (!supports_binary) {
@@ -1355,6 +1359,8 @@ std::vector<std::string> detect_thinking_modes_locked() {
             std::string rendered_lower = to_lower_ascii(rendered_probe);
             if (rendered_lower.find("<think>") != std::string::npos ||
                 rendered_lower.find("<|think|>") != std::string::npos ||
+                rendered_lower.find("<|channel>thought") != std::string::npos ||
+                rendered_lower.find("<channel|>") != std::string::npos ||
                 rendered_lower.find("<thought>") != std::string::npos) {
                 supports_binary = true;
             }
@@ -1367,6 +1373,137 @@ std::vector<std::string> detect_thinking_modes_locked() {
     return {};
 }
 
+bool is_gemma4_template_or_prompt(const std::string & prompt_text, const std::string & tmpl_lower) {
+    return (tmpl_lower.find("<|turn>") != std::string::npos && tmpl_lower.find("<turn|>") != std::string::npos) ||
+           (tmpl_lower.find("<|channel>thought") != std::string::npos) ||
+           (tmpl_lower.find("<channel|>") != std::string::npos) ||
+           (prompt_text.find("<|turn>") != std::string::npos);
+}
+
+std::string render_gemma4_chat_prompt(
+    const std::vector<std::string> & roles,
+    const std::vector<std::string> & contents,
+    bool enable_thinking,
+    bool close_empty_channel_when_off
+) {
+    std::string sys_text;
+    for (size_t i = 0; i < roles.size(); ++i) {
+        if (roles[i] == "system" && !contents[i].empty()) {
+            if (!sys_text.empty()) sys_text += "\n\n";
+            sys_text += contents[i];
+        }
+    }
+
+    std::string out;
+    if (enable_thinking || !sys_text.empty()) {
+        out += "<|turn>system\n";
+        if (enable_thinking && sys_text.find("<|think|>") == std::string::npos) {
+            out += "<|think|>";
+            if (!sys_text.empty() && sys_text.front() != '\n') {
+                out += "\n";
+            }
+        }
+        out += sys_text;
+        out += "<turn|>\n";
+    }
+
+    for (size_t i = 0; i < roles.size(); ++i) {
+        if (roles[i] == "system") continue;
+        const std::string role_tag = (roles[i] == "assistant" || roles[i] == "model") ? "model" : "user";
+        out += "<|turn>";
+        out += role_tag;
+        out += "\n";
+        out += contents[i];
+        out += "<turn|>\n";
+    }
+
+    out += "<|turn>model\n";
+    if (!enable_thinking && close_empty_channel_when_off) {
+        out += "<|channel>thought\n<channel|>";
+    }
+    return out;
+}
+
+void apply_gemma4_thinking_mode(
+    std::string & prompt_text,
+    const std::string & tmpl_lower,
+    const std::string & mode
+) {
+    const bool enable_thinking = (mode != "off");
+    const bool tmpl_uses_channel_thought =
+        (tmpl_lower.find("<|channel>thought") != std::string::npos) ||
+        (tmpl_lower.find("<channel|>") != std::string::npos);
+
+    const size_t sys_turn_pos = prompt_text.find("<|turn>system");
+    const size_t sys_end_pos = (sys_turn_pos != std::string::npos)
+        ? prompt_text.find("<turn|>", sys_turn_pos)
+        : std::string::npos;
+
+    if (enable_thinking) {
+        if (sys_turn_pos != std::string::npos && sys_end_pos != std::string::npos) {
+            const std::string sys_slice = prompt_text.substr(sys_turn_pos, sys_end_pos - sys_turn_pos);
+            if (sys_slice.find("<|think|>") == std::string::npos) {
+                size_t insert_pos = sys_turn_pos + 13; // strlen("<|turn>system")
+                if (insert_pos < sys_end_pos && prompt_text[insert_pos] == '\n') {
+                    ++insert_pos;
+                } else {
+                    prompt_text.insert(insert_pos, "\n");
+                    ++insert_pos;
+                }
+                const bool need_nl = (insert_pos < sys_end_pos && prompt_text[insert_pos] != '\n');
+                prompt_text.insert(insert_pos, need_nl ? "<|think|>\n" : "<|think|>");
+            }
+        } else {
+            const size_t first_user = prompt_text.find("<|turn>user");
+            if (first_user != std::string::npos && prompt_text.substr(0, first_user).find("<|think|>") == std::string::npos) {
+                prompt_text.insert(first_user, "<|turn>system\n<|think|><turn|>\n");
+            }
+        }
+    } else if (sys_turn_pos != std::string::npos && sys_end_pos != std::string::npos) {
+        const size_t think_tok = prompt_text.find("<|think|>", sys_turn_pos);
+        if (think_tok != std::string::npos && think_tok < sys_end_pos) {
+            size_t erase_len = 9; // strlen("<|think|>")
+            if (think_tok + erase_len < sys_end_pos && prompt_text[think_tok + erase_len] == '\n') {
+                ++erase_len;
+            }
+            prompt_text.erase(think_tok, erase_len);
+        }
+    }
+
+    const size_t last_model = prompt_text.rfind("<|turn>model");
+    if (last_model == std::string::npos) return;
+
+    const size_t chan_open = prompt_text.find("<|channel>thought", last_model);
+    const size_t chan_close = prompt_text.find("<channel|>", last_model);
+
+    if (enable_thinking) {
+        if (chan_open != std::string::npos && chan_close != std::string::npos && chan_close > chan_open) {
+            const size_t body_start = chan_open + 17; // strlen("<|channel>thought")
+            const std::string between = prompt_text.substr(body_start, chan_close - body_start);
+            const bool only_ws = std::all_of(between.begin(), between.end(), [](unsigned char c) {
+                return std::isspace(c) != 0;
+            });
+            if (only_ws) {
+                // Template fechou um bloco <|channel>thought\n<channel|> vazio -> reabre para pensar
+                prompt_text.erase(chan_open);
+                prompt_text += "<|channel>thought\n";
+            }
+        }
+    } else {
+        if (chan_open != std::string::npos && chan_close == std::string::npos) {
+            if (!prompt_text.empty() && prompt_text.back() != '\n') {
+                prompt_text += "\n";
+            }
+            prompt_text += "<channel|>";
+        } else if (chan_open == std::string::npos && chan_close == std::string::npos && tmpl_uses_channel_thought) {
+            if (!prompt_text.empty() && prompt_text.back() != '\n') {
+                prompt_text += "\n";
+            }
+            prompt_text += "<|channel>thought\n<channel|>";
+        }
+    }
+}
+
 void apply_thinking_mode_to_prompt(
     std::string & prompt_text,
     const std::string & tmpl_lower,
@@ -1374,6 +1511,11 @@ void apply_thinking_mode_to_prompt(
 ) {
     if (raw_mode.empty()) return;
     const std::string mode = to_lower_ascii(raw_mode);
+
+    if (is_gemma4_template_or_prompt(prompt_text, tmpl_lower)) {
+        apply_gemma4_thinking_mode(prompt_text, tmpl_lower, mode);
+        return;
+    }
 
     const bool tmpl_has_think_tags =
         (tmpl_lower.find("<think>") != std::string::npos) &&
@@ -2030,23 +2172,24 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
     }
 #endif
 
-    if (prompt_text.empty()) {
-        const char * tmpl = nucleo_model_chat_template(g_model);
-        std::vector<char> formatted(4096);
-        int32_t formatted_len = invoke_chat_template(
-            llama_chat_apply_template,
-            g_model,
-            tmpl,
-            chat_msgs.data(),
-            chat_msgs.size(),
-            true,
-            formatted.data(),
-            static_cast<int32_t>(formatted.size())
-        );
+    if (g_cached_tmpl_lower.empty()) {
+        g_cached_tmpl_lower = to_lower_ascii(collect_combined_template_locked());
+    }
+    const bool is_gemma4_tmpl = is_gemma4_template_or_prompt("", g_cached_tmpl_lower);
 
-        if (formatted_len > static_cast<int32_t>(formatted.size())) {
-            formatted.resize(static_cast<size_t>(formatted_len) + 1);
-            formatted_len = invoke_chat_template(
+    if (prompt_text.empty()) {
+        if (is_gemma4_tmpl) {
+            prompt_text = render_gemma4_chat_prompt(
+                role_storage,
+                content_storage,
+                mode_lower != "off",
+                g_cached_tmpl_lower.find("<|channel>thought") != std::string::npos
+            );
+            template_source = "Gemma4-BuiltInFallback";
+        } else {
+            const char * tmpl = nucleo_model_chat_template(g_model);
+            std::vector<char> formatted(4096);
+            int32_t formatted_len = invoke_chat_template(
                 llama_chat_apply_template,
                 g_model,
                 tmpl,
@@ -2056,33 +2199,48 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
                 formatted.data(),
                 static_cast<int32_t>(formatted.size())
             );
-        }
 
-        if (formatted_len > 0) {
-            prompt_text.assign(formatted.data(), static_cast<size_t>(formatted_len));
-            template_source = use_jinja ? "GGUF-BuiltInFallback" : "GGUF-BuiltIn";
-        } else {
-            for (size_t i = 0; i < chat_msgs.size(); ++i) {
-                prompt_text += "<|im_start|>";
-                prompt_text += chat_msgs[i].role;
-                prompt_text += "\n";
-                prompt_text += chat_msgs[i].content;
-                prompt_text += "<|im_end|>\n";
+            if (formatted_len > static_cast<int32_t>(formatted.size())) {
+                formatted.resize(static_cast<size_t>(formatted_len) + 1);
+                formatted_len = invoke_chat_template(
+                    llama_chat_apply_template,
+                    g_model,
+                    tmpl,
+                    chat_msgs.data(),
+                    chat_msgs.size(),
+                    true,
+                    formatted.data(),
+                    static_cast<int32_t>(formatted.size())
+                );
             }
-            prompt_text += "<|im_start|>assistant\n";
-            template_source = "ChatML-fallback";
+
+            if (formatted_len > 0) {
+                prompt_text.assign(formatted.data(), static_cast<size_t>(formatted_len));
+                template_source = use_jinja ? "GGUF-BuiltInFallback" : "GGUF-BuiltIn";
+            } else {
+                for (size_t i = 0; i < chat_msgs.size(); ++i) {
+                    prompt_text += "<|im_start|>";
+                    prompt_text += chat_msgs[i].role;
+                    prompt_text += "\n";
+                    prompt_text += chat_msgs[i].content;
+                    prompt_text += "<|im_end|>\n";
+                }
+                prompt_text += "<|im_start|>assistant\n";
+                template_source = "ChatML-fallback";
+            }
         }
     }
 
-    if (g_cached_tmpl_lower.empty()) {
-        g_cached_tmpl_lower = to_lower_ascii(collect_combined_template_locked());
-    }
     apply_thinking_mode_to_prompt(prompt_text, g_cached_tmpl_lower, thinking_mode);
 
     const size_t last_ass_pos = prompt_text.rfind("assistant");
     const bool prompt_opens_think = (last_ass_pos != std::string::npos) &&
         (prompt_text.find("<think>", last_ass_pos) != std::string::npos) &&
         (prompt_text.find("</think>", last_ass_pos) == std::string::npos);
+    const size_t last_model_pos = prompt_text.rfind("<|turn>model");
+    const bool prompt_opens_channel_thought = (last_model_pos != std::string::npos) &&
+        (prompt_text.find("<|channel>thought", last_model_pos) != std::string::npos) &&
+        (prompt_text.find("<channel|>", last_model_pos) == std::string::npos);
 
     NucleoVocab vocab = nucleo_get_vocab(g_model);
     const int32_t n_ctx = static_cast<int32_t>(llama_n_ctx(g_ctx));
@@ -2311,7 +2469,7 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
              static_cast<int>(msg_count),
              template_source,
              use_jinja ? 1 : 0,
-             prompt_opens_think ? 1 : 0,
+             (prompt_opens_think || prompt_opens_channel_thought) ? 1 : 0,
              prompt_text.size(),
              n_prompt_tokens,
              n_match,
@@ -2420,7 +2578,8 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
 
     const int32_t available_gen = std::max(32, n_ctx - n_prompt_tokens - 4);
     const int32_t requested_gen = std::max<int32_t>(32, max_tokens);
-    const int32_t think_floor = prompt_opens_think ? std::min<int32_t>(available_gen, 1536) : requested_gen;
+    const bool any_prompt_opens_think = prompt_opens_think || prompt_opens_channel_thought;
+    const int32_t think_floor = any_prompt_opens_think ? std::min<int32_t>(available_gen, 1536) : requested_gen;
     int32_t safe_max_tokens = std::clamp(std::max(requested_gen, think_floor), 32, available_gen);
     LOGI("Budget geração: requested=%d, safe_max_tokens=%d, available_gen=%d",
          static_cast<int>(max_tokens), safe_max_tokens, available_gen);
@@ -2428,7 +2587,7 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
     int32_t generated_count = 0;
     int32_t emitted_callbacks = 0;
     bool emitted_think_header = false;
-    bool saw_open_think = prompt_opens_think;
+    bool saw_open_think = any_prompt_opens_think;
     bool saw_close_think = false;
     std::string tag_scan_tail;
     tag_scan_tail.reserve(128);
@@ -2467,14 +2626,16 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
             break;
         }
 
-        if (prompt_opens_think && !emitted_think_header) {
+        if (any_prompt_opens_think && !emitted_think_header) {
             emitted_think_header = true;
-            if (emit_bytes_span_to_callback(env, callback, on_token_method, "<think>\n", 8)) {
+            const char * open_hdr = prompt_opens_channel_thought ? "<|channel>thought\n" : "<think>\n";
+            const size_t open_hdr_len = prompt_opens_channel_thought ? 17 : 8;
+            if (emit_bytes_span_to_callback(env, callback, on_token_method, open_hdr, open_hdr_len)) {
                 ++emitted_callbacks;
             }
         }
 
-        // special=true garante emissão literal de </think> e <think> no Qwen 3.5 (EOG já foi filtrado acima)
+        // special=true garante emissão literal de </think>, <think>, <|channel>thought e <channel|> (EOG já foi filtrado acima)
         int32_t n_piece = nucleo_token_to_piece(
             g_model,
             vocab,
@@ -2498,11 +2659,22 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
         }
 
         if (n_piece > 0) {
-            tag_scan_tail.append(piece_buf.data(), static_cast<size_t>(n_piece));
+            const std::string piece_str(piece_buf.data(), static_cast<size_t>(n_piece));
+            if (piece_str == "<turn|>" || piece_str == "<end_of_turn>" ||
+                piece_str == "<|im_end|>" || piece_str == "<|eot_id|>" || piece_str == "<|endoftext|>") {
+                LOGI("Token de fim de turno (%s) atingido no passo %d", piece_str.c_str(), step);
+                break;
+            }
+
+            tag_scan_tail.append(piece_str);
             if (tag_scan_tail.size() > 64) {
                 tag_scan_tail.erase(0, tag_scan_tail.size() - 64);
             }
-            if (!saw_open_think && tag_scan_tail.find("<think>") != std::string::npos) {
+            const bool open_thought_hit =
+                (tag_scan_tail.find("<think>") != std::string::npos) ||
+                (tag_scan_tail.find("<|channel>thought") != std::string::npos) ||
+                (tag_scan_tail.find("<|channel|>thought") != std::string::npos);
+            if (!saw_open_think && open_thought_hit) {
                 saw_open_think = true;
                 const int32_t extended = std::min<int32_t>(available_gen, std::max<int32_t>(requested_gen, 1536));
                 if (extended > safe_max_tokens) {
@@ -2511,7 +2683,11 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
                          safe_max_tokens, available_gen);
                 }
             }
-            if (saw_open_think && !saw_close_think && tag_scan_tail.find("</think>") != std::string::npos) {
+            const bool close_thought_hit =
+                (tag_scan_tail.find("</think>") != std::string::npos) ||
+                (tag_scan_tail.find("<channel|>") != std::string::npos) ||
+                (tag_scan_tail.find("<|/channel|>") != std::string::npos);
+            if (saw_open_think && !saw_close_think && close_thought_hit) {
                 saw_close_think = true;
                 const int32_t post_think_floor = std::min<int32_t>(
                     available_gen,
@@ -2520,11 +2696,28 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
                 if (post_think_floor > safe_max_tokens) {
                     safe_max_tokens = post_think_floor;
                 }
-                LOGI("</think> detectado no passo %d; reserva para resposta=%d tokens",
+                LOGI("Fim de thinking detectado no passo %d; reserva para resposta=%d tokens",
                      step, safe_max_tokens - step);
             }
 
-            pending_utf8.append(piece_buf.data(), static_cast<size_t>(n_piece));
+            pending_utf8.append(piece_str);
+
+            static const char * kStopSuffixes[] = {"<turn|>", "<end_of_turn>", "<|im_end|>"};
+            bool hit_split_stop = false;
+            for (const char * stop_sfx : kStopSuffixes) {
+                const size_t stop_len = std::strlen(stop_sfx);
+                if (pending_utf8.size() >= stop_len &&
+                    pending_utf8.compare(pending_utf8.size() - stop_len, stop_len, stop_sfx) == 0) {
+                    pending_utf8.erase(pending_utf8.size() - stop_len);
+                    LOGI("Sequência de fim de turno (%s) atingida no passo %d", stop_sfx, step);
+                    hit_split_stop = true;
+                    break;
+                }
+            }
+            if (hit_split_stop) {
+                break;
+            }
+
             const auto now_tick = std::chrono::steady_clock::now();
             const auto since_last_emit_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                 now_tick - last_emit_at
@@ -2533,7 +2726,20 @@ Java_com_example_engine_LlamaCppNativeBridge_nativeGenerateStream(
                 (pending_utf8.size() >= 32) ||
                 (since_last_emit_ms >= 60);
             if (should_flush_jni) {
-                const size_t valid_len = valid_utf8_prefix_len(pending_utf8);
+                size_t valid_len = valid_utf8_prefix_len(pending_utf8);
+                if (valid_len > 0) {
+                    const size_t last_lt = pending_utf8.rfind('<', valid_len - 1);
+                    if (last_lt != std::string::npos && (valid_len - last_lt) <= 13) {
+                        const std::string tail = pending_utf8.substr(last_lt, valid_len - last_lt);
+                        for (const char * stop_sfx : kStopSuffixes) {
+                            const size_t sfx_len = std::strlen(stop_sfx);
+                            if (tail.size() < sfx_len && std::strncmp(stop_sfx, tail.c_str(), tail.size()) == 0) {
+                                valid_len = last_lt;
+                                break;
+                            }
+                        }
+                    }
+                }
                 if (valid_len > 0) {
                     if (!emit_bytes_span_to_callback(env, callback, on_token_method, pending_utf8.data(), valid_len)) {
                         break;

@@ -172,6 +172,37 @@ internal fun splitTextIntoChunks(text: String, maxChars: Int): List<String> {
     return chunks
 }
 
+private val THINKING_BLOCK_STRIP_REGEX = Regex(
+    "(?s)(?:<\\|channel\\|?>\\s*(?:thought|reasoning).*?(?:<channel\\|>|<\\|/channel\\|>|<\\|channel\\|>)|<think>.*?</think>|<\\|think\\|>.*?<\\|/think\\|>|<thought>.*?</thought>)"
+)
+private val NUCLEO_TOOL_BLOCK_STRIP_REGEX = Regex(
+    "(?s)<nucleo_tool\\s+name=\"([^\"]+)\"\\s+status=\"([^\"]+)\"\\s+exit=\"([^\"]+)\">([\\s\\S]*?)</nucleo_tool>"
+)
+private val ORPHAN_CLOSE_TAGS = listOf("<channel|>", "<|/channel|>", "</think>", "<|/think|>", "</thought>")
+private val TURN_CONTROL_STRIP_REGEX = Regex("(?:<\\|?turn\\|?>|<turn\\|>|<\\|turn>\\s*(?:model|assistant|user)?|<end_of_turn>)")
+
+internal fun stripThinkingBlocks(text: String): String {
+    if (text.isEmpty()) return ""
+    var cleaned = text.replace(THINKING_BLOCK_STRIP_REGEX, "")
+    cleaned = cleaned.replace(NUCLEO_TOOL_BLOCK_STRIP_REGEX) { match ->
+        val name = match.groupValues.getOrNull(1).orEmpty()
+        val exit = match.groupValues.getOrNull(3).orEmpty()
+        val body = match.groupValues.getOrNull(4).orEmpty().trim().take(360)
+        "\n[Termux $name (exit=$exit): $body]\n"
+    }
+    for (closeTag in ORPHAN_CLOSE_TAGS) {
+        val idx = cleaned.lastIndexOf(closeTag)
+        if (idx >= 0) {
+            val after = cleaned.substring(idx + closeTag.length).trimStart()
+            if (after.isNotEmpty()) {
+                cleaned = after
+            }
+        }
+    }
+    cleaned = cleaned.replace(TURN_CONTROL_STRIP_REGEX, "").trim()
+    return cleaned.ifEmpty { text.trim() }
+}
+
 class LlamaCppInferenceEngine(
     private val context: Context
 ) : InferenceEngine {
@@ -1408,13 +1439,7 @@ class LlamaCppInferenceEngine(
         return roles.toTypedArray() to contents.toTypedArray()
     }
 
-    private fun stripCompletedThinking(text: String): String {
-        val closeTag = "</think>"
-        val closeIdx = text.indexOf(closeTag)
-        if (closeIdx < 0) return text
-        val after = text.substring(closeIdx + closeTag.length).trimStart()
-        return after.ifEmpty { text }
-    }
+    private fun stripCompletedThinking(text: String): String = stripThinkingBlocks(text)
 
     private fun loadAttachmentsContent(attachments: List<ChatAttachment>): List<LoadedTextAttachment> {
         return attachments.map { att ->

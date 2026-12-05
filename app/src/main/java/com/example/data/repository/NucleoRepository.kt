@@ -1,5 +1,6 @@
 package com.example.data.repository
 
+import android.content.Context
 import android.net.Uri
 import com.example.data.download.ModelDownloadManager
 import com.example.data.download.ModelDownloadState
@@ -21,6 +22,13 @@ import com.example.engine.GenerationParameters
 import com.example.engine.InferenceEngine
 import com.example.engine.InferenceRequest
 import com.example.engine.ThinkingCapability
+import com.example.termux.ParsedToolCall
+import com.example.termux.TermuxAgentPrompt
+import com.example.termux.TermuxBridge
+import com.example.termux.TermuxCommandResult
+import com.example.termux.TermuxEnvironmentStatus
+import com.example.termux.TermuxToolExecutionOutput
+import com.example.termux.TermuxToolExecutor
 import com.example.ui.theme.AppThemeMode
 import com.example.util.NucleoLogger
 import kotlinx.coroutines.flow.Flow
@@ -38,7 +46,7 @@ internal fun detectVisionSupportHint(hint: String): Boolean {
 }
 
 private val VISION_HINT_REGEX = Regex(
-    "(^|[^a-z0-9])(vision|vl|vlm|omni|omini|llava|minicpm|smolvlm|internvl|molmo|pixtral|paligemma|gemma[-_]?3n|qwen[-_.]?3\\.5|qwen[-_.]?2\\.?5[-_.]?vl|qwen[-_.]?3[-_.]?vl|multimodal|janus)([^a-z0-9]|$)",
+    "(^|[^a-z0-9])(vision|vl|vlm|omni|omini|llava|minicpm|smolvlm|internvl|molmo|pixtral|paligemma|gemma[-_]?3n|gemma[-_]?4|qwen[-_.]?3\\.5|qwen[-_.]?2\\.?5[-_.]?vl|qwen[-_.]?3[-_.]?vl|multimodal|janus)([^a-z0-9]|$)",
     RegexOption.IGNORE_CASE
 )
 
@@ -46,13 +54,18 @@ class NucleoRepository(
     private val database: NucleoDatabase,
     private val preferencesDataStore: UserPreferencesDataStore,
     private val inferenceEngine: InferenceEngine,
-    private val modelDownloadManager: ModelDownloadManager
+    private val modelDownloadManager: ModelDownloadManager,
+    private val termuxBridge: TermuxBridge? = null,
+    private val appContext: Context? = null
 ) {
     private val assistantDao = database.assistantPresetDao()
     private val modelSlotDao = database.modelSlotDao()
     private val conversationDao = database.conversationDao()
     private val messageDao = database.messageDao()
     private val seedMutex = Mutex()
+    private val termuxToolExecutor: TermuxToolExecutor? by lazy {
+        termuxBridge?.let { TermuxToolExecutor(it) }
+    }
 
     val assistantsFlow: Flow<List<AssistantPresetEntity>> = assistantDao.observeAllAssistants()
     val modelSlotsFlow: Flow<List<ModelSlotEntity>> = modelSlotDao.observeAllModelSlots()
@@ -97,6 +110,34 @@ class NucleoRepository(
                 }
             }
         }
+        if (preferencesDataStore.preferencesFlow.first().termuxConnected) {
+            ensureTermuxAgentAssistantSeededLocked()
+        }
+    }
+
+    private suspend fun ensureTermuxAgentAssistantSeededLocked(): AssistantPresetEntity {
+        val existing = assistantDao.getAssistantById(TermuxAgentPrompt.TERMUX_AGENT_ASSISTANT_ID)
+        if (existing != null) return existing
+        val preset = AssistantPresetEntity(
+            id = TermuxAgentPrompt.TERMUX_AGENT_ASSISTANT_ID,
+            name = TermuxAgentPrompt.TERMUX_AGENT_ASSISTANT_NAME,
+            description = "Agente autônomo conectado ao shell e arquivos do Termux usando tools.md.",
+            systemPrompt = TermuxAgentPrompt.buildAgentSystemPrompt(),
+            iconKey = "TERMINAL",
+            accentTag = "EMERALD",
+            defaultTemperature = 0.2f,
+            defaultTopP = 0.85f,
+            defaultTopK = 30,
+            defaultRepeatPenalty = 1.1f,
+            isBuiltIn = true,
+            isFavorite = true
+        )
+        assistantDao.insert(preset)
+        return preset
+    }
+
+    suspend fun ensureTermuxAgentAssistantSeeded(): AssistantPresetEntity = seedMutex.withLock {
+        ensureTermuxAgentAssistantSeededLocked()
     }
 
     fun observeConversation(conversationId: String): Flow<ConversationEntity?> =
@@ -540,14 +581,16 @@ class NucleoRepository(
         userPrompt: String,
         attachments: List<ChatAttachment>,
         modelSlot: ModelSlotEntity,
-        thinkingMode: String = "on"
+        thinkingMode: String = "on",
+        overrideSystemPrompt: String? = null,
+        overrideHistory: List<MessageEntity>? = null
     ): Flow<GenerationChunk> {
-        val history = messageDao.getMessagesForConversationOnce(conversation.id)
+        val history = overrideHistory ?: messageDao.getMessagesForConversationOnce(conversation.id)
         val prefs = preferencesDataStore.preferencesFlow.first()
         val request = InferenceRequest(
             conversationId = conversation.id,
             assistantName = conversation.assistantNameSnapshot,
-            systemPrompt = conversation.activeSystemPrompt,
+            systemPrompt = overrideSystemPrompt ?: conversation.activeSystemPrompt,
             history = history,
             userPrompt = userPrompt,
             attachments = attachments,
@@ -574,6 +617,91 @@ class NucleoRepository(
             )
         )
         return inferenceEngine.generateStream(request)
+    }
+
+    fun inspectTermuxStatus(
+        connectedFlag: Boolean,
+        lastOutput: String = "",
+        lastError: String? = null
+    ): TermuxEnvironmentStatus {
+        val bridge = termuxBridge
+        return TermuxEnvironmentStatus(
+            isTermuxInstalled = bridge?.isTermuxInstalled() == true,
+            hasRunCommandPermission = bridge?.hasRunCommandPermission() == true,
+            isConnected = connectedFlag && bridge?.isTermuxInstalled() == true && bridge.hasRunCommandPermission(),
+            lastTestOutput = lastOutput,
+            lastError = lastError
+        )
+    }
+
+    fun openTermuxApp(): Boolean = termuxBridge?.openTermuxApp() == true
+
+    fun openAppPermissionSettings(): Boolean = termuxBridge?.openAppPermissionSettings() == true
+
+    fun loadToolsMarkdown(): String =
+        appContext?.let { TermuxAgentPrompt.loadToolsMarkdown(it) }
+            ?: TermuxAgentPrompt.buildAgentSystemPrompt()
+
+    suspend fun verifyAndConnectTermux(): TermuxCommandResult {
+        val bridge = termuxBridge ?: return TermuxCommandResult(
+            success = false,
+            exitCode = -1,
+            stdout = "",
+            stderr = "",
+            errorMessage = "Bridge do Termux não inicializada."
+        )
+        val result = bridge.verifyConnection()
+        if (result.success) {
+            preferencesDataStore.setTermuxConnection(connected = true, agentEnabled = true)
+            ensureTermuxAgentAssistantSeeded()
+            runCatching {
+                syncToolsMarkdownToTermux()
+            }
+        }
+        return result
+    }
+
+    suspend fun syncToolsMarkdownToTermux(): TermuxToolExecutionOutput? {
+        val executor = termuxToolExecutor ?: return null
+        val markdown = loadToolsMarkdown()
+        return executor.execute(
+            ParsedToolCall(
+                name = "termux_write_file",
+                arguments = mapOf(
+                    "path" to "~/tools.md",
+                    "content" to markdown,
+                    "append" to false
+                ),
+                rawBlock = "",
+                blockStartIndex = 0,
+                blockEndIndex = 0
+            )
+        )
+    }
+
+    suspend fun disconnectTermux() {
+        preferencesDataStore.setTermuxConnection(connected = false, agentEnabled = false)
+    }
+
+    suspend fun setTermuxAgentEnabled(enabled: Boolean) {
+        preferencesDataStore.setTermuxAgentEnabled(enabled)
+        if (enabled) {
+            ensureTermuxAgentAssistantSeeded()
+        }
+    }
+
+    suspend fun executeTermuxTool(call: ParsedToolCall): TermuxToolExecutionOutput {
+        val executor = termuxToolExecutor ?: return TermuxToolExecutionOutput(
+            toolName = call.name,
+            summary = "${call.name} (indisponível)",
+            success = false,
+            exitCode = -1,
+            stdout = "",
+            stderr = "",
+            errorMessage = "Conexão com o Termux indisponível."
+        )
+        val workdir = preferencesDataStore.preferencesFlow.first().termuxDefaultWorkdir
+        return executor.execute(call, defaultWorkdir = workdir)
     }
 
     suspend fun setThemeMode(mode: AppThemeMode) = preferencesDataStore.setThemeMode(mode)

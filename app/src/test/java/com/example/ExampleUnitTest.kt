@@ -23,11 +23,17 @@ import com.example.engine.formatContextTokensLabel
 import com.example.engine.formatStreamingIntervalLabel
 import com.example.engine.snapBatchSizeToStep
 import com.example.engine.splitTextIntoChunks
+import com.example.engine.stripThinkingBlocks
+import com.example.termux.TermuxAgentPrompt
+import com.example.termux.TermuxCommandBuilder
+import com.example.termux.TermuxToolParser
 import com.example.ui.components.MarkdownBlock
 import com.example.ui.components.parseMarkdownBlocks
 import com.example.ui.components.splitAssistantContent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -74,6 +80,47 @@ class ExampleUnitTest {
     assertFalse(completed.isThinkingInProgress)
     assertEquals("Analisando passos...", completed.collapsibleBody)
     assertEquals("Resposta final.", completed.mainBody)
+  }
+
+  @Test
+  fun splitAssistantContent_handlesGemma4ChannelThoughtAndEmptyBlocks() {
+    val streaming = splitAssistantContent(
+      "<|channel>thought\nAnalisando a pergunta do usuário...",
+      isCurrentlyStreaming = true
+    )
+    assertTrue(streaming.isThinking)
+    assertTrue(streaming.isThinkingInProgress)
+    assertEquals("Pensando...", streaming.headerTitle)
+    assertEquals("Analisando a pergunta do usuário...", streaming.collapsibleBody)
+    assertEquals("", streaming.mainBody)
+
+    val completed = splitAssistantContent(
+      "<|channel>thought\nPasso 1: calcular.\n<channel|>Aqui está a resposta final.<turn|>",
+      isCurrentlyStreaming = false
+    )
+    assertTrue(completed.isThinking)
+    assertFalse(completed.isThinkingInProgress)
+    assertEquals("Pensamento", completed.headerTitle)
+    assertEquals("Passo 1: calcular.", completed.collapsibleBody)
+    assertEquals("Aqui está a resposta final.", completed.mainBody)
+
+    val emptyBlock = splitAssistantContent(
+      "<|channel>thought\n<channel|>Resposta direta sem pensamento.",
+      isCurrentlyStreaming = false
+    )
+    assertFalse(emptyBlock.isThinking)
+    assertEquals("", emptyBlock.headerTitle)
+    assertEquals("", emptyBlock.collapsibleBody)
+    assertEquals("Resposta direta sem pensamento.", emptyBlock.mainBody)
+  }
+
+  @Test
+  fun stripThinkingBlocks_removesGemma4ChannelAndLegacyThinkFromHistory() {
+    val gemmaTurn = "<|channel>thought\nRaciocínio longo interno.\n<channel|>Olá! Posso ajudar com isso.<turn|>"
+    assertEquals("Olá! Posso ajudar com isso.", stripThinkingBlocks(gemmaTurn))
+
+    val legacyTurn = "<think>\nPensando...\n</think>\nResposta objetiva."
+    assertEquals("Resposta objetiva.", stripThinkingBlocks(legacyTurn))
   }
 
   @Test
@@ -201,7 +248,94 @@ class ExampleUnitTest {
     assertTrue(detectVisionSupportHint("Qwen3-VL-2B-Instruct-Q4_K_M"))
     assertTrue(detectVisionSupportHint("MiniCPM-V-2_6-Q4_K_M"))
     assertTrue(detectVisionSupportHint("gemma-3n-E2B-it-Q4_K_M"))
+    assertTrue(detectVisionSupportHint("gemma-4-E2B-it-Q4_K_M"))
     assertFalse(detectVisionSupportHint("gemma-3-1b-it-Q4_K_M"))
     assertFalse(detectVisionSupportHint("Llama-3.2-3B-Instruct-Q4_K_M"))
+  }
+
+  @Test
+  fun termuxToolParser_extractsToolCallAndIgnoresThinkingBlocks() {
+    val raw = """
+      <|channel>thought
+      Exemplo hipotético: <tool_call>{"name":"termux_exec","arguments":{"command":"rm -rf /fake"}}</tool_call>
+      <channel|>Vou verificar os arquivos no Termux.
+      <tool_call>
+      ```json
+      {"name": "termux_list_dir", "arguments": {"path": "~/projetos"}}
+      ```
+      </tool_call>
+    """.trimIndent()
+
+    val parsed = TermuxToolParser.extractFirstToolCall(raw)
+    assertNotNull(parsed)
+    assertEquals("termux_list_dir", parsed?.name)
+    assertEquals("~/projetos", parsed?.arguments?.get("path"))
+    assertEquals(
+      parsed?.rawBlock,
+      raw.substring(parsed!!.blockStartIndex, parsed.blockEndIndex)
+    )
+    assertTrue(parsed.blockStartIndex > raw.indexOf("<channel|>"))
+
+    val invalid = TermuxToolParser.extractFirstToolCall("<tool_call>{broken json</tool_call>")
+    assertNull(invalid)
+  }
+
+  @Test
+  fun termuxCommandBuilder_escapesPosixArgsAndBuildsSafeCommands() {
+    assertEquals("'it'\"'\"'s safe'", TermuxCommandBuilder.quotePosixArg("it's safe"))
+    assertEquals("/data/data/com.termux/files/home", TermuxCommandBuilder.expandHomePathForShell("~"))
+    assertEquals(
+      "/data/data/com.termux/files/home/scripts/run.sh",
+      TermuxCommandBuilder.expandHomePathForShell("~/scripts/run.sh")
+    )
+
+    val readCmd = TermuxCommandBuilder.buildReadFileCommand("~/notes.txt", startLine = 0, maxLines = 500)
+    assertTrue(readCmd.contains("'/data/data/com.termux/files/home/notes.txt'"))
+    assertTrue(readCmd.contains("sed -n '1,300p'"))
+
+    val writeCmd = TermuxCommandBuilder.buildWriteFileCommand("~/hello.txt", "Olá Termux!", append = false)
+    assertTrue(writeCmd.contains("base64 -d > '/data/data/com.termux/files/home/hello.txt'"))
+    assertEquals("T2zDoSBUZXJtdXgh", TermuxCommandBuilder.encodeBase64Utf8("Olá Termux!".toByteArray(Charsets.UTF_8)))
+  }
+
+  @Test
+  fun termuxAgentPrompt_includesProtocolAndAllTools() {
+    val prompt = TermuxAgentPrompt.buildAgentSystemPrompt("Base custom")
+    assertTrue(prompt.contains("Base custom"))
+    assertTrue(prompt.contains("<tool_call>"))
+    assertTrue(prompt.contains("termux_env_info"))
+    assertTrue(prompt.contains("termux_exec"))
+    assertTrue(prompt.contains("termux_list_dir"))
+    assertTrue(prompt.contains("termux_read_file"))
+    assertTrue(prompt.contains("termux_write_file"))
+  }
+
+  @Test
+  fun splitAssistantContent_and_stripThinkingBlocks_handleNucleoToolBlocks() {
+    val msg = """
+      <|channel>thought
+      Preciso listar o diretório.
+      <channel|>
+      <nucleo_tool name="termux_list_dir" status="done" exit="0">
+      ls -la ~
+      tools.md
+      </nucleo_tool>
+      Encontrei o arquivo `tools.md` na sua pasta home.
+    """.trimIndent()
+
+    val split = splitAssistantContent(msg, isCurrentlyStreaming = false)
+    assertTrue(split.isThinking)
+    assertEquals("Preciso listar o diretório.", split.collapsibleBody)
+    assertEquals(1, split.toolExecutions.size)
+    assertEquals("termux_list_dir", split.toolExecutions[0].name)
+    assertEquals("done", split.toolExecutions[0].status)
+    assertEquals(0, split.toolExecutions[0].exitCode)
+    assertTrue(split.toolExecutions[0].detail.contains("tools.md"))
+    assertEquals("Encontrei o arquivo `tools.md` na sua pasta home.", split.mainBody)
+
+    val stripped = stripThinkingBlocks(msg)
+    assertFalse(stripped.contains("Preciso listar o diretório."))
+    assertTrue(stripped.contains("[Termux termux_list_dir (exit=0):"))
+    assertTrue(stripped.contains("Encontrei o arquivo `tools.md` na sua pasta home."))
   }
 }

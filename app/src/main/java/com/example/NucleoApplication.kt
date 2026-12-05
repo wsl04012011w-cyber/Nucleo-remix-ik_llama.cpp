@@ -9,6 +9,7 @@ import com.example.engine.InferenceEngine
 import com.example.engine.LlamaCppInferenceEngine
 import com.example.engine.LlamaCppNativeBridge
 import com.example.engine.StructuralPreviewEngine
+import com.example.termux.TermuxBridge
 import com.example.util.NucleoLogger
 
 class NucleoApplication : Application() {
@@ -28,6 +29,7 @@ class NucleoApplication : Application() {
     val database: NucleoDatabase by lazy { NucleoDatabase.getInstance(this) }
     val preferencesDataStore: UserPreferencesDataStore by lazy { UserPreferencesDataStore(this) }
     val modelDownloadManager: ModelDownloadManager by lazy { ModelDownloadManager(this) }
+    val termuxBridge: TermuxBridge by lazy { TermuxBridge(this) }
 
     // Usa ik_llama.cpp nativo quando compilado com NDK (ex.: GitHub Actions); fallback estrutural no preview.
     val inferenceEngine: InferenceEngine by lazy {
@@ -43,7 +45,9 @@ class NucleoApplication : Application() {
             database = database,
             preferencesDataStore = preferencesDataStore,
             inferenceEngine = inferenceEngine,
-            modelDownloadManager = modelDownloadManager
+            modelDownloadManager = modelDownloadManager,
+            termuxBridge = termuxBridge,
+            appContext = this
         )
     }
 }

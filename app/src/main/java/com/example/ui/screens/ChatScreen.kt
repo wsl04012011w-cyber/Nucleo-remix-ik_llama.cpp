@@ -94,6 +94,7 @@ fun ChatScreen(
     val pendingEngineReload by viewModel.pendingEngineReload.collectAsStateWithLifecycle()
     val streamingMessage by viewModel.streamingMessage.collectAsStateWithLifecycle()
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
+    val termuxStatus by viewModel.termuxStatus.collectAsStateWithLifecycle()
 
     var showModelSheet by remember { mutableStateOf(false) }
     var showPlusSheet by remember { mutableStateOf(false) }
@@ -201,6 +202,9 @@ fun ChatScreen(
                             activeAssistantName = currentAssistantName,
                             isDefaultAssistant = isDefaultAssistant,
                             isModelLoading = engineStatus == EngineState.INITIALIZING,
+                            isTermuxAgentActive = preferences.termuxConnected &&
+                                preferences.termuxAgentEnabled &&
+                                termuxStatus.isConnected,
                             onSelectAssistantChip = { showPlusSheet = true },
                             onSelectStarterPrompt = { starter ->
                                 viewModel.sendMessage(overrideText = starter)

@@ -39,7 +39,10 @@ data class UserPreferences(
     val savedTopP: Float = 0.9f,
     val savedTopK: Int = 40,
     val savedRepeatPenalty: Float = 1.1f,
-    val savedThinkingMode: String? = null
+    val savedThinkingMode: String? = null,
+    val termuxConnected: Boolean = false,
+    val termuxAgentEnabled: Boolean = false,
+    val termuxDefaultWorkdir: String = "/data/data/com.termux/files/home"
 )
 
 class UserPreferencesDataStore(private val context: Context) {
@@ -66,6 +69,9 @@ class UserPreferencesDataStore(private val context: Context) {
         val SAVED_TOP_K = intPreferencesKey("saved_top_k")
         val SAVED_REPEAT_PENALTY = floatPreferencesKey("saved_repeat_penalty")
         val SAVED_THINKING_MODE = stringPreferencesKey("saved_thinking_mode")
+        val TERMUX_CONNECTED = booleanPreferencesKey("termux_connected")
+        val TERMUX_AGENT_ENABLED = booleanPreferencesKey("termux_agent_enabled")
+        val TERMUX_DEFAULT_WORKDIR = stringPreferencesKey("termux_default_workdir")
     }
 
     val preferencesFlow: Flow<UserPreferences> = context.dataStore.data.map { prefs ->
@@ -94,7 +100,12 @@ class UserPreferencesDataStore(private val context: Context) {
             savedTopP = (prefs[Keys.SAVED_TOP_P] ?: 0.9f).coerceIn(0.1f, 1.0f),
             savedTopK = (prefs[Keys.SAVED_TOP_K] ?: 40).coerceIn(1, 100),
             savedRepeatPenalty = (prefs[Keys.SAVED_REPEAT_PENALTY] ?: 1.1f).coerceIn(1.0f, 1.5f),
-            savedThinkingMode = prefs[Keys.SAVED_THINKING_MODE]
+            savedThinkingMode = prefs[Keys.SAVED_THINKING_MODE],
+            termuxConnected = prefs[Keys.TERMUX_CONNECTED] ?: false,
+            termuxAgentEnabled = prefs[Keys.TERMUX_AGENT_ENABLED] ?: false,
+            termuxDefaultWorkdir = prefs[Keys.TERMUX_DEFAULT_WORKDIR]
+                ?.takeIf { it.isNotBlank() }
+                ?: "/data/data/com.termux/files/home"
         )
     }
 
@@ -137,6 +148,22 @@ class UserPreferencesDataStore(private val context: Context) {
 
     suspend fun setSavedThinkingMode(mode: String) {
         context.dataStore.edit { it[Keys.SAVED_THINKING_MODE] = mode }
+    }
+
+    suspend fun setTermuxConnection(connected: Boolean, agentEnabled: Boolean = connected) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.TERMUX_CONNECTED] = connected
+            prefs[Keys.TERMUX_AGENT_ENABLED] = agentEnabled
+        }
+    }
+
+    suspend fun setTermuxAgentEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.TERMUX_AGENT_ENABLED] = enabled }
+    }
+
+    suspend fun setTermuxDefaultWorkdir(workdir: String) {
+        val clean = workdir.trim().ifBlank { "/data/data/com.termux/files/home" }
+        context.dataStore.edit { it[Keys.TERMUX_DEFAULT_WORKDIR] = clean }
     }
 
     suspend fun setEngineRuntimeSettings(

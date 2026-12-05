@@ -60,6 +60,7 @@ object AssistantStyleRegistry {
     val iconOptions = listOf(
         "ATOM" to "Núcleo",
         "CODE" to "Código",
+        "TERMINAL" to "Termux",
         "EDIT" to "Redação",
         "SCHOOL" to "Tutor",
         "SUMMARIZE" to "Resumo"
@@ -75,6 +76,7 @@ object AssistantStyleRegistry {
 
     fun iconFor(key: String): ImageVector = when (key) {
         "CODE" -> NucleoIcons.Code
+        "TERMINAL" -> NucleoIcons.Terminal
         "EDIT" -> NucleoIcons.EditNote
         "SCHOOL" -> NucleoIcons.School
         "SUMMARIZE" -> NucleoIcons.Description
